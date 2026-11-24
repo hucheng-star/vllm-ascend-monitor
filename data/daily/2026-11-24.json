@@ -9,90 +9,164 @@
       "items": [
         {
           "kind": "pr",
-          "number": 22964,
-          "title": "[Revert] Revert \"[BugFix][MoE] Share DSpark MegaMoE contexts across CANN buffer APIs\" (#21727)",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/22964",
-          "author": "vllm-ascend-ci",
+          "number": 23055,
+          "title": "[BugFix] Allow output buffers on native batch-invariant sum fallbacks",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23055",
+          "author": "ttqiao1617",
           "labels": [
             "module:tests",
-            "module:ops",
-            "ready-precise",
+            "module:core",
             "ci-run"
           ],
-          "state": "closed",
-          "draft": false,
-          "createdAt": "2026-11-23T12:15:22Z",
-          "updatedAt": "2026-11-23T16:39:45Z",
-          "closedAt": "2026-11-23T16:39:45Z",
-          "mergedAt": "2026-11-23T16:39:44Z",
-          "comments": 0,
-          "excerpt": "Revert of PR 21727 (merged onto main ). Original PR: 21727 Original author: @rikakuhi Merge commit: 96ce11dc669b167d04402e94fc0fada32499a6b4 --- DeepSeek V4.1 with DSpark and CANN MegaMoE creates separate target and draft buffers on the sam",
-          "modelIds": [
-            "ds-v4.1"
-          ],
-          "action": "merged",
-          "score": 7,
-          "titleZh": "[Revert][BugFix][MoE] Revert \" Share DSpark MegaMoE contexts across CANN buffer APIs\" (#21727)",
-          "excerptZh": "Revert of PR 21727 (merged onto main ). Original PR: 21727 Original author: @rikakuhi 合并 commit: 96ce11dc669b167d04402e94fc0fada32499a6b4 --- DeepSeek V4.1 with DSpark and CANN MegaMoE creates separate target and draft buffers on the sam"
-        },
-        {
-          "kind": "pr",
-          "number": 22982,
-          "title": "[Performance][A5] Reuse BF16 query loads in DeepSeek V4.1 MXFP4 quantization",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/22982",
-          "author": "zyz111222",
-          "labels": [
-            "documentation",
-            "module:tests",
-            "module:ops"
-          ],
           "state": "open",
-          "draft": true,
-          "createdAt": "2026-11-23T17:38:13Z",
-          "updatedAt": "2026-11-23T17:39:47Z",
+          "draft": false,
+          "createdAt": "2026-11-24T09:19:29Z",
+          "updatedAt": "2026-11-24T10:12:23Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "The A5 DeepSeek V4.1 Triton query quantizer loads the BF16 row for group maxima and then loads the same elements again to pack FP4. Load each even/odd pair once, compute the group maxima from pair maxima and reuse the inputs with a shared s",
+          "excerpt": "The non-bitpacked DeepSeek-V4.1 indexer switches to a separate valid-token count above 524,288 elements. It passes an INT32 destination to torch.sum . With batch invariance enabled, the AscendC wrapper raises TypeError before writing length",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[BugFix] Allow output buffers on native batch-invariant sum fallbacks",
+          "excerptZh": "The non-bitpacked DeepSeek-V4.1 索引器 切换 to a separate valid-token count above 524,288 elements. It passes an INT32 destination to torch.sum . With batch invariance 启用, the AscendC wrapper raises TypeError before writing length"
+        },
+        {
+          "kind": "pr",
+          "number": 23059,
+          "title": "[BugFix] Validate DeepSeek V4.1 Engram checkpoint shapes before table allocation",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23059",
+          "author": "brandonRong",
+          "labels": [
+            "documentation",
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-24T09:37:40Z",
+          "updatedAt": "2026-11-24T09:51:46Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "On ed07ebefa , the local DeepSeek V4.1 Engram loader copied a single scale into every group of a row when the source scale tensor had shape [4, 1] and the destination had shape [4, 8] . A [4, 7] source also passed preflight, then failed dur",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[BugFix] Validate DeepSeek V4.1 Engram 检查点 shapes before table allocation",
+          "excerptZh": "[4, 1][4, 8][4, 7] On ed07ebefa , the local DeepSeek V4.1 Engram loader copied a single scale into every group of a row when the source scale tensor had shape and the destination had shape . A source also passed preflight, then failed dur"
+        },
+        {
+          "kind": "pr",
+          "number": 22988,
+          "title": "[Feature][KV Pool] Enable Mooncake layerwise pooling for DeepSeek V4.1",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22988",
+          "author": "Eric-dot",
+          "labels": [
+            "documentation",
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-11-24T01:35:50Z",
+          "updatedAt": "2026-11-24T10:10:37Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "DeepSeek V4.1 Prefill can use Mooncake layerwise KV pooling with the same composite callbacks, execution-layer slots, and kv source layer ids prefetch schedule introduced for Memcache in 21949. Layers without poolable cache groups advance t",
           "modelIds": [
             "ds-v4.1"
           ],
           "action": "opened",
           "score": 5,
-          "titleZh": "[Performance][A5] Reuse BF16 query loads in DeepSeek V4.1 MXFP4 量化",
-          "excerptZh": "The A5 DeepSeek V4.1 Triton query quantizer loads the BF16 row for group maxima and then loads the same elements again to pack FP4. Load each even/odd pair once, compute the group maxima from pair maxima and reuse the inputs with a 共享 s"
+          "titleZh": "[Feature][KV Pool] 启用 Mooncake layerwise 池化 for DeepSeek V4.1",
+          "excerptZh": "DeepSeek V4.1 预填充 can use Mooncake layerwise KV 池化 with the same composite callbacks, execution-layer slots, and kv source layer ids prefetch schedule introduced for Memcache in 21949. Layers without poolable 缓存 groups advance t"
         },
         {
           "kind": "pr",
-          "number": 15076,
-          "title": "[Feature][LoRA] Support DeepSeek-V4.1 attention and W4A8 MoE LoRA on Ascend",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/15076",
-          "author": "Liuchenbing-2026",
+          "number": 19679,
+          "title": "[Performance][Model] Reuse DeepSeek V4.1 routing input IDs across DP/PCP",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/19679",
+          "author": "liuyao0",
           "labels": [
-            "documentation",
             "module:tests",
             "module:ops",
-            "module:core",
-            "module:quantization",
             "ready-precise",
-            "ready",
             "ci-run"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-08-27T05:56:27Z",
-          "updatedAt": "2026-11-23T21:01:36Z",
+          "createdAt": "2026-10-23T16:40:03Z",
+          "updatedAt": "2026-11-24T10:23:35Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "This PR adds DeepSeek-V4.1 language-model LoRA support on Ascend NPU across attention projections, shared experts, and routed experts (non-quantized, W8A8 dynamic quantization, and per-channel W4A8 dynamic quantization) under data parallel",
+          "excerpt": "DeepSeek V4.1 hash and vision routers need token IDs in the same row order as the router logits. On the ALLGATHER path, successive MoE layers repeat the same collective within a decoder segment. The first eligible layer gathers the IDs afte",
           "modelIds": [
             "ds-v4.1"
           ],
           "action": "updated",
           "score": 3,
-          "titleZh": "[Feature][LoRA] 支持 DeepSeek-V4.1 注意力 and W4A8 MoE LoRA on Ascend",
-          "excerptZh": "This PR adds DeepSeek-V4.1 language-model LoRA 支持 on Ascend NPU across 注意力 projections, 共享 experts, and routed experts (non-quantized, W8A8 dynamic 量化, and per-channel W4A8 dynamic 量化) under data parallel"
+          "titleZh": "[Performance][Model] Reuse DeepSeek V4.1 路由 input IDs across DP/PCP",
+          "excerptZh": "DeepSeek V4.1 hash and vision routers need token IDs in the same row order as the router logits. On the ALLGATHER path, successive MoE layers repeat the same collective within a decoder segment. The first eligible layer gathers the IDs afte"
+        },
+        {
+          "kind": "pr",
+          "number": 21658,
+          "title": "[Performance][DSV4.1] Shard DeepSeek V4.1 indexer query rows across TP ranks",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21658",
+          "author": "jwkkkkkkdada",
+          "labels": [
+            "module:tests",
+            "ready-precise"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-12T03:18:27Z",
+          "updatedAt": "2026-11-24T10:22:49Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "DeepSeek V4.1 replicates the indexer across tensor-parallel ranks. Each rank projects and scores the same query rows against its local copy of Index K. This PR assigns query rows to TP ranks before the indexer projections, RoPE, and quantiz",
+          "modelIds": [
+            "ds-v4.1",
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][DSV4.1] 跨 TP 排名的分片 DeepSeek V4.1 索引器查询行",
+          "excerptZh": "DeepSeek V4.1 replicates the 索引器 across tensor-parallel ranks. Each rank projects and scores the same query rows against its local copy of Index K. This PR assigns query rows to TP ranks before the 索引器 projections, RoPE, and quantiz"
+        },
+        {
+          "kind": "pr",
+          "number": 22823,
+          "title": "[BugFix] Fix DeepSeek V4.1 pipeline-parallel metadata and vision loading",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22823",
+          "author": "wxc397",
+          "labels": [
+            "module:tests",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-23T01:29:28Z",
+          "updatedAt": "2026-11-24T09:43:55Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Deferred A5 MLA metadata tasks can execute in learned first-consumption order rather than builder creation order. A ratio-1 task running before the designated ratio-2 refresher can hit assert visible is not None , or consume visibility reta",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix] 修复 DeepSeek V4.1 pipeline-parallel 元数据 and vision 加载",
+          "excerptZh": "Deferred A5 MLA 元数据 tasks can execute in learned first-consumption order rather than builder creation order. A ratio-1 task running before the designated ratio-2 refresher can hit assert 可见 is not None , or consume visibility reta"
         },
         {
           "kind": "pr",
@@ -105,12 +179,13 @@
             "module:ops",
             "module:core",
             "module:quantization",
+            "ready-precise",
             "ci-run"
           ],
           "state": "open",
           "draft": false,
           "createdAt": "2026-11-17T03:57:29Z",
-          "updatedAt": "2026-11-23T20:01:29Z",
+          "updatedAt": "2026-11-24T09:28:33Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
@@ -125,10 +200,166 @@
         },
         {
           "kind": "pr",
-          "number": 20742,
-          "title": "[Ops][Feature] Add DeepGEMM-Ascend routed FP8 x FP4 MegaMoE backend",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/20742",
-          "author": "lengrongfu",
+          "number": 22624,
+          "title": "[Refactor]use upstream KV planning for DeepSeek V4.1",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22624",
+          "author": "Angazenn",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-11-20T07:39:10Z",
+          "updatedAt": "2026-11-24T09:20:50Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Delegate V4.1 grouping, placement and capacity accounting to upstream vLLM with main128/SWA32 pages. Keep Ascend component views, strided compressor rings and complete-page Mooncake transfers without extending upstream cache descriptors. Va",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Refactor]对 DeepSeek V4.1 使用上游 KV 规划",
+          "excerptZh": "Delegate V4.1 grouping, placement and capacity accounting to upstream vLLM with main128/SWA32 pages. Keep Ascend component views, strided 压缩器 rings and complete-page Mooncake transfers without extending upstream 缓存 descriptors. Va"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4",
+      "name": "DeepSeek V4",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 21396,
+          "title": "[Bug][Quantization][A5] W4A8-MXFP4 MoE down_proj scale reshape crashes on odd TP scale-group count",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/21396",
+          "author": "do420",
+          "labels": [
+            "triaged",
+            "quantization",
+            "dsv4.1"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-11-10T02:41:20Z",
+          "updatedAt": "2026-11-24T10:36:22Z",
+          "closedAt": "2026-11-24T10:36:22Z",
+          "mergedAt": null,
+          "comments": 3,
+          "excerpt": "AscendW4A8MXFPDynamicFusedMoEMethod.process weights after loading ( vllm ascend/quantization/methods/w4a8/w4a8 mxfp4.py ) reshapes w2 weight scale 's last dimension into pairs of MX groups: k is intermediate size per partition // group size",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "closed",
+          "score": 5,
+          "titleZh": "[Bug][Quantization][A5] W4A8-MXFP4 MoE down_proj scale reshape crashes on odd TP scale-group count",
+          "excerptZh": "AscendW4A8MXFPDynamicFusedMoEMethod.process 权重 after 加载 ( vllm ascend/量化/methods/w4a8/w4a8 mxfp4.py ) reshapes w2 权重 scale 's last dimension into pairs of MX groups: k is intermediate size per partition // group size"
+        },
+        {
+          "kind": "pr",
+          "number": 21572,
+          "title": "[Refactor][KV Cache] Centralize shared-tuple cache planning",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21572",
+          "author": "do420",
+          "labels": [
+            "module:tests",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-11T08:45:28Z",
+          "updatedAt": "2026-11-24T10:36:46Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Centralizes DeepSeek V4’s shared-tuple grouping, page buckets, trailing MTP slots, admission divisor, and tensor descriptors in vllm ascend/models/deepseek v4/cache config.py as part of 21053. The Ascend builder’s explicit-block entry point",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Refactor][KV 缓存] 集中化共享元组缓存规划",
+          "excerptZh": "Centralizes DeepSeek V4’s 共享-tuple grouping, page buckets, trailing MTP slots, admission divisor, and tensor descriptors in vllm ascend/models/deepseek v4/缓存 配置.py as part of 21053. The Ascend builder’s explicit-block entry point"
+        },
+        {
+          "kind": "pr",
+          "number": 21658,
+          "title": "[Performance][DSV4.1] Shard DeepSeek V4.1 indexer query rows across TP ranks",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21658",
+          "author": "jwkkkkkkdada",
+          "labels": [
+            "module:tests",
+            "ready-precise"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-12T03:18:27Z",
+          "updatedAt": "2026-11-24T10:22:49Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "DeepSeek V4.1 replicates the indexer across tensor-parallel ranks. Each rank projects and scores the same query rows against its local copy of Index K. This PR assigns query rows to TP ranks before the indexer projections, RoPE, and quantiz",
+          "modelIds": [
+            "ds-v4.1",
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][DSV4.1] 跨 TP 排名的分片 DeepSeek V4.1 索引器查询行",
+          "excerptZh": "DeepSeek V4.1 replicates the 索引器 across tensor-parallel ranks. Each rank projects and scores the same query rows against its local copy of Index K. This PR assigns query rows to TP ranks before the 索引器 projections, RoPE, and quantiz"
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "name": "平台与通用",
+      "family": "平台与通用",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 21399,
+          "title": "[BugFix][Quantization] Pad odd W4A8-MXFP4 MoE down_proj scale groups under TP",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21399",
+          "author": "do420",
+          "labels": [
+            "module:tests",
+            "module:quantization",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-11-10T02:42:45Z",
+          "updatedAt": "2026-11-24T10:36:20Z",
+          "closedAt": "2026-11-24T10:36:20Z",
+          "mergedAt": "2026-11-24T10:36:20Z",
+          "comments": 0,
+          "excerpt": "AscendW4A8MXFPDynamicFusedMoEMethod.process weights after loading reshapes w2 weight scale 's last dimension into pairs of MX groups. A TP shard can leave intermediate size per partition // group size odd (e.g. moe intermediate size=2304 , ",
+          "modelIds": [],
+          "action": "merged",
+          "score": 5,
+          "titleZh": "[BugFix][Quantization] Pad odd W4A8-MXFP4 MoE down_proj scale groups under TP",
+          "excerptZh": "AscendW4A8MXFPDynamicFusedMoEMethod.process 权重 after 加载 reshapes w2 权重 scale 's last dimension into pairs of MX groups. A TP shard can leave intermediate size per partition // group size odd (e.g. moe intermediate size=2304 ,"
+        }
+      ]
+    },
+    {
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "family": "Kimi",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23054,
+          "title": "[Feature][Kimi] Integrate localTP, C8 draft preprocessing, KDA commit and MegaKDA/MegaDSA decode",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23054",
+          "author": "Dawn952",
           "labels": [
             "documentation",
             "module:tests",
@@ -137,166 +368,106 @@
             "module:quantization"
           ],
           "state": "open",
-          "draft": false,
-          "createdAt": "2026-11-03T06:36:54Z",
-          "updatedAt": "2026-11-23T19:03:45Z",
+          "draft": true,
+          "createdAt": "2026-11-24T09:12:33Z",
+          "updatedAt": "2026-11-24T10:22:15Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "This pull request introduces an experimental DeepGEMM-Ascend routed FP8 x FP4 MegaMoE backend for Ascend950, specifically supporting DeepSeek V4.1. It adds configuration validation, weight preparation, and integration with the fused MoE com",
+          "excerpt": "Integrate the Kimi K3.1 decode changes on Ascend main. The integration started at b776261e32 . The primary eight-node benchmark and the single-node C8 ablations both use four concurrent requests per NPU. Change Implementation and dispatch -",
           "modelIds": [
-            "ds-v4.1"
+            "kimi-k3"
           ],
-          "action": "updated",
-          "score": 3,
-          "titleZh": "[Ops][Feature] 新增 DeepGEMM-Ascend routed FP8 x FP4 MegaMoE backend",
-          "excerptZh": "This pull request introduces an experimental DeepGEMM-Ascend routed FP8 x FP4 MegaMoE backend for Ascend950, specifically supporting DeepSeek V4.1. It adds 配置 validation, 权重 preparation, and integration with the 融合 MoE com"
+          "action": "opened",
+          "score": 5,
+          "titleZh": "[Feature][Kimi] Integrate localTP, C8 draft preprocessing, KDA commit and MegaKDA/MegaDSA 解码",
+          "excerptZh": "Integrate the Kimi K3.1 解码 changes on Ascend main. The integration started at b776261e32 . The primary eight-node benchmark and the single-node C8 ablations both use four concurrent requests per NPU. Change Implementation and dispatch -"
         },
         {
           "kind": "pr",
-          "number": 20234,
-          "title": "[BugFix][MoE] Share MegaMoE symmetric storage with the DSpark draft",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/20234",
-          "author": "linfeng-yuan",
-          "labels": [
-            "module:tests",
-            "module:ops"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-10-29T08:04:23Z",
-          "updatedAt": "2026-11-23T17:11:13Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "DeepSeek V4.1 with DSpark and CANN MegaMoE can create separate symmetric buffers for the target and draft on the same MC2 group. Their native communication contexts interfere, preventing this configuration from running on Ascend A5. Keep on",
-          "modelIds": [
-            "ds-v4.1"
-          ],
-          "action": "updated",
-          "score": 3,
-          "titleZh": "[BugFix][MoE] Share MegaMoE symmetric storage with the DSpark draft",
-          "excerptZh": "DeepSeek V4.1 with DSpark and CANN MegaMoE can create separate symmetric buffers for the target and draft on the same MC2 group. Their native 通信 contexts interfere, preventing this 配置 from running on Ascend A5. Keep on"
-        },
-        {
-          "kind": "pr",
-          "number": 22331,
-          "title": "[Performance] Optimize DeepSeek V4.1 PCP gather buffers and C2 packing",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/22331",
-          "author": "lcg1215",
+          "number": 23002,
+          "title": "[Feature] Integrate MegaRecurrentKda for Kimi decode on A5",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23002",
+          "author": "MAyang38",
           "labels": [
             "documentation",
             "module:tests",
-            "module:ops"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-11-18T12:27:38Z",
-          "updatedAt": "2026-11-23T16:50:13Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "DeepSeek V4.1 PCP cache updates allocate temporary tensors for padding, All-Gather output, and row restoration on repeated calls. The C2 exchange path also concatenates the complete KV and gate-score projections before selecting and copying",
-          "modelIds": [
-            "ds-v4.1"
-          ],
-          "action": "updated",
-          "score": 3,
-          "titleZh": "[Performance] 优化 DeepSeek V4.1 PCP 收集缓冲区和 C2 打包",
-          "excerptZh": "DeepSeek V4.1 PCP 缓存 更新 allocate temporary tensors for padding, All-Gather output, and row restoration on repeated calls. The C2 exchange path also concatenates the complete KV and gate-score projections before selecting and copying"
-        },
-        {
-          "kind": "pr",
-          "number": 22341,
-          "title": "[Feature][Spec Decode] Add HCCL batch-sharded DSpark sampling for DeepSeek V4.1",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/22341",
-          "author": "lcg1215",
-          "labels": [
-            "module:ops"
+            "module:ops",
+            "module:core",
+            "module:quantization"
           ],
           "state": "open",
           "draft": true,
-          "createdAt": "2026-11-18T13:50:05Z",
-          "updatedAt": "2026-11-23T19:02:43Z",
+          "createdAt": "2026-11-24T03:02:00Z",
+          "updatedAt": "2026-11-24T10:07:59Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "Compared with the baseline, the optimized implementation demonstrates: - 0.25% improvement in global output throughput. - 2.64% improvement in prefill throughput. - 2.57% reduction in average TTFT. - 5.89% reduction in P90 TTFT. - Comparabl",
+          "excerpt": "Add an experimental Kimi K3.1 decode backend for Ascend 950 using the public npu mega recurrent kda and npu mega recurrent kda metadata interfaces. The Ascend 950 wheel is built from 86248e13e6ea7c756d9932cbee4031973c542dbc . Upstream model",
           "modelIds": [
-            "ds-v4.1"
+            "kimi-k3"
           ],
-          "action": "updated",
-          "score": 2,
-          "titleZh": "[Feature][Spec Decode] 新增 HCCL batch-sharded DSpark sampling for DeepSeek V4.1",
-          "excerptZh": "Compared with the baseline, the optimized implementation demonstrates: - 0.25% improvement in global output 吞吐. - 2.64% improvement in 预填充 吞吐. - 2.57% reduction in average TTFT. - 5.89% reduction in P90 TTFT. - Comparabl"
-        }
-      ]
-    },
-    {
-      "id": "minimax-m2",
-      "name": "MiniMax-M2",
-      "family": "MiniMax",
-      "items": [
+          "action": "opened",
+          "score": 5,
+          "titleZh": "[Feature] Integrate MegaRecurrentKda for Kimi 解码 on A5",
+          "excerptZh": "新增 an experimental Kimi K3.1 解码 backend for Ascend 950 using the public npu mega recurrent kda and npu mega recurrent kda 元数据 interfaces. The Ascend 950 wheel is built from 86248e13e6ea7c756d9932cbee4031973c542dbc . Upstream model"
+        },
         {
-          "kind": "issue",
-          "number": 4278,
-          "title": "[Feature]: 是否考虑支持MiniMax-M2",
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/4278",
-          "author": "XiaoHanChina",
+          "kind": "pr",
+          "number": 22247,
+          "title": "merge-test-kimi-k31-to-v0.30.0",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22247",
+          "author": "XDKejin",
           "labels": [
-            "feature request",
-            "stale",
-            "wait-feedback"
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:quantization",
+            "module:tools",
+            "merge-conflicts"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2025-11-19T09:21:36Z",
-          "updatedAt": "2026-11-23T16:34:36Z",
+          "createdAt": "2026-11-18T03:19:11Z",
+          "updatedAt": "2026-11-24T10:26:40Z",
           "closedAt": null,
           "mergedAt": null,
-          "comments": 4,
-          "excerpt": "问题简介 请问咱们是否有支持MinMax-M2模型的计划，预计什么时候发布版本。目前采用v0.11.0rc1命令，指定 --reasoning-parser minimax m2 append think 参数时，无法识别。 问题详情 在华为升腾环境，基于ascend/vllm-ascend:v0.11.0rc1，按照MiniMax-M2官方命令启动镜像时报错: Alternatives No response Additional context No response",
+          "comments": 0,
+          "excerpt": "Does this PR introduce any user-facing change? --- Checklist Testing - [ ] Boundary / edge-case coverage : I reviewed whether this change involves boundary conditions (e.g. empty input, single/zero element, min/max values, off-by-one, seque",
           "modelIds": [
-            "minimax-m2"
+            "kimi-k3"
           ],
           "action": "updated",
-          "score": 6,
-          "titleZh": "[Feature] 是否考虑支持MiniMax-M2",
-          "excerptZh": "问题简介 请问咱们是否有支持MinMax-M2模型的计划，预计什么时候发布版本。目前采用v0.11.0rc1命令，指定 --reasoning-parser minimax m2 append think 参数时，无法识别。 问题详情 在华为升腾环境，基于ascend/vllm-ascend:v0.11.0rc1，按照MiniMax-M2官方命令启动镜像时报错: Alternatives No response Additional context No response"
-        }
-      ]
-    },
-    {
-      "id": "glm-4",
-      "name": "GLM-4",
-      "family": "GLM",
-      "items": [
+          "score": 3,
+          "titleZh": "合并-test-kimi-k31-to-v0.30.0",
+          "excerptZh": "[] 清单 Testing - Boundary / edge-case coverage : I reviewed whether this change involves boundary conditions (e.g. empty input, single/zero element, min/max values, off-by-one, seque"
+        },
         {
-          "kind": "issue",
-          "number": 5514,
-          "title": "[Bug]: vllm-ascend部署GLM4.6V报错：AttributeError: 'NPUModelRunner' object has no attribute 'mm_budget'",
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/5514",
-          "author": "smielchk",
+          "kind": "pr",
+          "number": 21675,
+          "title": "[Feature] support MLA attention mode for Kimi-K3.1 DFlash2 draft models",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21675",
+          "author": "sunny-rain-63",
           "labels": [
-            "bug",
-            "stale",
-            "wait-feedback"
+            "module:tests",
+            "module:ops"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2025-12-30T07:35:08Z",
-          "updatedAt": "2026-11-23T16:34:33Z",
+          "createdAt": "2026-11-12T06:15:21Z",
+          "updatedAt": "2026-11-24T10:05:07Z",
           "closedAt": null,
           "mergedAt": null,
-          "comments": 5,
-          "excerpt": "",
+          "comments": 0,
+          "excerpt": "Checkpoints such as RadixArk/Kimi-K3.1-Dflash2-Preview declare dflash config.attention mode=\"mla\" and store DeepSeek-style MLA draft weights ( q a proj / kv a proj with mqa / kv a layernorm / kv b proj / q b proj / o proj ), which the GQA-o",
           "modelIds": [
-            "glm-4"
+            "kimi-k3"
           ],
           "action": "updated",
-          "score": 6,
-          "titleZh": "[Bug] vllm-ascend部署GLM4.6V报错：AttributeError: 'NPUModelRunner' object has no attribute 'mm_budget'",
-          "excerptZh": ""
+          "score": 3,
+          "titleZh": "[Feature] 支持 MLA 注意力 mode for Kimi-K3.1 DFlash2 draft models",
+          "excerptZh": "检查点 such as RadixArk/Kimi-K3.1-Dflash2-Preview declare dflash 配置.注意力 mode=\"mla\" and store DeepSeek-style MLA draft 权重 ( q a proj / kv a proj with mqa / kv a layernorm / kv b proj / q b proj / o proj ), which the GQA-o"
         }
       ]
     },
@@ -305,35 +476,6 @@
       "name": "Qwen3.8",
       "family": "Qwen",
       "items": [
-        {
-          "kind": "pr",
-          "number": 20311,
-          "title": "[Feature][Model] Enable Qwen3.8 Flash Next PP and SP",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/20311",
-          "author": "Lethobenthos20",
-          "labels": [
-            "module:tests",
-            "module:ops",
-            "module:core",
-            "ready-precise",
-            "ci-run"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-10-30T02:57:09Z",
-          "updatedAt": "2026-11-23T21:04:27Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "Summary Adapt the existing Qwen3.8/Qwen4-Exp pipeline-parallel (PP) and sequence-parallel (SP/FlashComm1) work from Lethobenthos20/vllm-ascend 4 onto the current vllm-project/vllm-ascend main , then make the packed QSA/GDN/PLE KV-cache layo",
-          "modelIds": [
-            "qwen3.8"
-          ],
-          "action": "updated",
-          "score": 3,
-          "titleZh": "[Feature][模型] 启用 Qwen3.8 Flash Next PP 和 SP",
-          "excerptZh": "Summary Adapt the existing Qwen3.8/Qwen4-Exp pipeline-parallel (PP) and 序列-parallel (SP/FlashComm1) work from Lethobenthos20/vllm-ascend 4 onto the current vllm-project/vllm-ascend main , then make the packed QSA/GDN/PLE KV-缓存 layo"
-        },
         {
           "kind": "pr",
           "number": 21627,
@@ -350,7 +492,7 @@
           "state": "open",
           "draft": false,
           "createdAt": "2026-11-11T13:23:20Z",
-          "updatedAt": "2026-11-23T18:26:28Z",
+          "updatedAt": "2026-11-24T10:19:46Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
@@ -365,10 +507,10 @@
         },
         {
           "kind": "pr",
-          "number": 20949,
-          "title": "[Feature][KV Pool] Enable Qwen4Exp prefill offload with model reuse rules",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/20949",
-          "author": "cocobronie2333-dot",
+          "number": 22201,
+          "title": "[BugFix] Correct Qwen3.8-Flash-Next Mamba state copies on main",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22201",
+          "author": "sustech-lz",
           "labels": [
             "documentation",
             "module:tests",
@@ -378,46 +520,101 @@
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-11-04T11:07:46Z",
-          "updatedAt": "2026-11-23T16:51:10Z",
+          "createdAt": "2026-11-17T12:46:52Z",
+          "updatedAt": "2026-11-24T10:09:50Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "Qwen4Exp 128K prefill/decode benchmark — 2026-11-23 Tested Qwen4Exp (Qwen3.8-Flash-Next W8A8) on two matching hosts, each with eight Ascend 950DT NPUs, driver 25.6.0, CANN 9.2.1, and the same r50 container image ( aa5e2bf3ec92 ). Prefill an",
+          "excerpt": "Fix Qwen3.8-Flash-Next Mamba state ownership when requests are reordered or cache blocks are copied, porting the state-copy fix from 21730 to current main . This PR contains the Mamba state-copy fix ( 9ce90eba9 ) and the release note ( f113",
           "modelIds": [
             "qwen3.8"
           ],
           "action": "updated",
           "score": 3,
-          "titleZh": "[Feature][KV Pool] 启用 Qwen4Exp 预填充 卸载 with model reuse rules",
-          "excerptZh": "Qwen4Exp 128K 预填充/解码 benchmark — 2026-11-23 Tested Qwen4Exp (Qwen3.8-Flash-Next W8A8) on two matching hosts, each with eight Ascend 950DT NPUs, driver 25.6.0, CANN 9.2.1, and the same r50 container image ( aa5e2bf3ec92 ). 预填充 an"
+          "titleZh": "[BugFix] 更正主分支上的 Qwen3.8-Flash-Next Mamba 状态副本",
+          "excerptZh": "修复 Qwen3.8-Flash-Next Mamba state ownership when requests are reordered or 缓存 blocks are copied, porting the state-copy 修复 from 21730 to current main . This PR contains the Mamba state-copy 修复 ( 9ce90eba9 ) and the release note ( f113"
         },
         {
           "kind": "pr",
-          "number": 21844,
-          "title": "[Test] Add A2 KV-pool protection cases for Qwen3.8-27B W8A8",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/21844",
-          "author": "xiapeih628-bit",
+          "number": 21295,
+          "title": "[Feature] Share the QSA top-k buffer across layers for Qwen4Exp",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21295",
+          "author": "HF-001",
           "labels": [
-            "module:tests",
-            "merge-conflicts",
-            "ready-precise"
+            "documentation",
+            "module:tests"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-11-13T09:51:34Z",
-          "updatedAt": "2026-11-23T18:40:22Z",
+          "createdAt": "2026-11-09T03:03:33Z",
+          "updatedAt": "2026-11-24T10:04:58Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "Adds four single-node kv both scenarios guarding the two-card A2 pooling matrix (mooncake/memcache backends x bulk/layerwise transfer, tier-2 DRAM and tier-3 SSD-armed) for the hybrid-GDN Qwen3.8-27B W8A8 model: scenario backend mode tier -",
+          "excerpt": "Qwen3.8-Flash-Next allocates a separate Top-K index buffer for each target QSA layer on Ascend. During sequential execution, each layer writes and consumes its selection before the next QSA layer runs. This PR reuses one non-persistent scra",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature] Share the QSA top-k buffer across layers for Qwen4Exp",
+          "excerptZh": "Qwen3.8-Flash-Next allocates a separate Top-K index buffer for each target QSA layer on Ascend. During sequential execution, each layer writes and consumes its selection before the next QSA layer runs. This PR reuses one non-persistent scra"
+        },
+        {
+          "kind": "pr",
+          "number": 20311,
+          "title": "[Feature][Model] Enable Qwen3.8 Flash Next PP and SP",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/20311",
+          "author": "Lethobenthos20",
+          "labels": [
+            "module:tests",
+            "module:core",
+            "merge-conflicts",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-10-30T02:57:09Z",
+          "updatedAt": "2026-11-24T09:24:00Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Summary Adapt the existing Qwen3.8/Qwen4-Exp pipeline-parallel (PP) and sequence-parallel (SP/FlashComm1) work from Lethobenthos20/vllm-ascend 4 onto the current vllm-project/vllm-ascend main , then make the packed QSA/GDN/PLE KV-cache layo",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][模型] 启用 Qwen3.8 Flash Next PP 和 SP",
+          "excerptZh": "Summary Adapt the existing Qwen3.8/Qwen4-Exp pipeline-parallel (PP) and 序列-parallel (SP/FlashComm1) work from Lethobenthos20/vllm-ascend 4 onto the current vllm-project/vllm-ascend main , then make the packed QSA/GDN/PLE KV-缓存 layo"
+        },
+        {
+          "kind": "pr",
+          "number": 22205,
+          "title": "[Test] Add A2 TP8 KV-pool A/B protection cases to the nightly matrix",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22205",
+          "author": "xiapeih628-bit",
+          "labels": [
+            "module:tests",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-17T13:04:02Z",
+          "updatedAt": "2026-11-24T09:51:46Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "The KV-pool protection matrix had two gaps on A2: the Qwen3.8 pair covers the single-card column and the A3 four-card pair covers GLM, but the A2 eight-card column (GLM-5.3-Flash via memcache, DeepSeek-V4.1-Flash via mooncake) had no CI cov",
           "modelIds": [
             "qwen3.8"
           ],
           "action": "updated",
           "score": 0,
-          "titleZh": "[Test] 为 Qwen3.8-27B W8A8 添加 A2 KV 池保护案例",
-          "excerptZh": "Adds four single-node kv both scenarios guarding the two-card A2 池化 matrix (mooncake/memcache backends x bulk/layerwise transfer, tier-2 DRAM and tier-3 SSD-armed) for the hybrid-GDN Qwen3.8-27B W8A8 model: scenario backend mode tier -"
+          "titleZh": "[Test] 将 A2 TP8 KV-pool A/B 保护案例添加到夜间矩阵中",
+          "excerptZh": "The KV-pool protection matrix had two gaps on A2: the Qwen3.8 pair covers the single-card column and the A3 four-card pair covers GLM, but the A2 eight-card column (GLM-5.3-Flash via memcache, DeepSeek-V4.1-Flash via mooncake) had no CI cov"
         }
       ]
     },
@@ -441,7 +638,7 @@
           "state": "open",
           "draft": false,
           "createdAt": "2026-11-10T08:51:58Z",
-          "updatedAt": "2026-11-23T18:16:46Z",
+          "updatedAt": "2026-11-24T09:58:00Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
@@ -454,59 +651,6 @@
           "score": 3,
           "titleZh": "[Performance][DFlash2] Use device-length FA3 for Qwen DFlash2 drafts",
           "excerptZh": "On Ascend A2/A3, the 注意力 selector can use FA3 for both the full-注意力 layers in a supported Qwen3-Next or Qwen3.5 hybrid target and the 注意力 layers in its DFlash2 draft. Both roles require the DFlash 投机 method and a"
-        },
-        {
-          "kind": "pr",
-          "number": 21582,
-          "title": "[BugFix][Attention] Honor EncoderOnlyAttentionSpec in Ascend attention metadata",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/21582",
-          "author": "tomzw11",
-          "labels": [
-            "module:tests",
-            "ready-precise",
-            "ci-run"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-11-11T09:24:58Z",
-          "updatedAt": "2026-11-23T16:30:14Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "Qwen3.5-family hybrid models run bidirectional full-attention layers when is causal=False . vLLM marks those layers ENCODER ONLY and the model runner creates an EncoderOnlyAttentionSpec group that keeps no KV cache. On GPU, the backend disp",
-          "modelIds": [
-            "qwen3.5"
-          ],
-          "action": "updated",
-          "score": 3,
-          "titleZh": "[BugFix][Attention] 遵循 EncoderOnlyAttentionSpec in Ascend 注意力 元数据",
-          "excerptZh": "Qwen3.5-family hybrid models run bidirectional full-注意力 layers when is causal=False . vLLM marks those layers ENCODER ONLY and the model runner creates an EncoderOnlyAttentionSpec group that keeps no KV 缓存. On GPU, the backend disp"
-        },
-        {
-          "kind": "pr",
-          "number": 22160,
-          "title": "[Refactor][MRV2] Reuse upstream KV allocation for Qwen3.5 hybrid cache",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/22160",
-          "author": "lilillian",
-          "labels": [
-            "module:tests",
-            "merge-conflicts"
-          ],
-          "state": "open",
-          "draft": true,
-          "createdAt": "2026-11-17T08:08:16Z",
-          "updatedAt": "2026-11-23T22:06:29Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "Reuse the vLLM v0.33.0 KV-cache allocator for Qwen3.5-style FullAttention/GDN hybrid models in MRV2. The upstream allocator places complete manager pages in the shared backing allocation. Ascend then splits those pages into K/V kernel-block",
-          "modelIds": [
-            "qwen3.5"
-          ],
-          "action": "updated",
-          "score": 2,
-          "titleZh": "[Refactor][MRV2] Reuse upstream KV allocation for Qwen3.5 hybrid 缓存",
-          "excerptZh": "Reuse the vLLM v0.33.0 KV-缓存 allocator for Qwen3.5-style FullAttention/GDN hybrid models in MRV2. The upstream allocator places complete manager pages in the 共享 backing allocation. Ascend then splits those pages into K/V 内核-block"
         }
       ]
     },
@@ -530,7 +674,7 @@
           "state": "open",
           "draft": false,
           "createdAt": "2026-11-10T08:51:58Z",
-          "updatedAt": "2026-11-23T18:16:46Z",
+          "updatedAt": "2026-11-24T09:58:00Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
@@ -547,153 +691,69 @@
       ]
     },
     {
-      "id": "glm-5",
-      "name": "GLM-5",
-      "family": "GLM",
-      "items": [
-        {
-          "kind": "pr",
-          "number": 22691,
-          "title": "[Refactor][Model] Share GLM5Next last-stage target embedding with MTP",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/22691",
-          "author": "Liuchenbing-2026",
-          "labels": [
-            "module:tests",
-            "ci-run"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-11-20T16:21:31Z",
-          "updatedAt": "2026-11-23T17:57:25Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "Part of 21537 (GLM5Next MTP migration). Glm5NextModel currently creates embed tokens only on the first PP stage, so Glm5NextMTP.load weights() reloads the global model.embed tokens.weight into the draft model as a local fallback. Move globa",
-          "modelIds": [
-            "glm-5"
-          ],
-          "action": "updated",
-          "score": 3,
-          "titleZh": "[Refactor][Model] Share GLM5Next last-stage target embedding with MTP",
-          "excerptZh": "Part of 21537 (GLM5Next MTP migration). Glm5NextModel currently creates embed tokens only on the first PP stage, so Glm5NextMTP.load 权重() reloads the global model.embed tokens.权重 into the draft model as a local fallback. Move globa"
-        }
-      ]
-    },
-    {
-      "id": "ds-v4",
-      "name": "DeepSeek V4",
+      "id": "ds-v4-flash",
+      "name": "DeepSeek V4 Flash",
       "family": "DeepSeek",
       "items": [
         {
           "kind": "pr",
-          "number": 22673,
-          "title": "[Performance][Ops] Restore A3 HC kernel optimizations with the workspace minimum",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/22673",
-          "author": "xingcanlee",
-          "labels": [
-            "module:tests",
-            "ready-precise",
-            "ci-run"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-11-20T12:52:26Z",
-          "updatedAt": "2026-11-23T17:12:51Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "Restore the A3 hc pre and hc post kernel optimizations and operator tests from 22187. 22637 temporarily reverted them to unblock main after the DeepSeek V4 Flash sleep/wake nightly failure. Keep the workspace fix from 22638 in the same PR a",
-          "modelIds": [
-            "ds-v4"
-          ],
-          "action": "updated",
-          "score": 3,
-          "titleZh": "[Performance][Ops] 恢复 A3 HC 内核 优化 with the workspace minimum",
-          "excerptZh": "恢复 the A3 hc pre and hc post 内核 优化 and operator tests from 22187. 22637 temporarily reverted them to unblock main after the DeepSeek V4 Flash sleep/wake 夜间 failure. Keep the workspace 修复 from 22638 in the same PR a"
-        },
-        {
-          "kind": "pr",
-          "number": 21708,
-          "title": "[Feature][LoRA] Extend DeepSeek-V4 LoRA target mapping and quantized MoE support",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/21708",
-          "author": "Liuchenbing-2026",
+          "number": 22886,
+          "title": "[Feature][KV Pool] Support DeepSeek-V4-Flash Mooncake layerwise offload",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22886",
+          "author": "Q1uqh",
           "labels": [
             "documentation",
             "module:tests",
-            "module:ops",
-            "module:core",
-            "module:quantization",
-            "ready-precise",
-            "ready",
-            "ci-run"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-11-12T09:22:32Z",
-          "updatedAt": "2026-11-23T16:59:45Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "This PR extends the Ascend DeepSeek-V4.1 attention, shared-expert, and quantized MoE LoRA implementation (shared base commit 8d574a051 ) to DeepSeek-V4 ( AscendDeepseekV4ForCausalLM ). Concretely, on top of the shared foundation commit 8d57",
-          "modelIds": [
-            "ds-v4"
-          ],
-          "action": "updated",
-          "score": 3,
-          "titleZh": "[Feature][LoRA] 扩展 DeepSeek-V4 LoRA 目标映射和量化 MoE 支持",
-          "excerptZh": "This PR extends the Ascend DeepSeek-V4.1 注意力, 共享-expert, and quantized MoE LoRA implementation (共享 base commit 8d574a051 ) to DeepSeek-V4 ( AscendDeepseekV4ForCausalLM ). Concretely, on top of the 共享 foundation commit 8d57"
-        },
-        {
-          "kind": "pr",
-          "number": 21177,
-          "title": "[Performance][DSV4.1] Project sequence shards before all-gather",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/21177",
-          "author": "frankie-ys",
-          "labels": [
-            "module:tests",
-            "module:core",
             "merge-conflicts"
           ],
           "state": "open",
-          "draft": false,
-          "createdAt": "2026-11-06T07:19:16Z",
-          "updatedAt": "2026-11-23T16:31:40Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "With DeepSeek V4.1 sequence parallelism, each TP rank currently gathers the full hidden states before computing replicated attention input projections. This repeats the same projection work across ranks. This PR computes those projections o",
-          "modelIds": [
-            "ds-v4"
-          ],
-          "action": "updated",
-          "score": 3,
-          "titleZh": "[Performance][DSV4.1] Project 序列 shards before all-gather",
-          "excerptZh": "With DeepSeek V4.1 序列 parallelism, each TP rank currently gathers the full hidden states before computing replicated 注意力 input projections. This repeats the same projection work across ranks. This PR computes those projections o"
-        },
-        {
-          "kind": "pr",
-          "number": 22678,
-          "title": "[Refactor][KV Cache] Move DeepSeek V4 grouping to the model hook",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/22678",
-          "author": "do420",
-          "labels": [
-            "module:tests"
-          ],
-          "state": "open",
           "draft": true,
-          "createdAt": "2026-11-20T13:35:40Z",
-          "updatedAt": "2026-11-23T16:56:06Z",
+          "createdAt": "2026-11-23T07:18:46Z",
+          "updatedAt": "2026-11-24T09:33:44Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "This draft depends on 21572. Once 21572 is merged, I’ll rebase this branch onto main and mark this PR ready for review. The follow-up diff shows the changes on top of 21572. Follow-up to 21572 and the model-owned grouping discussion. DeepSe",
+          "excerpt": "Enable Mooncake layerwise KV offload for DeepSeek-V4-Flash in prefill/decode disaggregation. The patch integrates named cache components with shared-buffer planning and accounts for the physical buffers in the KV cache budget. It also adds ",
           "modelIds": [
-            "ds-v4"
+            "ds-v4-flash"
           ],
           "action": "updated",
           "score": 2,
-          "titleZh": "[Refactor][KV Cache] Move DeepSeek V4 grouping to the model hook",
-          "excerptZh": "This draft depends on 21572. Once 21572 is merged, I’ll rebase this branch onto main and mark this PR ready for review. The follow-up diff shows the changes on top of 21572. Follow-up to 21572 and the model-owned grouping discussion. DeepSe"
+          "titleZh": "[Feature][KV Pool] 支持 DeepSeek-V4-Flash Mooncake layerwise 卸载",
+          "excerptZh": "启用 Mooncake layerwise KV 卸载 for DeepSeek-V4-Flash in 预填充/解码 disaggregation. The patch integrates named 缓存 components with 共享-buffer planning and accounts for the physical buffers in the KV 缓存 budget. It also adds"
+        }
+      ]
+    },
+    {
+      "id": "llama",
+      "name": "Llama",
+      "family": "其他",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 19678,
+          "title": "[Test] Add IQuest-Coder-V1-40B-Instruct accuracy config via hf_overrides",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/19678",
+          "author": "yanggg1133",
+          "labels": [
+            "documentation",
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-10-23T16:14:37Z",
+          "updatedAt": "2026-11-24T09:50:04Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Closes 10662. Parent task: 9079. What & Why IQuest-Coder-V1-40B-Instruct is a standard LLaMA backbone behind a custom architecture name ( IQuestCoderForCausalLM , verified against config.json + safetensors key layout: 723 keys, all standard",
+          "modelIds": [
+            "llama"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Test] 新增 IQuest-Coder-V1-40B-Instruct 精度 配置 via hf_overrides",
+          "excerptZh": "Closes 10662. Parent task: 9079. What & Why IQuest-Coder-V1-40B-Instruct is a standard LLaMA backbone behind a custom architecture name ( IQuestCoderForCausalLM , verified against 配置.json + safetensors key layout: 723 keys, all standard"
         }
       ]
     },
@@ -704,133 +764,30 @@
       "items": [
         {
           "kind": "pr",
-          "number": 22935,
-          "title": "[Feature] Support mrope_section [8, 12, 12] in fused MRoPE",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/22935",
-          "author": "yangly0754",
+          "number": 19531,
+          "title": "[Test] Add Qwen2.5-1.5B-apeach classification e2e test and tutorial (issue #10680)",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/19531",
+          "author": "yanggg1133",
           "labels": [
+            "documentation",
             "module:tests",
-            "module:ops",
-            "ci-run"
+            "ready-precise"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-11-23T10:29:33Z",
-          "updatedAt": "2026-11-23T16:52:34Z",
+          "createdAt": "2026-10-22T15:28:00Z",
+          "updatedAt": "2026-11-24T09:50:02Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "3708 introduced the fused MRoPE operator but only whitelisted mrope section == [16, 24, 24] (validated for Qwen2.5-VL at the time). MinerU2.5-Pro-2605-1.2B (Qwen2-VL) uses mrope section: [8, 12, 12] , so it silently fell back to the decompo",
+          "excerpt": "What does this PR do? Adds a functional e2e classification test for jason9693/Qwen2.5-1.5B-apeach (Korean harmful-content classifier, Qwen2ForSequenceClassification ) plus a user-facing tutorial, per 10680. Acceptance-criteria scoping (expl",
           "modelIds": [
             "qwen2.5"
           ],
           "action": "updated",
-          "score": 3,
-          "titleZh": "[Feature][8, 12, 12] 支持 mrope_section in 融合 MRoPE",
-          "excerptZh": "[16, 24, 24][8, 12, 12] 3708 introduced the 融合 MRoPE operator but only whitelisted mrope section == (validated for Qwen2.5-VL at the time). MinerU2.5-Pro-2605-1.2B (Qwen2-VL) uses mrope section: , so it silently fell back to the decompo"
-        }
-      ]
-    },
-    {
-      "id": "glm-5.2",
-      "name": "GLM-5.2",
-      "family": "GLM",
-      "items": [
-        {
-          "kind": "pr",
-          "number": 20478,
-          "title": "[Feature] Sparse KV Offload: Shared Indexer Only Optimization",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/20478",
-          "author": "eillon",
-          "labels": [
-            "documentation",
-            "module:tests",
-            "module:core",
-            "merge-conflicts"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-10-31T09:21:37Z",
-          "updatedAt": "2026-11-23T16:30:47Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "This PR introduces the offload shared indexer only optimization for layered-indexer models (such as GLM-5.2) in sparse KV offloading. It keeps the KV cache of full (indexer-owner) layers resident in NPU HBM paged caches, while offloading on",
-          "modelIds": [
-            "glm-5.2"
-          ],
-          "action": "updated",
-          "score": 3,
-          "titleZh": "[Feature] 稀疏 KV 卸载: 共享 索引器 Only 优化",
-          "excerptZh": "This PR introduces the 卸载 共享 索引器 only 优化 for layered-索引器 models (such as GLM-5.2) in 稀疏 KV offloading. It keeps the KV 缓存 of full (索引器-owner) layers resident in NPU HBM paged caches, while offloading on"
-        }
-      ]
-    },
-    {
-      "id": "kimi-k3",
-      "name": "Kimi K3",
-      "family": "Kimi",
-      "items": [
-        {
-          "kind": "pr",
-          "number": 22779,
-          "title": "[BugFix][Quantization] Route native Kimi-K3 MXFP4 checkpoints through Ascend",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/22779",
-          "author": "hust17yixuan",
-          "labels": [
-            "module:tests",
-            "module:core",
-            "module:quantization",
-            "ready-precise",
-            "ci-run"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-11-22T09:51:08Z",
-          "updatedAt": "2026-11-23T16:02:32Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "Native Kimi-K3 checkpoints store compressed-tensors packed MXFP4 weights without an input activation recipe. Upstream vLLM normalizes their quantization method to mxfp4 , which currently fails the NPU platform's supported-method check befor",
-          "modelIds": [
-            "kimi-k3"
-          ],
-          "action": "updated",
-          "score": 3,
-          "titleZh": "[BugFix][Quantization] Route native Kimi-K3 MXFP4 检查点 through Ascend",
-          "excerptZh": "Native Kimi-K3 检查点 store compressed-tensors packed MXFP4 权重 without an input activation recipe. Upstream vLLM normalizes their 量化 method to mxfp4 , which currently fails the NPU platform's supported-method check befor"
-        }
-      ]
-    },
-    {
-      "id": "internvl",
-      "name": "InternVL",
-      "family": "其他",
-      "items": [
-        {
-          "kind": "pr",
-          "number": 22803,
-          "title": "[Doc][Recipe] Add InternVL3.5 38B and 241B-A28B Ascend A3 deployment recipe",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/22803",
-          "author": "1shi-xiao",
-          "labels": [
-            "recipe"
-          ],
-          "state": "open",
-          "draft": true,
-          "createdAt": "2026-11-22T17:11:16Z",
-          "updatedAt": "2026-11-23T19:15:00Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "Summary Add separate Atlas A3 W8A8 recipes for InternVL3.5 38B and 241B-A28B. The existing notes link to the fixed Guide's image request. The 38B Guide uses four logical devices and port 2002. The 241B Guide uses eight logical devices and p",
-          "modelIds": [
-            "internvl"
-          ],
-          "action": "updated",
-          "score": -1,
-          "titleZh": "[Doc][Recipe] 新增 InternVL3.5 38B and 241B-A28B Ascend A3 deployment recipe",
-          "excerptZh": "Summary 新增 separate Atlas A3 W8A8 recipes for InternVL3.5 38B and 241B-A28B. The existing notes link to the 修复 Guide's image request. The 38B Guide uses four logical devices and port 2002. The 241B Guide uses eight logical devices and p"
+          "score": 0,
+          "titleZh": "[Test] 新增 Qwen2.5-1.5B-apeach classification e2e test and tutorial (issue #10680)",
+          "excerptZh": "What does this PR do? Adds a functional e2e classification test for jason9693/Qwen2.5-1.5B-apeach (Korean harmful-content classifier, Qwen2ForSequenceClassification ) plus a user-facing tutorial, per 10680. Acceptance-criteria scoping (expl"
         }
       ]
     }
