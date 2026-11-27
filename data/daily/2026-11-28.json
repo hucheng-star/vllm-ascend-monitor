@@ -1,0 +1,179 @@
+{
+  "day": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "ds-v4.1",
+      "name": "DeepSeek V4.1",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23583,
+          "title": "[Doc][Misc] Prepare v0.34.0rc1 release on main",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23583",
+          "author": "weiguihua2",
+          "labels": [
+            "documentation",
+            "ci/build"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-27T17:30:01Z",
+          "updatedAt": "2026-11-27T17:34:18Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Prepare v0.34.0rc1 release information on main , aligned with upstream vLLM v0.34.0. Add release notes for DeepSeek-V4.1-Flash, MiniMax-M3.1-Flash, Step-5-preview, Qwen3.8-Flash-Next, and Kimi-K3.1-Pro, covering features, performance, depen",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "opened",
+          "score": 3,
+          "titleZh": "[Doc][Misc] Prepare v0.34.0rc1 release on main",
+          "excerptZh": "Prepare v0.34.0rc1 release information on main , aligned with upstream vLLM v0.34.0. 新增 release notes for DeepSeek-V4.1-Flash, MiniMax-M3.1-Flash, Step-5-preview, Qwen3.8-Flash-Next, and Kimi-K3.1-Pro, covering features, performance, depen"
+        }
+      ]
+    },
+    {
+      "id": "glm-5",
+      "name": "GLM-5",
+      "family": "GLM",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 22691,
+          "title": "[Refactor][Model] Share GLM5Next last-stage target embedding with MTP",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22691",
+          "author": "Liuchenbing-2026",
+          "labels": [
+            "module:tests",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-20T16:21:31Z",
+          "updatedAt": "2026-11-27T17:14:04Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Glm5NextModel already provisions embed tokens on non-first PP stages when spec decode needs target embed(vllm config) holds, yet Glm5NextMTP.load weights() still reloaded global model.embed tokens.weight into the draft model as a fallback. ",
+          "modelIds": [
+            "glm-5"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Refactor][Model] Share GLM5Next last-stage target embedding with MTP",
+          "excerptZh": "Glm5NextModel already provisions embed tokens on non-first PP stages when spec 解码 needs target embed(vllm 配置) holds, yet Glm5NextMTP.load 权重() still reloaded global model.embed tokens.权重 into the draft model as a fallback."
+        }
+      ]
+    },
+    {
+      "id": "qwen3-moe",
+      "name": "Qwen3 MoE",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 20495,
+          "title": "[Feature][MoE] Add CatCCOS MegaMoE backend on Atlas A2 and A3",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/20495",
+          "author": "WanhaoZhang",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "module:core"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-10-31T10:21:16Z",
+          "updatedAt": "2026-11-27T19:44:24Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "A3 full-model validation on 2026-11-28 Tested Qwen3-30B-A3B BF16 on eight A3 devices with TP8, EP8 and eager execution. The six production Python files came from PR commit 5c095bf2 and were checked by hash in the v0.23.0 runtime. The CatCCO",
+          "modelIds": [
+            "qwen3-moe"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Feature][MoE] 新增 CatCCOS MegaMoE backend on Atlas A2 and A3",
+          "excerptZh": "A3 full-model validation on 2026-11-28 Tested Qwen3-30B-A3B BF16 on eight A3 devices with TP8, EP8 and eager execution. The six production Python files came from PR commit 5c095bf2 and were checked by hash in the v0.23.0 运行时. The CatCCO"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4-flash",
+      "name": "DeepSeek V4 Flash",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 20494,
+          "title": "[Feature][MoE] Add CatCCOS MegaMoE backend for DeepSeek-V4-Flash on Ascend A5",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/20494",
+          "author": "WanhaoZhang",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:quantization",
+            "module:tools"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-10-31T10:21:08Z",
+          "updatedAt": "2026-11-27T17:15:34Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "2026-11-28 test update ( dec3d4ba ). The native and CatCCOS fixtures now supply the communication type and backend configuration that the release branch reads. The clamp test also stubs the A5 quantization hook on host-only runs. On an A3 h",
+          "modelIds": [
+            "ds-v4-flash"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Feature][MoE] 新增 CatCCOS MegaMoE backend for DeepSeek-V4-Flash on Ascend A5",
+          "excerptZh": "2026-11-28 test 更新 ( dec3d4ba ). The native and CatCCOS fixtures now supply the 通信 type and backend 配置 that the release branch reads. The clamp test also stubs the A5 量化 hook on host-only runs. On an A3 h"
+        }
+      ]
+    },
+    {
+      "id": "qwen3",
+      "name": "Qwen3",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 20493,
+          "title": "[Feature][MoE] Add CatCCOS MegaMoE backend for Qwen3 on Ascend A5",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/20493",
+          "author": "WanhaoZhang",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:tools"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-10-31T10:20:59Z",
+          "updatedAt": "2026-11-27T17:15:19Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "2026-11-28 test update ( 6eef3764 ). The native and CatCCOS fixtures now supply the communication type and backend configuration that the release branch reads. On an A3 host using the v0.23.0 software stack, all 9 changed framework unit-tes",
+          "modelIds": [
+            "qwen3"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Feature][MoE] 新增 CatCCOS MegaMoE backend for Qwen3 on Ascend A5",
+          "excerptZh": "2026-11-28 test 更新 ( 6eef3764 ). The native and CatCCOS fixtures now supply the 通信 type and backend 配置 that the release branch reads. On an A3 host using the v0.23.0 software stack, all 9 changed framework unit-tes"
+        }
+      ]
+    }
+  ]
+}
