@@ -1,0 +1,560 @@
+{
+  "day": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "kimi-k2",
+      "name": "Kimi K2",
+      "family": "Kimi",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23737,
+          "title": "[BugFix][CI] Restore the 16-NPU runner for Kimi PCP/DCP",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23737",
+          "author": "czydyy",
+          "labels": [
+            "ready-precise"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-11-29T05:33:11Z",
+          "updatedAt": "2026-11-29T07:02:44Z",
+          "closedAt": "2026-11-29T07:02:26Z",
+          "mergedAt": "2026-11-29T07:02:26Z",
+          "comments": 0,
+          "excerpt": "Restore the 16-NPU A3-560T runner for Kimi-K2.6-W4A8-PCP-DCP . The test uses DP=2, TP=4, and PCP=2, which requires 16 visible devices. Since 23634 assigned it to an 8-NPU runner, workers for logical device IDs 8–15 have failed in torch.npu.",
+          "modelIds": [
+            "kimi-k2"
+          ],
+          "action": "merged",
+          "score": 7,
+          "titleZh": "[BugFix][CI] 恢复 the 16-NPU runner for Kimi PCP/DCP",
+          "excerptZh": "恢复 the 16-NPU A3-560T runner for Kimi-K2.6-W4A8-PCP-DCP . The test uses DP=2, TP=4, and PCP=2, which requires 16 可见 devices. Since 23634 assigned it to an 8-NPU runner, workers for logical device IDs 8–15 have failed in torch.npu."
+        }
+      ]
+    },
+    {
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "family": "Kimi",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23732,
+          "title": "[BugFix] Allocate Kimi RecoverSSM records with the PCP-local head count",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23732",
+          "author": "jcy1112",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-29T03:13:19Z",
+          "updatedAt": "2026-11-29T10:44:03Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Kimi K3.1 partitions KDA heads across tensor and prefill context parallel ranks. With TP1 and PCP16, each rank owns 6 of 96 heads, but the parent constructor allocates RecoverSSM records for all 96. Binding the commit context then fails its",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[BugFix] Allocate Kimi RecoverSSM records with the PCP-local head count",
+          "excerptZh": "Kimi K3.1 partitions KDA heads across tensor and 预填充 上下文并行 ranks. With TP1 and PCP16, each rank owns 6 of 96 heads, but the parent constructor allocates RecoverSSM records for all 96. Binding the commit context then fails its"
+        },
+        {
+          "kind": "pr",
+          "number": 22516,
+          "title": "[Performance] Reuse KDA verify records in A5 state commit",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22516",
+          "author": "ShyRa1n",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-19T14:38:09Z",
+          "updatedAt": "2026-11-29T04:43:25Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "A5 KDA commit reuses two BF16 verify records. On Kimi K3.1 (W4A8), one paired serving comparison showed 0.79% higher steady-state output throughput. The BF16 build scored 186/198 on GPQA Diamond. On A5, all 91 KDA nightly tests passed with ",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance] 在A5状态提交中重用KDA验证记录",
+          "excerptZh": "A5 KDA commit reuses two BF16 verify records. On Kimi K3.1 (W4A8), one paired 服务 comparison showed 0.79% higher steady-state output 吞吐. The BF16 build scored 186/198 on GPQA Diamond. On A5, all 91 KDA 夜间 tests passed with"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5",
+      "name": "Qwen3.5",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 23210,
+          "title": "[Bug]: Recurrent degeneration loops (answer-repetition / two-token cycles) in Qwen3.5-122B-A10B long-form generation on Ascend 910C, ~1.6% of samples",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/23210",
+          "author": "yechao237",
+          "labels": [
+            "bug",
+            "qwen-3.5",
+            "multimodal-understanding",
+            "architecture-features",
+            "post-processing"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-25T07:34:01Z",
+          "updatedAt": "2026-11-29T10:25:09Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 2,
+          "excerpt": "",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "updated",
+          "score": 6,
+          "titleZh": "[Bug] Recurrent degeneration loops (answer-repetition / two-token cycles) in Qwen3.5-122B-A10B long-form generation on Ascend 910C, ~1.6% of samples",
+          "excerptZh": ""
+        }
+      ]
+    },
+    {
+      "id": "qwen3",
+      "name": "Qwen3",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23718,
+          "title": "[Performance][SpecDecode] Reuse vocab-parallel TopK in AscendLogitsProcessor for DFlash2",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23718",
+          "author": "Liuchenbing-2026",
+          "labels": [
+            "module:tests",
+            "module:ops"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-28T16:25:34Z",
+          "updatedAt": "2026-11-29T06:14:02Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Refs 21719. DFlash2Qwen3ForCausalLM.compute candidates() previously duplicated candidate selection and distributed TopK gathering logic on Ascend, and only masked num org vocab padding — when sharing a larger target model LM head whose voca",
+          "modelIds": [
+            "qwen3"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Performance][SpecDecode] 在 AscendLogitsProcessor 中为 DFlash2 重用词汇并行 TopK",
+          "excerptZh": "Refs 21719. DFlash2Qwen3ForCausalLM.compute candidates() previously duplicated candidate selection and distributed TopK gathering logic on Ascend, and only masked num org vocab padding — when sharing a larger target model LM head whose voca"
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "name": "平台与通用",
+      "family": "平台与通用",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23179,
+          "title": "[BugFix][KV Pool] Retain SWA blocks until bulk saves complete",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23179",
+          "author": "zouyida2052",
+          "labels": [
+            "module:tests",
+            "merge-conflicts",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-11-25T04:11:12Z",
+          "updatedAt": "2026-11-29T09:06:46Z",
+          "closedAt": "2026-11-29T09:06:46Z",
+          "mergedAt": "2026-11-29T09:06:46Z",
+          "comments": 0,
+          "excerpt": "A bulk sliding-window save must retain the device pages the sender can read after the request drops its references. Use Core's per-step block-table snapshot to add live SWA pages to the source list for normal save jobs. Combine these with e",
+          "modelIds": [],
+          "action": "merged",
+          "score": 5,
+          "titleZh": "[BugFix][KV Pool] Retain SWA blocks until bulk saves complete",
+          "excerptZh": "A bulk sliding-window save must retain the device pages the sender can read after the request drops its references. Use Core's 每步 block-table snapshot to 新增 live SWA pages to the source list for normal save jobs. Combine these with e"
+        },
+        {
+          "kind": "pr",
+          "number": 23180,
+          "title": "[BugFix][v0.30.0][KV Pool] Retain SWA blocks until bulk saves complete",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23180",
+          "author": "zouyida2052",
+          "labels": [
+            "ci/build",
+            "module:tests",
+            "ready-precise"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-11-25T04:11:16Z",
+          "updatedAt": "2026-11-29T09:05:39Z",
+          "closedAt": "2026-11-29T09:05:39Z",
+          "mergedAt": "2026-11-29T09:05:39Z",
+          "comments": 0,
+          "excerpt": "During chunked prefill, the sliding window can advance while a bulk KV Pool PUT still refers to physical source slots from an earlier chunk. Refreshing the SWA block table filters positions the request has already released. The scheduler al",
+          "modelIds": [],
+          "action": "merged",
+          "score": 5,
+          "titleZh": "[BugFix][v0.30.0][KV Pool] Retain SWA blocks until bulk saves complete",
+          "excerptZh": "During chunked 预填充, the sliding window can advance while a bulk KV Pool PUT still refers to physical source slots from an earlier chunk. Refreshing the SWA 块表 filters positions the request has already released. The 调度器 al"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8",
+      "name": "Qwen3.8",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23497,
+          "title": "[BugFix][Performance] Support Qwen3.8 C8 P/D transfer and optimize A3 decode schedules",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23497",
+          "author": "dypforever",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:quantization"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-27T03:54:52Z",
+          "updatedAt": "2026-11-29T10:19:10Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Stacked on 22278 ( qwen38 flash c8 qct ), this PR completes disaggregated C8 P/D + MTP support and optimizes A3 C8 decode / speculative-decode operator execution using model-side Python & Triton changes only (zero csrc/ modifications) : 1. ",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][Performance] 支持 Qwen3.8 C8 P/D transfer and 优化 A3 解码 schedules",
+          "excerptZh": "Stacked on 22278 ( qwen38 flash c8 qct ), this PR completes disaggregated C8 P/D + MTP 支持 and optimizes A3 C8 解码 / 投机-解码 operator execution using model-side Python & Triton changes only (zero csrc/ modifications) : 1."
+        },
+        {
+          "kind": "pr",
+          "number": 23022,
+          "title": "[Performance][Model] Use 128 compressed keys per Qwen3.8 LIv2 page",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23022",
+          "author": "dypforever",
+          "labels": [
+            "module:tests",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-24T06:39:41Z",
+          "updatedAt": "2026-11-29T08:58:03Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "This change builds on vLLM Ascend 20758, which brings the per- AttentionGroup kernel block mapping from vLLM 57169 to Ascend Model Runner V2. It uses the native CANN Torch LightningIndexerV2 interface integrated in vLLM Ascend 21771. Use la",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][模型] 每个 Qwen3.8 LIv2 页面使用 128 个压缩键",
+          "excerptZh": "This change builds on vLLM Ascend 20758, which brings the per- AttentionGroup 内核 block mapping from vLLM 57169 to Ascend Model Runner V2. It uses the native CANN Torch LightningIndexerV2 interface integrated in vLLM Ascend 21771. Use la"
+        },
+        {
+          "kind": "pr",
+          "number": 23733,
+          "title": "[Doc] Add a function calling section to the Qwen3.8-27B tutorial",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23733",
+          "author": "MaxonT",
+          "labels": [
+            "documentation"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-29T03:14:41Z",
+          "updatedAt": "2026-11-29T03:17:46Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Hi there, I added a section 6.1 on Function Calling to the Qwen3.8-27B tutorial; I checked the qwen3 coder parser name against the vLLM recipe, but the curl example never ran on an NPU. The launch commands in the Qwen3.8-27B tutorial start ",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "opened",
+          "score": 3,
+          "titleZh": "[Doc] 新增 a function calling section to the Qwen3.8-27B tutorial",
+          "excerptZh": "Hi there, I 新增 a section 6.1 on Function Calling to the Qwen3.8-27B tutorial; I checked the qwen3 coder parser name against the vLLM recipe, but the curl example never ran on an NPU. The launch commands in the Qwen3.8-27B tutorial start"
+        },
+        {
+          "kind": "pr",
+          "number": 23589,
+          "title": "[Test] Add remaining KV pool A/B cases: DSV4 DP2, Qwen3.8 PP2 MTP, GLM-5.3-Flash TP4",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23589",
+          "author": "lizy124",
+          "labels": [
+            "module:tests",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-28T01:49:49Z",
+          "updatedAt": "2026-11-29T09:26:43Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Purpose Split the remaining three pool-watch cases out of 20757. This PR is test-only : it does not carry any product code or bug fix from that branch. Cases added: - four card/model runner v2/test spec decode data parallel.py : DSpark spec",
+          "modelIds": [
+            "ds-v4",
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Test] 添加剩余的 KV 池 A/B 案例：DSV4 DP2、Qwen3.8 PP2 MTP、GLM-5.3-Flash TP4",
+          "excerptZh": "Purpose 拆分 the remaining three pool-watch cases out of 20757. This PR is test-only : it does not carry any product code or bug 修复 from that branch. Cases 新增: - four card/model runner v2/test spec 解码 data parallel.py : DSpark spec"
+        }
+      ]
+    },
+    {
+      "id": "glm-5",
+      "name": "GLM-5",
+      "family": "GLM",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 22691,
+          "title": "[Refactor][Model] Share GLM5Next last-stage target embedding with MTP",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22691",
+          "author": "Liuchenbing-2026",
+          "labels": [
+            "module:tests",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-20T16:21:31Z",
+          "updatedAt": "2026-11-29T10:13:05Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Glm5NextModel already provisions embed tokens on non-first PP stages when spec decode needs target embed(vllm config) holds, yet Glm5NextMTP.load weights() still reloaded global model.embed tokens.weight into the draft model as a fallback. ",
+          "modelIds": [
+            "glm-5"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Refactor][模型] 将 GLM5Next 最后阶段的目标嵌入与 MTP 共享",
+          "excerptZh": "Glm5NextModel already provisions embed tokens on non-first PP stages when spec 解码 needs target embed(vllm 配置) holds, yet Glm5NextMTP.load 权重() still reloaded global model.embed tokens.权重 into the draft model as a fallback."
+        }
+      ]
+    },
+    {
+      "id": "ds-v4.1",
+      "name": "DeepSeek V4.1",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23117,
+          "title": "[Feature][Engram]engram offload via memfabric",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23117",
+          "author": "jamesjxliu",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-24T14:00:00Z",
+          "updatedAt": "2026-11-29T08:01:16Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Adds MemFabric-backed Engram offloading for DeepSeek-V4.1. Contributor ranks provide Host DRAM to a shared pool; consumer ranks can read the table from another node without keeping their own complete copy. - A2: native entry gather with AIC",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][记忆痕迹]通过记忆织网卸载记忆痕迹",
+          "excerptZh": "Adds MemFabric-backed Engram offloading for DeepSeek-V4.1. Contributor ranks provide Host DRAM to a 共享 pool; consumer ranks can read the table from another node without keeping their own complete copy. - A2: native entry gather with AIC"
+        },
+        {
+          "kind": "pr",
+          "number": 23377,
+          "title": "[Feature][Model] Support eager prefill-side DCP for DeepSeek V4.1 Flash on A5",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23377",
+          "author": "real-CLiang",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:core"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-11-26T07:48:36Z",
+          "updatedAt": "2026-11-29T06:43:49Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "On a two-rank PD producer, stripe the persistent long-context and index caches across DCP ranks and retain a full sliding window and compressor state on each rank. Gather the pages used by the scheduled requests before index selection and s",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Feature][Model] 支持 eager 预填充-side DCP for DeepSeek V4.1 Flash on A5",
+          "excerptZh": "On a two-rank PD producer, stripe the persistent long-context and index caches across DCP ranks and retain a full sliding window and 压缩器 state on each rank. Gather the pages used by the scheduled requests before index selection and s"
+        },
+        {
+          "kind": "pr",
+          "number": 22205,
+          "title": "[Test] Add A2 TP8 KV-pool A/B protection cases for DeepSeek-V4.1-Flash W4A8",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22205",
+          "author": "xiapeih628-bit",
+          "labels": [
+            "module:tests",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-17T13:04:02Z",
+          "updatedAt": "2026-11-29T06:59:51Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Adds the pytest A/B case for DeepSeek-V4.1-Flash W4A8 on one 8-NPU A2 node (TP8) with the mooncake backend. The GLM memcache case is split into a separate PR (needs the loop-provisioned a2b3-loop-8 runner pool whose AICPU kernel loading is ",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Test] 新增 A2 TP8 KV-pool A/B protection cases for DeepSeek-V4.1-Flash W4A8",
+          "excerptZh": "Adds the pytest A/B case for DeepSeek-V4.1-Flash W4A8 on one 8-NPU A2 node (TP8) with the mooncake backend. The GLM memcache case is 拆分 into a separate PR (needs the loop-provisioned a2b3-loop-8 runner pool whose AICPU 内核 加载 is"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4",
+      "name": "DeepSeek V4",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23637,
+          "title": "[BugFix][Model] Skip reserved-block writes in the DeepSeek V4 compressor",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23637",
+          "author": "Pingzii",
+          "labels": [
+            "documentation",
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-28T06:23:27Z",
+          "updatedAt": "2026-11-29T05:00:28Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "DeepSeek V4 dummy or graph-padding rows can resolve compressed KV slots that point at the reserved null block, and the compressed KV written there can be non-finite. In the observed multi-rank configuration that value later reached a real r",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][Model] Skip reserved-block writes in the DeepSeek V4 压缩器",
+          "excerptZh": "DeepSeek V4 dummy or graph-padding rows can resolve compressed KV slots that point at the reserved null block, and the compressed KV written there can be non-finite. In the observed multi-rank 配置 that value later reached a real r"
+        },
+        {
+          "kind": "pr",
+          "number": 23589,
+          "title": "[Test] Add remaining KV pool A/B cases: DSV4 DP2, Qwen3.8 PP2 MTP, GLM-5.3-Flash TP4",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23589",
+          "author": "lizy124",
+          "labels": [
+            "module:tests",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-28T01:49:49Z",
+          "updatedAt": "2026-11-29T09:26:43Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Purpose Split the remaining three pool-watch cases out of 20757. This PR is test-only : it does not carry any product code or bug fix from that branch. Cases added: - four card/model runner v2/test spec decode data parallel.py : DSpark spec",
+          "modelIds": [
+            "ds-v4",
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Test] 添加剩余的 KV 池 A/B 案例：DSV4 DP2、Qwen3.8 PP2 MTP、GLM-5.3-Flash TP4",
+          "excerptZh": "Purpose 拆分 the remaining three pool-watch cases out of 20757. This PR is test-only : it does not carry any product code or bug 修复 from that branch. Cases 新增: - four card/model runner v2/test spec 解码 data parallel.py : DSpark spec"
+        }
+      ]
+    },
+    {
+      "id": "qwen3-vl",
+      "name": "Qwen3-VL",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23730,
+          "title": "[Doc] Add Ascend Qwen3-VL-Dense recipes (8B/32B A3 + 950DT W8A8)",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23730",
+          "author": "LightFight1",
+          "labels": [
+            "recipe"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-29T03:00:30Z",
+          "updatedAt": "2026-11-29T03:03:43Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Summary - Add Ascend-owned recipes/models/Qwen/Qwen3-VL-Dense.yaml for dense Qwen3-VL Instruct (8B/32B). - Variants: A3 BF16 (8B TP1 / 32B TP2) and 950DT W8A8 (8B / 32B), with docker images on hardware overrides only. - Migrates content fro",
+          "modelIds": [
+            "qwen3-vl"
+          ],
+          "action": "opened",
+          "score": 3,
+          "titleZh": "[Doc] 新增 Ascend Qwen3-VL-Dense recipes (8B/32B A3 + 950DT W8A8)",
+          "excerptZh": "Summary - 新增 Ascend-owned recipes/models/Qwen/Qwen3-VL-Dense.yaml for dense Qwen3-VL Instruct (8B/32B). - Variants: A3 BF16 (8B TP1 / 32B TP2) and 950DT W8A8 (8B / 32B), with docker images on hardware overrides only. - Migrates content fro"
+        }
+      ]
+    }
+  ]
+}

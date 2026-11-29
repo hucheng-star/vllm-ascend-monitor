@@ -1,0 +1,208 @@
+{
+  "day": "2026-11-30",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "qwen3.5",
+      "name": "Qwen3.5",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 23496,
+          "title": "[Bug]: Qwen3.5-4B（hybrid GDN+full 混合架构 + 单层 MTP）开启投机解码（qwen3_5_mtp, K=3）后 decode TPS 无收益、并发下严重负收益（310P3 与 910B，vllm-ascend v0.30.0）",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/23496",
+          "author": "DT2131",
+          "labels": [
+            "bug",
+            "310p",
+            "advanced-features",
+            "mtp/speculative-decode",
+            "qwen-3.5",
+            "multimodal-understanding"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-27T03:38:43Z",
+          "updatedAt": "2026-11-29T17:26:17Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 3,
+          "excerpt": "",
+          "modelIds": [
+            "qwen3.5",
+            "qwen3"
+          ],
+          "action": "updated",
+          "score": 6,
+          "titleZh": "[Bug]：Qwen3.5-4B（混合 GDN + 全混合架构 + 单层 MTP）开启投机解码（qwen3_5_mtp，K=3）后，decode TPS 无收益，并发下严重负收益（310P3 与 910B，vllm-ascend v0.30.0）",
+          "excerptZh": ""
+        }
+      ]
+    },
+    {
+      "id": "qwen3",
+      "name": "Qwen3",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 23496,
+          "title": "[Bug]: Qwen3.5-4B（hybrid GDN+full 混合架构 + 单层 MTP）开启投机解码（qwen3_5_mtp, K=3）后 decode TPS 无收益、并发下严重负收益（310P3 与 910B，vllm-ascend v0.30.0）",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/23496",
+          "author": "DT2131",
+          "labels": [
+            "bug",
+            "310p",
+            "advanced-features",
+            "mtp/speculative-decode",
+            "qwen-3.5",
+            "multimodal-understanding"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-27T03:38:43Z",
+          "updatedAt": "2026-11-29T17:26:17Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 3,
+          "excerpt": "",
+          "modelIds": [
+            "qwen3.5",
+            "qwen3"
+          ],
+          "action": "updated",
+          "score": 6,
+          "titleZh": "[Bug]：Qwen3.5-4B（混合 GDN + 全混合架构 + 单层 MTP）开启投机解码（qwen3_5_mtp，K=3）后，decode TPS 无收益，并发下严重负收益（310P3 与 910B，vllm-ascend v0.30.0）",
+          "excerptZh": ""
+        }
+      ]
+    },
+    {
+      "id": "ds-v4",
+      "name": "DeepSeek V4",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23765,
+          "title": "[Performance][DSA] Gate DSA V4.1 aux-stream overlap during small-batch eager execution",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23765",
+          "author": "KeyanHu-git",
+          "labels": [
+            "module:tests",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-29T14:09:46Z",
+          "updatedAt": "2026-11-29T18:41:49Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "PR title : [Performance][DSA] Gate eager dsa v41 aux-stream overlap on host-bound shapes (M <= 512) and honor multistream dsv4 dsa overlap across all 3 sites 1. Motivation, Structural Trigger, and Impact In vllm ascend/attention/dsa v41.py ",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][DSA] Gate DSA V4.1 aux-stream 重叠 during small-batch eager execution",
+          "excerptZh": "[Performance][DSA] PR title : Gate eager dsa v41 aux-stream 重叠 on host-bound shapes (M <= 512) and 遵循 multistream dsv4 dsa 重叠 across all 3 sites 1. Motivation, Structural Trigger, and Impact In vllm ascend/注意力/dsa v41.py"
+        },
+        {
+          "kind": "pr",
+          "number": 21896,
+          "title": "[Performance][DSV4.1] Capture native decode metadata with first-consumer SWA priority",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21896",
+          "author": "KeyanHu-git",
+          "labels": [
+            "module:tests",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-14T19:32:20Z",
+          "updatedAt": "2026-11-29T16:08:57Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "On non-packed-cache (native) DeepSeek-V4.1-Flash FULL DECODE ONLY execution, main currently restricts TargetDeviceMetadata to the A5 packed-cache backend, leaving native slot coordinate conversion, C2 compressed lengths, and SMLA / QLI meta",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][DSV4.1] Capture native 解码 元数据 with first-consumer SWA priority",
+          "excerptZh": "On non-packed-缓存 (native) DeepSeek-V4.1-Flash FULL 解码 ONLY execution, main currently restricts TargetDeviceMetadata to the A5 packed-缓存 backend, leaving native slot coordinate conversion, C2 compressed lengths, and SMLA / QLI meta"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4.1",
+      "name": "DeepSeek V4.1",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23464,
+          "title": "[Performance] Cap DeepSeek V4.1 SWA aux stream to 20% AIV cores with persistent 0-ULP RoPE+scatter",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23464",
+          "author": "KeyanHu-git",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-27T00:49:53Z",
+          "updatedAt": "2026-11-29T18:41:49Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "What this PR does Fixes high-concurrency Ascend 910C/A3 contention on DeepSeek-V4.1-Flash's dual-stream SWA cache preparation path ( multistream qkv ) and delivers a strict 0-ULP end-to-end speedup across all concurrencies ( C=1 to C=64 ) .",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance] 将 DeepSeek V4.1 SWA 辅助流限制为 20% 的 AIV 核心，并采用持久的 0-ULP RoPE+scatter",
+          "excerptZh": "What this PR does Fixes high-concurrency Ascend 910C/A3 contention on DeepSeek-V4.1-Flash's dual-stream SWA 缓存 preparation path ( multistream qkv ) and delivers a 严格 0-ULP end-to-end speedup across all concurrencies ( C=1 to C=64 ) ."
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8",
+      "name": "Qwen3.8",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23733,
+          "title": "[Doc] Add a function calling section to the Qwen3.8-27B tutorial",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23733",
+          "author": "MaxonT",
+          "labels": [
+            "documentation"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-29T03:14:41Z",
+          "updatedAt": "2026-11-29T20:56:26Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Hi there, I added a section 6.1 on Function Calling to the Qwen3.8-27B tutorial; I checked the qwen3 coder parser name against the vLLM recipe, but the curl example never ran on an NPU. The launch commands in the Qwen3.8-27B tutorial start ",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Doc] 新增 a function calling section to the Qwen3.8-27B tutorial",
+          "excerptZh": "Hi there, I 新增 a section 6.1 on Function Calling to the Qwen3.8-27B tutorial; I checked the qwen3 coder parser name against the vLLM recipe, but the curl example never ran on an NPU. The launch commands in the Qwen3.8-27B tutorial start"
+        }
+      ]
+    }
+  ]
+}
