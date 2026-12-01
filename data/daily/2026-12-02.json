@@ -1,0 +1,456 @@
+{
+  "day": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "platform",
+      "name": "平台与通用",
+      "family": "平台与通用",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 24169,
+          "title": "[Feature]: mooncake池化后端支持use_layerwise",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/24169",
+          "author": "zhoufei-tech",
+          "labels": [
+            "feature request"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-01T16:37:46Z",
+          "updatedAt": "2026-12-01T16:37:46Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "use layerwise功能只支持memcache，不支持mooncake后端。需求：期望mooncake池化后端支持use layerwise功能 Alternatives No response Additional context No response",
+          "modelIds": [],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Feature] mooncake池化后端支持use_layerwise",
+          "excerptZh": "use layerwise功能只支持memcache，不支持mooncake后端。需求：期望mooncake池化后端支持use layerwise功能 Alternatives No response Additional context No response"
+        },
+        {
+          "kind": "pr",
+          "number": 23565,
+          "title": "[Feature][KV Pool] Support KVPP with PP and PCP in layerwise Memcache pooling",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23565",
+          "author": "bowgneo",
+          "labels": [
+            "module:tests",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-11-27T10:20:38Z",
+          "updatedAt": "2026-12-01T16:41:44Z",
+          "closedAt": "2026-12-01T16:41:24Z",
+          "mergedAt": "2026-12-01T16:41:24Z",
+          "comments": 0,
+          "excerpt": "With enable kvpp=true and use layerwise=true , a prefill worker using the Memcache backend of AscendStoreConnector can fail while saving a KV cache block: The failing configuration uses TP1, PCP8, and PP2, with 42 layers on PP0 and 36 on PP",
+          "modelIds": [],
+          "action": "merged",
+          "score": 5,
+          "titleZh": "[Feature][KV Pool] 支持 KVPP with PP and PCP in layerwise Memcache 池化",
+          "excerptZh": "With 启用 kvpp=true and use layerwise=true , a 预填充 worker using the Memcache backend of AscendStoreConnector can fail while saving a KV 缓存 block: The failing 配置 uses TP1, PCP8, and PP2, with 42 layers on PP0 and 36 on PP"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4.1",
+      "name": "DeepSeek V4.1",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 24165,
+          "title": "[Bug]: deepseekv4.1-flash-1017模型在A5 0.32.0rc版本压测过程中出现节点crash",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/24165",
+          "author": "zhoufei-tech",
+          "labels": [
+            "bug",
+            "llm-model",
+            "deepseek"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-01T15:58:08Z",
+          "updatedAt": "2026-12-01T16:01:23Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 1,
+          "excerpt": "",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 5,
+          "titleZh": "[Bug] deepseekv4.1-flash-1017模型在A5 0.32.0rc版本压测过程中出现节点崩溃",
+          "excerptZh": ""
+        },
+        {
+          "kind": "pr",
+          "number": 24151,
+          "title": "[Feature] Bundle November DeepGEMM-Ascend and add BF16 MegaMHC",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24151",
+          "author": "linfeng-yuan",
+          "labels": [
+            "documentation",
+            "ci/build",
+            "module:tests",
+            "module:tools",
+            "a5",
+            "ready-a5",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-01T14:13:46Z",
+          "updatedAt": "2026-12-01T21:14:44Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Part 1 of the DeepGEMM-Ascend integration bundles v0.1.6 (deepseek-ai/DeepGEMM-Ascend 35) for Ascend 950 and integrates BF16 MegaMHC in DeepSeek V4.1. The native extension and JIT headers ship together in the A5 wheel and csrc cache. The de",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature] Bundle November DeepGEMM-Ascend and 新增 BF16 MegaMHC",
+          "excerptZh": "Part 1 of the DeepGEMM-Ascend integration bundles v0.1.6 (deepseek-ai/DeepGEMM-Ascend 35) for Ascend 950 and integrates BF16 MegaMHC in DeepSeek V4.1. The native extension and JIT headers ship together in the A5 wheel and csrc 缓存. The de"
+        },
+        {
+          "kind": "pr",
+          "number": 24166,
+          "title": "[Doc] Translated Doc files 2026-12-01",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24166",
+          "author": "vllm-ascend-ci",
+          "labels": [
+            "documentation"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-01T15:59:29Z",
+          "updatedAt": "2026-12-01T16:07:50Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Auto-Translation Summary Translated 34 file(s) using deepseek-v4.1-flash : - <code /home/runner/ work/vllm-ascend/vllm-ascend/docs/source/locale/zh CN/LC MESSAGES/community/versioning policy.po</code - <code /home/runner/ work/vllm-ascend/v",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Doc] Translated Doc files 2026-12-01",
+          "excerptZh": "Auto-Translation Summary Translated 34 file(s) using deepseek-v4.1-flash : - <code /home/runner/ work/vllm-ascend/vllm-ascend/docs/source/locale/zh CN/LC MESSAGES/community/versioning policy.po</code - <code /home/runner/ work/vllm-ascend/v"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5",
+      "name": "Qwen3.5",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 22688,
+          "title": "[BugFix][Quantization] Use CEIL MXFP8 scale_alg for Qwen3.5 on Ascend 950",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22688",
+          "author": "CZT0",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "module:quantization"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-20T16:05:18Z",
+          "updatedAt": "2026-12-01T22:59:36Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "On Ascend 950 (A5), get dynamic mx quant scale alg() enabled CEIL ( scale alg=1 ) only for MiniMaxM3 , leaving block-FP8 Qwen3.5 ( Qwen/Qwen3.5-35B-A3B-FP8 ) on scale alg=0 ( MAX EXPONENT ), clamping [448 2^k, 512 2^k) MX blocks at 448 (950",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][Quantization] Use CEIL MXFP8 scale_alg for Qwen3.5 on Ascend 950",
+          "excerptZh": "On Ascend 950 (A5), get dynamic mx quant scale alg() 启用 CEIL ( scale alg=1 ) only for MiniMaxM3 , leaving block-FP8 Qwen3.5 ( Qwen/Qwen3.5-35B-A3B-FP8 ) on scale alg=0 ( MAX EXPONENT ), clamping [448 2^k, 512 2^k) MX blocks at 448 (950"
+        },
+        {
+          "kind": "pr",
+          "number": 19698,
+          "title": "[Ops][Feature] Enable EVS video pruning for Qwen3.5 on Ascend NPU",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/19698",
+          "author": "Suixing5208",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-10-24T07:27:05Z",
+          "updatedAt": "2026-12-01T17:29:41Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Closes 10648 Refs 9079 在 Ascend NPU 上启用 Qwen3.5 的上游 EVS 视频 token 剪枝路径。补齐模型缺失的 video pruning method 初始化，并在启用视频剪枝时替换完整视频 placeholder，避免 EVS 的逐帧 vision wrapper 与外层 wrapper 嵌套。新增针对 placeholder、剪枝分支和初始化结果的单测，以及使用 Qwen3.5-2B 的视频 E2E。 Does this PR",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Ops][Feature] 启用 EVS video pruning for Qwen3.5 on Ascend NPU",
+          "excerptZh": "Closes 10648 Refs 9079 在 Ascend NPU 上启用 Qwen3.5 的上游 EVS 视频 token 剪枝路径。补齐模型缺失的 video pruning method 初始化，并在启用视频剪枝时替换完整视频 placeholder，避免 EVS 的逐帧 vision wrapper 与外层 wrapper 嵌套。新增针对 placeholder、剪枝分支和初始化结果的单测，以及使用 Qwen3.5-2B 的视频 E2E。 Does this PR"
+        },
+        {
+          "kind": "pr",
+          "number": 23352,
+          "title": "[Feature][xlite] Support GLM-5.3-Flash and Qwen3.5 on the xlite backend",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23352",
+          "author": "banxiaduhuo",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-26T06:39:40Z",
+          "updatedAt": "2026-12-01T16:57:59Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "This PR enables the xlite (GVirt) backend for two model families on vLLM-Ascend, together with the fixes required to serve them correctly on the vLLM 0.34 stack: - [Refactor][xlite] Centralize weight binding helpers : consolidates duplicate",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][xlite] 支持 GLM-5.3-Flash and Qwen3.5 on the xlite backend",
+          "excerptZh": "[Refactor][xlite] This PR enables the xlite (GVirt) backend for two model families on vLLM-Ascend, together with the fixes 必填 to serve them correctly on the vLLM 0.34 stack: - Centralize 权重 binding helpers : consolidates duplicate"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.6",
+      "name": "Qwen3.6",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 21745,
+          "title": "[Feature][Model][MRV2] Enable Qwen3.6 dense/MoE W8A8 on Model Runner V2 with Model Runner V1 parity",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21745",
+          "author": "qq3499",
+          "labels": [
+            "module:tests",
+            "module:quantization"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-12T14:15:51Z",
+          "updatedAt": "2026-12-01T17:34:23Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Task scope This is the main (code) pull request of the task \"Complete Qwen3.6 adaptation on Model Runner V2 and ensure accuracy/performance parity with Model Runner V1\" . - Sibling PRs: 21746 (parity tests + recorded goldens), 21747 (suppor",
+          "modelIds": [
+            "qwen3.6"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][模型][MRV2] 在 Model Runner V2 上启用 Qwen3.6 dense/MoE W8A8，并与 Model Runner V1 保持一致",
+          "excerptZh": "Task scope This is the main (code) pull request of the task \"Complete Qwen3.6 adaptation on Model Runner V2 and ensure 精度/performance parity with Model Runner V1\" . - Sibling PRs: 21746 (parity tests + recorded goldens), 21747 (suppor"
+        },
+        {
+          "kind": "pr",
+          "number": 21748,
+          "title": "[Misc][MRV2] Expose ACLNN_CACHE_LIMIT to diagnose Qwen3.6 prefill overhead",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21748",
+          "author": "qq3499",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:core"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-12T14:16:02Z",
+          "updatedAt": "2026-12-01T17:29:50Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Branch status (2026-12-02): rebased onto main 8409f73f . The FAQ section was renumbered to 27 after the current FAQ list; the advisory, env comment and test keep the per-thread / process-wide wording. CI runs the unit test on the current tr",
+          "modelIds": [
+            "qwen3.6"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Misc][MRV2] 公开 ACLNN_CACHE_LIMIT 以诊断 Qwen3.6 预填充开销",
+          "excerptZh": "Branch status (2026-12-02): rebased onto main 8409f73f . The FAQ section was renumbered to 27 after the current FAQ list; the advisory, env comment and test keep the per-thread / process-wide wording. CI runs the unit test on the current tr"
+        },
+        {
+          "kind": "pr",
+          "number": 21746,
+          "title": "[Test][MRV2] Add Qwen3.6 MRV1/MRV2 accuracy parity cases and recorded goldens",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21746",
+          "author": "qq3499",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-12T14:15:55Z",
+          "updatedAt": "2026-12-01T17:29:48Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Branch status (2026-12-02): rebased onto main 8409f73f . The three CI lists were re-applied to the current entries (only the Qwen3.6 rows were added; existing estimates were kept), and the test modules were adjusted to the current lint rule",
+          "modelIds": [
+            "qwen3.6"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Test][MRV2] 添加 Qwen3.6 MRV1/MRV2 准确性奇偶校验案例和记录的黄金标准",
+          "excerptZh": "Branch status (2026-12-02): rebased onto main 8409f73f . The three CI lists were re-applied to the current entries (only the Qwen3.6 rows were 新增; existing estimates were kept), and the test modules were adjusted to the current lint rule"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4-flash",
+      "name": "DeepSeek V4 Flash",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24007,
+          "title": "[Feature][KV Pool] Support Mooncake layerwise KV offload for DeepSeek V4 Flash",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24007",
+          "author": "Q1uqh",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-01T02:38:24Z",
+          "updatedAt": "2026-12-01T16:39:31Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "This PR extends Mooncake layerwise KV offload to the sliding-window cache groups in DeepSeek V4 Flash. Shared HBM buffers are reused across layers, so the KV and compressor state needed by the next prefill chunk must be preserved before tho",
+          "modelIds": [
+            "ds-v4-flash"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][KV Pool] 支持 Mooncake layerwise KV 卸载 for DeepSeek V4 Flash",
+          "excerptZh": "This PR extends Mooncake layerwise KV 卸载 to the sliding-window 缓存 groups in DeepSeek V4 Flash. 共享 HBM buffers are reused across layers, so the KV and 压缩器 state needed by the next 预填充 chunk must be preserved before tho"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8",
+      "name": "Qwen3.8",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 22351,
+          "title": "[Feature] Support MXFP8 GBSA KV cache for Qwen3.8 on Ascend 950",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22351",
+          "author": "Karryking3",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:quantization",
+            "ready-precise"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-18T15:10:59Z",
+          "updatedAt": "2026-12-01T16:14:24Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Route Qwen3.8 QSA prefill and decode through ordinary GBSA. Add MXFP8 cache writes, scale handling for MTP, and per-token E4M3 LightningIndexerV2 for layers with the matching quantization recipe. Allocate separate contiguous K and V page po",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature] 在 Ascend 950 上为 Qwen3.8 提供 MXFP8 GBSA KV 缓存支持",
+          "excerptZh": "Route Qwen3.8 QSA 预填充 and 解码 through ordinary GBSA. 新增 MXFP8 缓存 writes, scale handling for MTP, and per-token E4M3 LightningIndexerV2 for layers with the matching 量化 recipe. Allocate separate contiguous K and V page po"
+        },
+        {
+          "kind": "pr",
+          "number": 23497,
+          "title": "[BugFix][Performance] Support Qwen3.8 C8 P/D transfer and optimize A3 C8 schedules",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23497",
+          "author": "dypforever",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:quantization"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-27T03:54:52Z",
+          "updatedAt": "2026-12-01T16:12:05Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Summary Self-contained end-to-end support and performance optimization for Qwen3.8-Flash-Next INT8 C8 KV Cache ( QK INT8 DYNAMIC V INT8 PER CHANNEL ) on Ascend A3 (P/D Disaggregation + MTP) — rebased on latest main ( 0a4b531a4 ) with zero c",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][Performance] 支持 Qwen3.8 C8 P/D transfer and 优化 A3 C8 schedules",
+          "excerptZh": "Summary Self-contained end-to-end 支持 and performance 优化 for Qwen3.8-Flash-Next INT8 C8 KV 缓存 ( QK INT8 DYNAMIC V INT8 PER CHANNEL ) on Ascend A3 (P/D Disaggregation + MTP) — rebased on latest main ( 0a4b531a4 ) with zero c"
+        }
+      ]
+    },
+    {
+      "id": "gemma4",
+      "name": "Gemma4",
+      "family": "Gemma",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24164,
+          "title": "[BugFix][Quantization] Accept bare Q/K metadata for replicated V shards",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24164",
+          "author": "do420",
+          "labels": [
+            "module:tests",
+            "module:quantization"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-01T15:55:44Z",
+          "updatedAt": "2026-12-01T16:13:24Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "ModelSlim accepts quantization descriptions keyed by bare projection names or by names ending in .weight . When a Gemma4 k eq v layer omits its replicated V entry, the missing-V check only recognizes Q/K keys ending in .weight . Bare or mix",
+          "modelIds": [
+            "gemma4"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][Quantization] Accept bare Q/K 元数据 for replicated V shards",
+          "excerptZh": "ModelSlim accepts 量化 descriptions keyed by bare projection names or by names ending in .权重 . When a Gemma4 k eq v layer omits its replicated V entry, the missing-V check only recognizes Q/K keys ending in .权重 . Bare or mix"
+        }
+      ]
+    }
+  ]
+}
