@@ -1,12 +1,92 @@
 # vLLM-Ascend 各模型历史进展
 
-更新时间：2026-12-02T23:00:09.761Z
+更新时间：2026-12-03T23:00:25.356Z
 
-收录 2026-11-03 以来仍被提到的模型相关 PR 与 Issue，按事件日期由近到远。中文在前，原文在后。
+收录 2026-11-04 以来仍被提到的模型相关 PR 与 Issue，按事件日期由近到远。中文在前，原文在后。
 
 ## DeepSeek
 
 ### DeepSeek V4.1
+
+#### 2026-12-04
+
+- [Issue #24545](https://github.com/vllm-project/vllm-ascend/issues/24545) 进行中
+  - 中文：[Bug] usage.prompt_tokens_details always null when 前缀缓存 miss (cached_tokens=0 case), violating OpenAI spec
+  - 原文：[Bug] usage.prompt_tokens_details always null when prefix cache miss (cached_tokens=0 case), violating OpenAI spec
+  - 说明：Environment - vllm-ascend: v0.32.0rc1 (CANN 9.2.1, torch npu 2.10.0.post7) - Hardware: Atlas 300I A2 (Ascend 910B4, 8x64GB) - Model: DeepSeek-V4.1-Flash-1017 W4A8 (Eco-Tech), also confirmed on GLM-5.3-Flash W8A8 - vLLM: v0.32.0 (upstream) B
+
+#### 2026-12-03
+
+- [PR #24536](https://github.com/vllm-project/vllm-ascend/pull/24536) 进行中
+  - 中文：[Doc][Recipe][Preview] Point the Ascend A2 W4A8 PD recipe at the v0.34 lane
+  - 说明：Preview of the Ascend A2 lane of the DeepSeek-V4.1-Flash W4A8 预填充/解码 recipe, moved onto the v0.34 运行时. The preset's flags now match the validated two-node deployment. - Pin 夜间-releases-v0.34.0-openeuler (vLLM 0.34.0, CANN 9
+- [PR #23583](https://github.com/vllm-project/vllm-ascend/pull/23583) 已合并
+  - 中文：[Doc][Misc] 准备 v0.34.0rc1 版本
+  - 原文：[Doc][Misc] Prepare v0.34.0rc1 release
+  - 说明：Prepare v0.34.0rc1 release information on main , aligned with upstream vLLM v0.34.0. 新增 release notes for DeepSeek-V4.1-Flash and Kimi-K3.1-Pro , covering features, performance, dependencies, model deprecations, 配置 changes, docu
+- [PR #24394](https://github.com/vllm-project/vllm-ascend/pull/24394) 已合并
+  - 中文：[Doc][Recipe] 更新 DeepSeek-V4.1-Flash A3 and 950DT for v0.34 RC
+  - 原文：[Doc][Recipe] Update DeepSeek-V4.1-Flash A3 and 950DT for v0.34 RC
+  - 说明：Sync the DeepSeek-V4.1-Flash Recipes overlay with the 0.34 RC release tutorial. - 新增 the A3 W4A8 1P1D preset with a DP4/TP1/PCP4 预填充 server and a DP16/TP1 解码 server. Use native multi-port external DP with the PCP-aware Ascend super
+- [PR #24439](https://github.com/vllm-project/vllm-ascend/pull/24439) 已合并
+  - 中文：[Feature][Graph] Adapt DeepSeek V4.1 to PIECEWISE graphs
+  - 说明：新增 vllm::dsa v41 forward to the PIECEWISE graph 拆分 list. This op reads 注意力 元数据 from the current forward context and runs layerwise KV connector hooks. Executing it at the 拆分 boundary lets each 预填充 step use its own meta
+- [PR #24505](https://github.com/vllm-project/vllm-ascend/pull/24505) 已合并
+  - 中文：[Doc] Link Kimi K3.1 Pro and DeepSeek V4.1 Flash tutorials to vLLM Recipes
+  - 说明：新增 a link to each model's vLLM Recipes page in the opening note of the Kimi K3.1 Pro and DeepSeek V4.1 Flash deployment tutorials. The first numbered item directs readers to deployment configurations and scripts. The second keeps the exist
+- [PR #24484](https://github.com/vllm-project/vllm-ascend/pull/24484) 已合并
+  - 中文：[v0.34.0][Doc] Translated Doc files 2026-12-03
+  - 说明：Auto-Translation Summary Translated 37 file(s) using deepseek-v4.1-flash : - <code /home/runner/ work/vllm-ascend/vllm-ascend/docs/source/locale/zh CN/LC MESSAGES/community/ai-review.po</code - <code /home/runner/ work/vllm-ascend/vllm-asce
+- [PR #24036](https://github.com/vllm-project/vllm-ascend/pull/24036) 已合并
+  - 中文：[Test] Use the semantic answer as the DeepSeek-V4.1 KV-pool oracle
+  - 说明：Re-lands the DeepSeek-V4.1-Flash KV-pool A/B 夜间用例 with the exact token-identity oracle replaced by per-round semantic answer checks. Re-land context (2026-12-02) 24104 reverted 22205 (the pytest case plus its 夜间 配置.yaml ent
+- [PR #24483](https://github.com/vllm-project/vllm-ascend/pull/24483) 草稿
+  - 中文：[Performance][Engram] Shard high-EDP embedding rows with DeepEP
+  - 说明：For DeepSeek V4.1 configurations where TP × EDP cannot evenly shard hash columns, use DeepEP for distributed HBM row storage and remote fetches. Include the sliced-检查点 load and cross-DP 配置 validation fixes. Backports Qwert
+- [PR #24482](https://github.com/vllm-project/vllm-ascend/pull/24482) 草稿
+  - 中文：[Performance][DeepSeek-V4.1] Score 解码 indices from existing KV pages
+  - 原文：[Performance][DeepSeek-V4.1] Score decode indices from existing KV pages
+  - 说明：Use paged DeepGEMM MQA and DeepSelect over the existing C1/C2 index pages during 解码. Reuse the C1 candidate plan across the layers that share it. Backports 9e8fdb34b and the 索引器 refinements from ef703d4d7 through 98bf787bd . 启用
+- [PR #24481](https://github.com/vllm-project/vllm-ascend/pull/24481) 草稿
+  - 中文：[Performance][DeepSeek-V4.1] 融合 C2 score and KV projections
+  - 原文：[Performance][DeepSeek-V4.1] Fuse C2 score and KV projections
+  - 说明：Pack the C2 score and KV 权重 for one BF16 DeepGEMM projection with FP32 output on the supported 256-row path. Pass the resulting strided views to the existing 池化 and ring 更新 内核. Backports ad9906048 and the surviving packed
+- [PR #24480](https://github.com/vllm-project/vllm-ascend/pull/24480) 草稿
+  - 中文：[Performance][DeepSeek-V4.1] Use DeepGEMM for replicated BF16 LMHead
+  - 说明：新增 an opt-in BF16 vocabulary projection for the target model and DSpark on Ascend 950. The DeepGEMM GEMM is selected for eligible 192- and 256-row inputs with a replicated vocabulary 权重. Other layouts and token counts keep the existing
+- [Issue #24467](https://github.com/vllm-project/vllm-ascend/issues/24467) 进行中
+  - 中文：[Bug][DeepSeek-V4.1-Flash] 解码 DP16/TP1 with engram dp_shared_memory fails in profile_run: AclrtMapMem 507899 (devmm_msg_to_agent_mem_map ret=-22) for a 20 MiB expandable segment, followed by device heartbeat loss on the node
+  - 原文：[Bug]: [DeepSeek-V4.1-Flash] Decode DP16/TP1 with engram dp_shared_memory fails in profile_run: AclrtMapMem 507899 (devmm_msg_to_agent_mem_map ret=-22) for a 20 MiB expandable segment, followed by device heartbeat loss on the node
+- [PR #24462](https://github.com/vllm-project/vllm-ascend/pull/24462) 进行中
+  - 中文：[Doc] Translated Doc files 2026-12-03
+  - 说明：Auto-Translation Summary Translated 44 file(s) using deepseek-v4.1-flash : - <code /home/runner/ work/vllm-ascend/vllm-ascend/docs/source/locale/zh CN/LC MESSAGES/community/ai-review.po</code - <code /home/runner/ work/vllm-ascend/vllm-asce
+- [PR #21526](https://github.com/vllm-project/vllm-ascend/pull/21526) 已关闭
+  - 中文：[Performance][Kernel] 融合 DeepSeek-V4.1 索引器 prologue on Ascend A2/A3
+  - 原文：[Performance][Kernel] Fuse DeepSeek-V4.1 indexer prologue on Ascend A2/A3
+  - 说明：Ascend 950 already provides a packed-缓存-specific fusion for index-key 量化 and 缓存 publication. Building on this 优化 approach, this PR introduces a broader A2/A3 AscendC fusion that combines Wk projection, RMSNorm, par
+- [PR #24460](https://github.com/vllm-project/vllm-ascend/pull/24460) 进行中
+  - 中文：[Performance][Triton] Batch DeepSeek V4.1 packed-缓存 slot mapping across KV groups
+  - 原文：[Performance][Triton] Batch DeepSeek V4.1 packed-cache slot mapping across KV groups
+  - 说明：On Ascend 950 (A5), DeepSeek V4.1 runs with multiple homogeneous packed-缓存 KV groups (for example, 10 physical SWA groups on the 40-layer layout). In build attn 元数据 , AscendDSAV41MetadataBuilder. build 缓存 slots currently launches
+- [Issue #24458](https://github.com/vllm-project/vllm-ascend/issues/24458) 进行中
+  - 中文：[RFC] 支持 DeepSeek-V4.1 MegaKernel execution on Ascend
+  - 原文：[RFC]: Support DeepSeek-V4.1 MegaKernel execution on Ascend
+  - 说明：Motivation. During DeepSeek-V4.1 解码 inference on Ascend NPUs, executing fine-grained operators sequentially incurs noticeable 内核 launch, scheduling, and intermediate 显存 access overhead, which limits end-to-end 解码 latency (TP
+- [PR #24166](https://github.com/vllm-project/vllm-ascend/pull/24166) 已关闭
+  - 中文：[Doc] Translated Doc files 2026-12-01
+  - 说明：Auto-Translation Summary Translated 34 file(s) using deepseek-v4.1-flash : - <code /home/runner/ work/vllm-ascend/vllm-ascend/docs/source/locale/zh CN/LC MESSAGES/community/versioning policy.po</code - <code /home/runner/ work/vllm-ascend/v
+- [PR #24449](https://github.com/vllm-project/vllm-ascend/pull/24449) 进行中
+  - 中文：[Performance][Attention] Reuse DeepSeek V4.1 cut-layer C1 缓存 on A3
+  - 原文：[Performance][Attention] Reuse DeepSeek V4.1 cut-layer C1 cache on A3
+  - 说明：During DeepSeek V4.1 Flash bounded replay, the cut layer first writes KV for the original batch. The compact forward then computes and writes long-context KV and index keys again for the retained rows. On Ascend A3 with PCP1, mark the compa
+- [PR #24447](https://github.com/vllm-project/vllm-ascend/pull/24447) 草稿
+  - 中文：[Doc][v0.34.0] 更新 the DeepSeek-V4.1-Flash A3 Docker image
+  - 原文：[Doc][v0.34.0] Update the DeepSeek-V4.1-Flash A3 Docker image
+  - 说明：更新 the A3 IMAGE export in Section 4.1 of the DeepSeek-V4.1-Flash tutorial to quay.io/ascend/vllm-ascend:v0.34.0rc1-a3 . The same tutorial 更新 is in 24093. The 共享 release version and publication are tracked in 24369. This PR is a
+- [PR #24446](https://github.com/vllm-project/vllm-ascend/pull/24446) 已关闭
+  - 中文：[Test] Cover the reduced Engram table in the V4.1 权重-transfer lane
+  - 原文：[Test] Cover the reduced Engram table in the V4.1 weight-transfer lane
+  - 说明：The DeepSeek-V4.1 权重-transfer lane was merged without an Engram table (see the TODO that referenced 22162). With 22162 the loader installs the rows a 权重 更新 transfers, so the table's value 更新 is observable again and the lane
 
 #### 2026-12-02
 
@@ -15,9 +95,9 @@
   - 原文：[Performance][DeepSeek-V4.1] Enable layer-level BF16 MM ReduceScatter for wo_b under SP
   - 说明：Under 序列 parallelism ( 启用 flashcomm1=true ), DeepseekV41DecoderLayer runs the unquantized BF16 wo b output projection inside dsa v41 forward and then executes a separate sp 减少 scatter in the decoder layer. In DeepSeek-V4.1-Fla
 - [PR #24351](https://github.com/vllm-project/vllm-ascend/pull/24351) 进行中
-  - 中文：[WIP][Performance] 优化 DeepSeek V4.1 Flash 预填充 on A2
-  - 原文：[WIP][Performance] Optimize DeepSeek V4.1 Flash prefill on A2
-  - 说明：Summary 改进 DeepSeek V4.1 Flash 预填充 on Ascend A2 by flattening eligible DP/PCP EP collectives, 路由 W4A8 tokens on the owner before gathering, and quantizing hidden states before the gather. 新增 bounded 预填充 MoE graphs with gr
+  - 中文：[Performance] 优化 DeepSeek V4.1 Flash 预填充 on A2
+  - 原文：[Performance] Optimize DeepSeek V4.1 Flash prefill on A2
+  - 说明：Summary 改进 DeepSeek V4.1 Flash 预填充 on Ascend A2 with Model Runner V2 by flattening eligible DP/PCP EP collectives, 路由 W4A8 tokens on the owner before gathering, and quantizing hidden states before the gather. 新增 bounded prefi
 - [PR #24178](https://github.com/vllm-project/vllm-ascend/pull/24178) 已合并
   - 中文：[Doc] 补充文档 DSpark adaptive verification and ACL Graph for DeepSeek-V4.1-Flash
   - 原文：[Doc] Document DSpark adaptive verification and ACL Graph for DeepSeek-V4.1-Flash
@@ -26,6 +106,10 @@
   - 中文：[Doc][v0.34.0] 补充文档 DeepSeek V4.1 Flash peak-performance configurations
   - 原文：[Doc][v0.34.0] Document DeepSeek V4.1 Flash peak-performance configurations
   - 说明：Backport 24093 to releases/v0.34.0 . - 恢复 DP4/PCP4/TP1 as the default A3 W4A8 预填充 topology in Sections 5.2 and 5.3. Both 1P1D proxy examples use four 预填充 endpoints and sixteen 解码 endpoints. - Move the optional 预填充 EPLB
+- [PR #24336](https://github.com/vllm-project/vllm-ascend/pull/24336) 进行中
+  - 中文：[Feature][KV Connector] 支持 DeepSeek V4.1 Flash 缓存-only handoff in Mooncake V2
+  - 原文：[Feature][KV Connector] Support DeepSeek V4.1 Flash cache-only handoff in Mooncake V2
+  - 说明：DeepSeek V4.1 Flash encoder-only 预填充 hands off KV after computing the full prompt and skips sampling on P. Mooncake V2 pull publishes only the block-aligned Main KV and 索引器 K groups. The allocation retains its existing group IDs, so
 - [PR #24335](https://github.com/vllm-project/vllm-ascend/pull/24335) 进行中
   - 中文：[Feature][MRV2] Handle zero-output DeepSeek V4.1 Flash 预填充
   - 原文：[Feature][MRV2] Handle zero-output DeepSeek V4.1 Flash prefill
@@ -71,10 +155,6 @@
   - 中文：[Doc][v0.34.0] 禁用 EPLB and 预填充 layerwise 池化 for 950DT
   - 原文：[Doc][v0.34.0] Disable EPLB and Prefill layerwise pooling for 950DT
   - 说明：更新 the DeepSeek-V4.1-Flash 950DT examples on releases/v0.34.0 to run without 预填充 EPLB and layerwise Memcache access: - 移除 --启用-eplb and --eplb-配置 from the ordinary PD and Memcache 预填充 templates, together with their E
-- [PR #24227](https://github.com/vllm-project/vllm-ascend/pull/24227) 进行中
-  - 中文：[Doc][v0.34.0] 更新 DeepSeek-V4.1-Flash A2 deployment
-  - 原文：[Doc][v0.34.0] Update DeepSeek-V4.1-Flash A2 deployment
-  - 说明：This is the releases/v0.34.0 counterpart of 24001. It 更新 the A2 deployment sections of the DeepSeek-V4.1-Flash tutorial to match the v0.34 A2 validation: - 5.2 A2 1P1D : 启用 CANN MegaMoE ( 启用 融合 mc2: 2 ; mode 3 is not 支持
 - [PR #24220](https://github.com/vllm-project/vllm-ascend/pull/24220) 进行中
   - 中文：[Performance][Model] Finalize compact DeepSeek V4.1 replay rows on A3
   - 说明：DeepSeek V4.1 Flash SWA bounded replay runs the decoder tail on the rows retained by the sliding window. The existing output path scatters the HC streams and pre-mix coefficients back into full-size tensors, then runs HC collapse and final
@@ -88,16 +168,13 @@
 
 #### 2026-12-01
 
-- [PR #24166](https://github.com/vllm-project/vllm-ascend/pull/24166) 进行中
-  - 中文：[Doc] Translated Doc files 2026-12-01
-  - 说明：Auto-Translation Summary Translated 34 file(s) using deepseek-v4.1-flash : - <code /home/runner/ work/vllm-ascend/vllm-ascend/docs/source/locale/zh CN/LC MESSAGES/community/versioning policy.po</code - <code /home/runner/ work/vllm-ascend/v
 - [Issue #24165](https://github.com/vllm-project/vllm-ascend/issues/24165) 进行中
   - 中文：[Bug] deepseekv4.1-flash-1017模型在A5 0.32.0rc版本压测过程中出现节点崩溃
   - 原文：[Bug]: deepseekv4.1-flash-1017模型在A5 0.32.0rc版本压测过程中出现节点crash
 - [PR #24163](https://github.com/vllm-project/vllm-ascend/pull/24163) 进行中
   - 中文：[Performance][Kernel] 融合 DeepSeek V4.1 post-注意力 hyper-connections on A3
   - 原文：[Performance][Kernel] Fuse DeepSeek V4.1 post-attention hyper-connections on A3
-  - 说明：DeepSeek V4.1 currently launches HcPost, HcPre with the previous layer's pre-mix, and RMSNorm between 注意力 and MoE. On A3 this change runs that 序列 in one mixed 内核. The Vector cores mix and normalize activations with PTO. The
+  - 说明：DeepSeek V4.1 currently launches HcPost, HcPre with the previous layer's pre-mix, and RMSNorm between 注意力 and MoE. On A3 this change runs that 序列 in one mixed 内核. The Vector cores mix pairs of output channels and normalize a
 - [PR #24151](https://github.com/vllm-project/vllm-ascend/pull/24151) 进行中
   - 中文：[Feature] Bundle November DeepGEMM-Ascend and 新增 BF16 MegaMHC
   - 原文：[Feature] Bundle November DeepGEMM-Ascend and add BF16 MegaMHC
@@ -113,6 +190,10 @@
   - 中文：[BugFix][Model] 遵循 explicit Engram table sharing on Model Runner V2
   - 原文：[BugFix][Model] Honor explicit Engram table sharing on Model Runner V2
   - 说明：Fixes 24082. DeepSeek V4.1 on Model Runner V2 could log dp 共享 显存=false at startup, then silently re-启用 Engram table sharing in the worker. Once private tables were 启用, 解码 startup profiling could also fail with Engram to
+- [PR #24122](https://github.com/vllm-project/vllm-ascend/pull/24122) 草稿
+  - 中文：[Feature][MoE] 新增 global expert-pool 路由 for resident TP8 DSpark
+  - 原文：[Feature][MoE] Add global expert-pool routing for resident TP8 DSpark
+  - 说明：新增 opt-in global expert-pool 路由 for resident DeepSeek-V4.1 target verification with ModelRunner V2, 修复-width DSpark, TP8/EP and MC2 dispatch-FFN-combine. Each request's protected 前缀 contributes Top-6 candidates; suffix position
 - [PR #22369](https://github.com/vllm-project/vllm-ascend/pull/22369) 已关闭
   - 中文：[Feature] 新增 Dspark adaptive verification + Acl graph for Deepseek-v4.1
   - 原文：[Feature] add Dspark adaptive verification + Acl graph for Deepseek-v4.1
@@ -128,9 +209,6 @@
   - 中文：[BugFix][PCP] 修复 DeepSeek V4.1 replay padding with expert parallelism disabled
   - 原文：[BugFix][PCP] Fix DeepSeek V4.1 replay padding with expert parallelism disabled
   - 说明：With expert parallelism disabled, DeepSeek V4.1 MoE routes rows gathered across all 预填充 上下文并行 (PCP) ranks. The MC2 mask tracks rows on one rank. If one data parallel (DP) replica compacts its decoder replay batch, a peer can
-- [PR #24036](https://github.com/vllm-project/vllm-ascend/pull/24036) 进行中
-  - 中文：[Test] Use the semantic answer as the DeepSeek-V4.1 KV-pool oracle
-  - 说明：Re-lands the DeepSeek-V4.1-Flash KV-pool A/B 夜间用例 with the exact token-identity oracle replaced by per-round semantic answer checks. Re-land context (2026-12-02) 24104 reverted 22205 (the pytest case plus its 夜间 配置.yaml ent
 - [PR #24033](https://github.com/vllm-project/vllm-ascend/pull/24033) 草稿
   - 中文：[Test] 新增 A5 KV pool watch for P2 P4 P7
   - 原文：[Test] Add A5 KV pool watch for P2 P4 P7
@@ -146,10 +224,6 @@
   - 中文：[Performance][SpecDecode] 跳过重复的 DeepSeek V4.1 DSpark 草稿元数据构建
   - 原文：[Performance][SpecDecode] Skip duplicate DeepSeek V4.1 DSpark draft metadata build
   - 说明：With Model Runner V2 and DeepSeek V4.1 DSpark, the inherited DFlash proposer builds draft 注意力 元数据 before FULL ACL graph replay. The Ascend graph manager then builds it again with the active request count and the captured padded s
-- [PR #24001](https://github.com/vllm-project/vllm-ascend/pull/24001) 进行中
-  - 中文：[Doc] 更新 DeepSeek-V4.1-Flash A2 deployment for v0.34
-  - 原文：[Doc] Update DeepSeek-V4.1-Flash A2 deployment for v0.34
-  - 说明：更新 the A2 deployment sections of the DeepSeek-V4.1-Flash tutorial to match the v0.34 A2 validation: - 5.2 A2 1P1D : 启用 CANN MegaMoE ( 启用 融合 mc2: 2 ; mode 3 is not supported on A2), 修复 the 预填充 KV 缓存 budget with --kv-c
 - [PR #23651](https://github.com/vllm-project/vllm-ascend/pull/23651) 已合并
   - 中文：[Doc] Translated Doc files 2026-11-28
   - 说明：Auto-Translation Summary Translated 8 file(s) using deepseek-v4.1-flash : - <code /home/runner/ work/vllm-ascend/vllm-ascend/docs/source/locale/zh CN/LC MESSAGES/community/ai-review.po</code - <code /home/runner/ work/vllm-ascend/vllm-ascen
@@ -176,7 +250,7 @@
 - [PR #23870](https://github.com/vllm-project/vllm-ascend/pull/23870) 进行中
   - 中文：[BugFix][Model] 修复 DeepSeek-V4.1 dummy 权重 加载 with Engram 卸载
   - 原文：[BugFix][Model] Fix DeepSeek-V4.1 dummy weight loading with Engram offload
-  - 说明：DeepSeek-V4.1 (e.g., DeepSeek-V4.1-Flash) failed to start with --load-format dummy due to both non-Engram model/NPU initialization failures and Engram host/device table initialization issues: 1. Hash MoE gate.tid2eid all-zero initialization
+  - 说明：修复 DeepSeek-V4.1 --load-format dummy startup with valid 路由 IDs, NPU-safe initialization, and single-writer Engram table initialization. The worker patch only rebinds 初始化 single dummy 权重 in 权重 utils and dummy loader : it
 - [PR #23856](https://github.com/vllm-project/vllm-ascend/pull/23856) 进行中
   - 中文：修复: 支持 BF16 non-packed KV 缓存 for DeepSeek V4.1
   - 原文：fix: support BF16 non-packed KV cache for DeepSeek V4.1
@@ -207,9 +281,6 @@
 
 #### 2026-11-28
 
-- [PR #23693](https://github.com/vllm-project/vllm-ascend/pull/23693) 进行中
-  - 中文：[Doc][Recipe] Make the DeepSeek-V4.1-Flash A2 W4A8 PD preset the 910B default
-  - 说明：Makes ascend a2 w4a8 pd the default preset for its hardware and strategy pair, so selecting Ascend 910B with PD disaggregation resolves to the qualified lane. Ascend Router and Mooncake (Ascend) are opt-in through an active preset; without
 - [Issue #23666](https://github.com/vllm-project/vllm-ascend/issues/23666) 进行中
   - 中文：[Performance] Bound Q/MLA temporary 显存 during 32K PCP 预填充 on Ascend 950
   - 原文：[Performance]: Bound Q/MLA temporary memory during 32K PCP prefill on Ascend 950
@@ -226,10 +297,6 @@
   - 中文：[Doc] 已翻译的 Doc 文件 2026-11-27
   - 原文：[Doc] Translated Doc files 2026-11-27
   - 说明：Auto-Translation Summary Translated 47 file(s) using deepseek-v4.1-flash : - <code /home/runner/ work/vllm-ascend/vllm-ascend/docs/source/locale/zh CN/LC MESSAGES/community/ai-review.po</code - <code /home/runner/ work/vllm-ascend/vllm-asce
-- [PR #23583](https://github.com/vllm-project/vllm-ascend/pull/23583) 进行中
-  - 中文：[Doc][Misc] 准备 v0.34.0rc1 版本
-  - 原文：[Doc][Misc] Prepare v0.34.0rc1 release
-  - 说明：Prepare v0.34.0rc1 release information on main , aligned with upstream vLLM v0.34.0. 新增 release notes for DeepSeek-V4.1-Flash and Kimi-K3.1-Pro , covering features, performance, dependencies, model deprecations, 配置 changes, docu
 
 #### 2026-11-27
 
@@ -382,6 +449,10 @@
   - 中文：[BugFix] 支持外部在线 DP 启动器示例中的 --pcp-size
   - 原文：[BugFix] Support --pcp-size in external online DP launcher example
   - 说明：The DeepSeek-V4.1-Flash A2 PD guide uses launch online dp.py --pcp-size ... and expects the eighth positional argument of run dp template.sh to be the PCP size. The checked-in example launcher only accepted seven arguments, allocated tp siz
+- [PR #23196](https://github.com/vllm-project/vllm-ascend/pull/23196) 进行中
+  - 中文：[Performance][Triton] Precompile the Engram replay slot-padding 内核
+  - 原文：[Performance][Triton] Precompile the Engram replay slot-padding kernel
+  - 说明：Register the DeepSeek V4.1 Engram replay slot-padding Triton 内核 ( pad v2 replayed slots 内核 ) with AscendTritonJitKernel warmup after KV 缓存 initialization so the first bounded 前缀-缓存 replay can reuse a precompiled 内核 ins
 - [PR #23172](https://github.com/vllm-project/vllm-ascend/pull/23172) 进行中
   - 中文：[BugFix][KV Pool] Bound Memcache layerwise GVA read submissions
   - 说明：On a two-node Ascend 950DT deployment with DeepSeek V4.1 Flash and Memcache layerwise 池化 over device uboe , the 预填充 worker sometimes waited seconds for a synchronous Memcache GVA read. The longest observed native read took 14.396 s
@@ -721,10 +792,6 @@
   - 中文：[Performance] 在昇腾上融合 DeepSeek V4.1 mHC 边界和重叠系数计算
   - 原文：[Performance] Fuse DeepSeek V4.1 mHC boundaries and overlap coefficient computation on Ascend
   - 说明：On vLLM-Ascend main, the boundary between two DeepSeek V4.1 sublayers runs HcPost , HcPreV3 , and RMSNorm in 序列. HcPreV3 both collapses the four residual streams using the incoming pre mix and computes three new coefficients ( pre , p
-- [PR #22099](https://github.com/vllm-project/vllm-ascend/pull/22099) 进行中
-  - 中文：[Test] 新增 KV pool hit watch to A3 single-node 夜间用例
-  - 原文：[Test] Add KV pool hit watch to A3 single-node nightly cases
-  - 说明：This PR adds a KV-pool hit watch to the A3 single-node 夜间 suite. It covers three single-host deployments: - dsv41-memcache-colocation-64k : DeepSeek-V4.1-Flash W4A8, DP4 x TP4 colocation on the memcache backend (16-die runner). - dsv4-
 
 #### 2026-11-16
 
@@ -873,10 +940,6 @@
   - 中文：修复 Engram host registration on CANN driver 26.1.1
   - 原文：Fix Engram host registration on CANN driver 26.1.1
   - 说明：What this PR does DeepSeek V4.1 (an Engram model) fails to start on CANN driver 26.1.1: the single-shot aclrtHostRegisterV2 of the full Engram host table (~91.5 GiB) exceeds the driver's new per-call cap (~5.8 GiB) and returns rc=207001. Th
-- [PR #21526](https://github.com/vllm-project/vllm-ascend/pull/21526) 进行中
-  - 中文：[Performance][Kernel] 融合 DeepSeek-V4.1 索引器 prologue on Ascend A2/A3
-  - 原文：[Performance][Kernel] Fuse DeepSeek-V4.1 indexer prologue on Ascend A2/A3
-  - 说明：Ascend 950 already provides a packed-缓存-specific fusion for index-key 量化 and 缓存 publication. Building on this 优化 approach, this PR introduces a broader A2/A3 AscendC fusion that combines Wk projection, RMSNorm, par
 
 #### 2026-11-10
 
@@ -941,360 +1004,33 @@
   - 中文：[RFC] Separate pools for history pages and request state in hybrid KV caches
   - 原文：[RFC]: Separate pools for history pages and request state in hybrid KV caches
   - 说明：Motivation. In DeepSeek V4.1 Flash, historical KV and 稀疏 index data grow with the number of processed tokens. Sliding-window 注意力 (SWA) retains the most recent 128 tokens, and the 压缩器 maintains bounded intermediate state. Hi
-- [PR #21211](https://github.com/vllm-project/vllm-ascend/pull/21211) 已合并
-  - 中文：[Doc] 新增 950DT DeepSeek-V4.1-Flash deployment recipes
-  - 原文：[Doc] Add 950DT DeepSeek-V4.1-Flash deployment recipes
-  - 说明：新增 complete 950DT DeepSeek-V4.1-Flash deployment instructions alongside the existing A2/A3 guide. The examples cover single-node DP8/TP1/EP8 服务, two-node PD, Memcache DRAM 池化, and optional PCP8 预填充 and EP16 解码 layouts. -
-- [PR #20801](https://github.com/vllm-project/vllm-ascend/pull/20801) 已合并
-  - 中文：[Doc] 新增 950DT DeepSeek-V4.1-Flash deployment examples for v0.32.0rc
-  - 原文：[Doc] Add 950DT DeepSeek-V4.1-Flash deployment examples for v0.32.0rc
-  - 说明：新增 DeepSeek-V4.1-Flash deployment instructions for 950DT products alongside the A2/A3 guide, targeting vLLM Ascend v0.32.0rc with vLLM v0.32.0 . Integrate the merged A3 更新 in 20764 while preserving its 服务 commands, 精度 table,
-
-#### 2026-11-08
-
-- [PR #21271](https://github.com/vllm-project/vllm-ascend/pull/21271) 草稿
-  - 中文：[Performance][Model] Skip DeepSeek V4.1 short-context 索引器 scoring
-  - 原文：[Performance][Model] Skip DeepSeek V4.1 short-context indexer scoring
-  - 说明：Port the short-context 索引器 shortcut from vLLM 49486 to DeepSeek V4.1 on Ascend. When the maximum 可见 compressed K length fits within index topk , every valid compressed position must be selected. For index source layers that neither
-- [PR #21269](https://github.com/vllm-project/vllm-ascend/pull/21269) 草稿
-  - 中文：[Performance][Engram] 新增 opt-in sorted Host-UVA lookups
-  - 原文：[Performance][Engram] Add opt-in sorted Host-UVA lookups
-  - 说明：Ports the sorted host-lookup strategy from vLLM 59327 to the Ascend DeepSeek-V4.1 Engram Host-UVA path. Large Host-UVA lookups can be 启用 to: - select only the hash heads owned by the local TP/EDP shard; - convert global IDs to table-lo
-
-#### 2026-11-07
-
-- [PR #21250](https://github.com/vllm-project/vllm-ascend/pull/21250) 进行中
-  - 中文：[BugFix][KVOffload] Bound DeepSeek V4.1 replay CPU 缓存 allocations
-  - 原文：[BugFix][KVOffload] Bound DeepSeek V4.1 replay CPU cache allocations
-  - 说明：DeepSeek V4.1 allocates independent physical 缓存 slots, while upstream native offloading interprets the first KV-缓存 descriptor's size as the reservation for the entire pool. With SWA bounded replay 启用, this can size CPU mirrors fr
-
-#### 2026-11-06
-
-- [Issue #21208](https://github.com/vllm-project/vllm-ascend/issues/21208) 进行中
-  - 中文：[Doc] Feedback for `/zh-cn/latest/tutorials/models/DeepSeek-V4.1-Flash.html`
-  - 原文：[Doc]: Feedback for `/zh-cn/latest/tutorials/models/DeepSeek-V4.1-Flash.html`
-  - 说明：📚 The doc issue atlas800 A3单机部署deepseek-v4.1-flash-1017，文档里的服务启动命令里有--swa-bounded-replay \这个参数，加上后会报错vllm: error: unrecognized arguments: --swa-bounded-replay，删掉这个参数就可以了。直接看 Suggest a potential alternative/修复 No response
-- [PR #21198](https://github.com/vllm-project/vllm-ascend/pull/21198) 进行中
-  - 中文：[注意][Feature] DeepSeek V4.1 压缩器中的 Fuse C2 投影 GEMM
-  - 原文：[Attention][Feature] Fuse C2 projection GEMMs in DeepSeek V4.1 compressor
-  - 说明：[Wkv; Wgate] DeepSeek V4.1 C2 compressors apply two FP32 linear projections ( wkv and wgate ) to the same input. This PR adds an opt-in merged projection to 减少 GEMM launch overhead: - Store in a single FP32 wkv gate parameter. - Load th
-- [Issue #21192](https://github.com/vllm-project/vllm-ascend/issues/21192) 进行中
-  - 中文：[Doc] Feedback for `/zh-cn/latest/tutorials/models/DeepSeek-V4.1-Flash.html`
-  - 原文：[Doc]: Feedback for `/zh-cn/latest/tutorials/models/DeepSeek-V4.1-Flash.html`
-  - 说明：📚 The doc issue atlas800 A3单机部署deepseek-v4.1-flash-1017，文档的创建容器的命令里没有加--shm-size=512g \，拉起服务时会报错内存不足溢出，需要加上这个参数才行 Suggest a potential alternative/修复 No response
-- [PR #20020](https://github.com/vllm-project/vllm-ascend/pull/20020) 已合并
-  - 中文：[Feature][MoE] Adapt DeepSeek V4.1 Flash to CANN MegaMoE
-  - 说明：Allow DeepSeek V4.1 on A3 to use moe intermediate size=2304 with the existing supported 量化 and hidden-size guards. The exception uses the existing model detector and CANN MEGAMOE hardware capability; other model/hardware rules are
-- [PR #21183](https://github.com/vllm-project/vllm-ascend/pull/21183) 进行中
-  - 中文：[Performance][模型] Fuse DeepSeek V4.1 SWA KV 缓存准备
-  - 原文：[Performance][Model] Fuse DeepSeek V4.1 SWA KV cache preparation
-  - 说明：DeepSeek V4.1 currently prepares SWA KV with three consecutive operators after the WKV projection: RMSNorm, 交错 partial RoPE, and paged-缓存 scatter. This PR replaces that chain with one A2 (910B) Triton 内核 that consumes the ra
-- [PR #21172](https://github.com/vllm-project/vllm-ascend/pull/21172) 进行中
-  - 中文：[Performance][ACLGraph] Capture 解码 元数据 preparation on an auxiliary ACL Graph stream
-  - 原文：[Performance][ACLGraph] Capture decode metadata preparation on an auxiliary ACL Graph stream
-  - 说明：On Ascend A2, DeepSeek V4.1-Flash prepares 缓存 slot mappings and 注意力/索引器 元数据 before replaying the 解码 graph. This adds host submissions on every 解码 step and puts 元数据 preparation on the critical path. This PR cap
-- [Issue #21159](https://github.com/vllm-project/vllm-ascend/issues/21159) 进行中
-  - 中文：[Bug] 解码-side recompute + engram `dp_shared_memory=true` causes DP-wide AllGather deadlock in PD-disaggregated deployment (DeepSeek-V4.1-Flash, DP8/TP2/EP16)
-  - 原文：[Bug]: Decode-side recompute + engram `dp_shared_memory=true` causes DP-wide AllGather deadlock in PD-disaggregated deployment (DeepSeek-V4.1-Flash, DP8/TP2/EP16)
-- [PR #19362](https://github.com/vllm-project/vllm-ascend/pull/19362) 已合并
-  - 中文：[Performance][MRV2] Specialize DeepSeek V4.1-Flash PCP 元数据 construction by consumer
-  - 原文：[Performance][MRV2] Specialize DeepSeek V4.1-Flash PCP metadata construction by consumer
-  - 说明：DeepSeek V4.1 PCP builds 元数据 for multiple 缓存 groups in each build attn 元数据() call. Although query operators consume rank-local 元数据 and 缓存 更新 consume 调度器-global 元数据, the existing builders prepare fields f
-- [PR #21131](https://github.com/vllm-project/vllm-ascend/pull/21131) 已关闭
-  - 中文：[CI][Misc] Increase DeepSeek V4.1 DSpark PCP timeouts
-  - 说明：[] Set RPC, engine readiness, and model execution timeouts for the DeepSeek-V4.1-Flash-W8A8-DSpark-PCP case. --- 清单 Testing - Boundary / edge-case coverage : I reviewed whether this cha
-- [PR #21130](https://github.com/vllm-project/vllm-ascend/pull/21130) 已关闭
-  - 中文：[CI][Misc] Increase DeepSeek V4.1 DSpark PCP timeouts
-  - 说明：[] Set RPC, engine readiness, and model execution timeouts for the DeepSeek-V4.1-Flash-W8A8-DSpark-PCP case. --- 清单 Testing - Boundary / edge-case coverage : I reviewed whether this cha
-- [PR #21146](https://github.com/vllm-project/vllm-ascend/pull/21146) 进行中
-  - 中文：[CI] 更新 DeepSeek V4.1 Flash A3 PD MRV2 夜间 配置
-  - 原文：[CI] Update DeepSeek V4.1 Flash A3 PD MRV2 nightly configuration
-  - 说明：更新 the existing DeepSeek-V4.1-Flash A3 PD MRV2 夜间用例 to use Eco-Tech/DeepSeek-V4.1-Flash-1017-w4a8 and the A3 服务 配置 published in 20764: - 预填充: DP4 x PCP4 x TP1, MRV2, SWA bounded replay, MegaMoE, FlashComm dis
-- [PR #21089](https://github.com/vllm-project/vllm-ascend/pull/21089) 已合并
-  - 中文：[Doc] Sync DeepSeek-V4.1-Flash A3 deployment guide to main
-  - 说明：Sync the reviewed DeepSeek-V4.1-Flash tutorial changes from 20764 to main. The A3 examples now use W4A8 and model runner V2, with SWA bounded replay and FlashComm disabled. The PD example uses 预填充 DP4/PCP4/TP1 with MegaMoE and 解码 DP
-
-### DeepSeek V4 Flash
-
-#### 2026-12-02
-
-- [PR #23077](https://github.com/vllm-project/vllm-ascend/pull/23077) 已合并
-  - 中文：[CI] 将 DeepSeek V4 Flash A5 DSpark 猜测设置为五个代币
-  - 原文：[CI] Set DeepSeek V4 Flash A5 DSpark speculation to five tokens
-  - 说明：更新 the A5 DeepSeek V4 Flash DSpark 夜间 配置 to request five 投机 tokens instead of 15 for both the static and adaptive-verification cases. The 配置 file and 夜间用例 name now use K5. Both performance cas
-- [PR #16233](https://github.com/vllm-project/vllm-ascend/pull/16233) 已关闭
-  - 中文：[CI][nightly] 新增 DeepSeek-V4-Flash-DSpark-W4A8 spec 解码 夜间 tests
-  - 原文：[CI][nightly] Add DeepSeek-V4-Flash-DSpark-W4A8 spec decode nightly tests
-  - 说明：新增 a 夜间 test for DeepSeek-V4-Flash-DSpark-w4a8 acceptance rate per position. No Nighly test passed. - vLLM main:
-- [PR #23629](https://github.com/vllm-project/vllm-ascend/pull/23629) 已关闭
-  - 中文：[v0.30.0][BugFix][WeightTransfer] 修复 DeepSeek-V4 Flash Vision 重新加载问题
-  - 原文：[v0.30.0][BugFix][WeightTransfer] Fix DeepSeek-V4 Flash Vision reload
-  - 说明：Backport the production fixes from 18199 and 19328 to releases/v0.30.0 for DeepSeek-V4-Flash-Vision-Exp. - Build image-marker tables from live parameters instead of retaining a detached table across 权重 更新 and sleep/wake cycles. - R
-- [Issue #24031](https://github.com/vllm-project/vllm-ascend/issues/24031) 已关闭
-  - 中文：[Bug][Ascend950PR] DSA SAS 元数据 buffer is undersized with CANN 9.3.0
-  - 原文：[Bug][Ascend950PR] DSA SAS metadata buffer is undersized with CANN 9.3.0
-  - 说明：Bug Description On Ascend950PR with CANN 9.3.0, DeepSeek-V4-Flash fails during EngineCore initialization after integrating upstream PR 23510. The failure occurs while building DSA SAS 元数据. The device-core-based sizing formula calculate
-- [Issue #24198](https://github.com/vllm-project/vllm-ascend/issues/24198) 进行中
-  - 中文：[Doc] Feedback for `/en/v0.30.0/tutorials/models/DeepSeek-V4-Flash.html`1P1D社区配置，dp2,pcp8场景下，无法跑256K请求
-  - 原文：[Doc]: Feedback for `/en/v0.30.0/tutorials/models/DeepSeek-V4-Flash.html`1P1D社区配置，dp2,pcp8场景下，无法跑256K请求
-  - 说明：📚 The doc issue Feedback for /en/v0.30.0/tutorials/models/DeepSeek-V4-Flash.html 1P1D社区配置，dp2,pcp8场景下，无法跑256K请求 Suggest a potential alternative/修复 No response
-- [PR #24181](https://github.com/vllm-project/vllm-ascend/pull/24181) 进行中
-  - 中文：[Doc][Misc] 补充文档 IndexCache enablement for DeepSeek-V4-Flash
-  - 原文：[Doc][Misc] Document IndexCache enablement for DeepSeek-V4-Flash
-  - 说明：Documents IndexCache on the DeepSeek-V4-Flash tutorial page. IndexCache (merged in 9390) reuses the top-k KV block indices selected by the LightningIndexer across 解码 steps, skipping the 索引器 recomputation on most layers. It is curren
-
-#### 2026-12-01
-
-- [Issue #24053](https://github.com/vllm-project/vllm-ascend/issues/24053) 进行中
-  - 中文：[Doc] Feedback for `/zh-cn/v0.32.0rc/tutorials/models/DeepSeek-V4-Flash.html`
-  - 原文：[Doc]: Feedback for `/zh-cn/v0.32.0rc/tutorials/models/DeepSeek-V4-Flash.html`
-  - 说明：📚 The doc issue DeepSeek-V4-Flash指导文档的“5.1 单节点在线部署”章节，A2系列的在线推理脚本中参数设置--gpu-显存-utilization 0.9 \可能会导致在A2系统设备上实际运行有时会出现NPU out of 显存，建议将参数设置为--gpu-显存-utilization 0.95 \能有效避免出现NPU out of 显存 Suggest a potential alternative/修复
-- [PR #23927](https://github.com/vllm-project/vllm-ascend/pull/23927) 已关闭
-  - 中文：[Test] Cover APC in Qwen3.8 and DeepSeek V4 Flash 夜间用例
-  - 原文：[Test] Cover APC in Qwen3.8 and DeepSeek V4 Flash nightly cases
-  - 说明：新增 an automatic 前缀缓存 (APC) probe to two registered 夜间用例. - Qwen3.8-27B W8A8 + MTP (A3) uses a 32,768-token 共享 前缀 to cross the 16,384-token 预填充 batch budget. Warm requests must reuse at least 95% of the 共享
-- [PR #24020](https://github.com/vllm-project/vllm-ascend/pull/24020) 进行中
-  - 中文：[Test] Cover APC in Qwen3.8 and DeepSeek V4 Flash 夜间用例
-  - 原文：[Test] Cover APC in Qwen3.8 and DeepSeek V4 Flash nightly cases
-  - 说明：新增 an automatic 前缀缓存 (APC) probe to two registered 夜间用例. - Qwen3.8-27B W8A8 + MTP (A3) uses a 32,768-token 共享 前缀 to cross the 16,384-token 预填充 batch budget. Warm requests must reuse at least 95% of the 共享
-- [PR #24007](https://github.com/vllm-project/vllm-ascend/pull/24007) 进行中
-  - 中文：[Feature][KV Pool] 支持 Mooncake layerwise KV 卸载 for DeepSeek V4 Flash
-  - 原文：[Feature][KV Pool] Support Mooncake layerwise KV offload for DeepSeek V4 Flash
-  - 说明：This PR extends Mooncake layerwise KV 卸载 to the sliding-window 缓存 groups in DeepSeek V4 Flash. 共享 HBM buffers are reused across layers, so the KV and 压缩器 state needed by the next 预填充 chunk must be preserved before tho
-
-#### 2026-11-30
-
-- [PR #21680](https://github.com/vllm-project/vllm-ascend/pull/21680) 已合并
-  - 中文：[Feature][MoE] 添加选择加入 DSpark 专家池路由，以便将个别设备专家移交
-  - 原文：[Feature][MoE] Add opt-in DSpark expert-pool routing for single-device expert offload
-  - 说明：Offloading some MoE expert 权重 to CPU 显存 makes it possible to serve DeepSeek-V4-Flash on a single Ascend 950PR or 950DT device ( 18604). During inference, the NPU can stall while waiting for selected expert 权重 to arrive from CP
-- [PR #23889](https://github.com/vllm-project/vllm-ascend/pull/23889) 进行中
-  - 中文：[v0.32.0rc][Doc] Set A3 预填充 max-num-batched-tokens to 8192
-  - 原文：[v0.32.0rc][Doc] Set A3 prefill max-num-batched-tokens to 8192
-  - 说明：Docs only. Lower the A3 预填充 (P) node --max-num-batched-tokens from 16384 to 8192 in the DeepSeek-V4-Flash tutorial, so the A3 PD separation examples match the settings that keep long-context requests admissible: - §5.2 PD Separation Dep
-- [PR #23888](https://github.com/vllm-project/vllm-ascend/pull/23888) 进行中
-  - 中文：[v0.30.0][Doc] Set A3 预填充 max-num-batched-tokens to 8192
-  - 原文：[v0.30.0][Doc] Set A3 prefill max-num-batched-tokens to 8192
-  - 说明：Docs only. Lower the A3 预填充 (P) node --max-num-batched-tokens from 16384 to 8192 in the DeepSeek-V4-Flash tutorial, so the A3 PD separation examples match the settings that keep long-context requests admissible: - §5.2 PD Separation Dep
-
-#### 2026-11-29
-
-- [PR #17624](https://github.com/vllm-project/vllm-ascend/pull/17624) 已关闭
-  - 中文：[Test] 新增 KV 池化 to DSV4-Flash 夜间 (PD / A5 / A3 / MTP3)
-  - 原文：[Test] Add KV pooling to DSV4-Flash nightly (PD / A5 / A3 / MTP3)
-  - 说明：Motivation KV 池化 (AscendStoreConnector, both memcache and mooncake backends, with/without use layerwise ) currently has no 夜间 coverage : a 池化 回退 would not be caught until a manual 每周/CI run happens. This PR brings
-
-#### 2026-11-28
-
-- [PR #23650](https://github.com/vllm-project/vllm-ascend/pull/23650) 进行中
-  - 中文：[Feature] 支持 direct reload for BF16 DeepSeek-V4-Flash on Ascend
-  - 原文：[Feature] Support direct reload for BF16 DeepSeek-V4-Flash on Ascend
-  - 说明：启用 direct 权重 reload for unquantized BF16 DeepSeek-V4-Flash on Ascend 950DT. A running rollout worker can load a new 检查点 and continue 服务 in eager 模式 or replay its captured 解码 graph. DeepSeek-V4-Flash stores wo a.wei
-- [PR #23624](https://github.com/vllm-project/vllm-ascend/pull/23624) 进行中
-  - 中文：[CI][夜间] 为 DeepSeek V4 Flash 和步骤 3.7 添加 A5 猜测接受基准
-  - 原文：[CI][Nightly] Add A5 speculative acceptance baselines for DeepSeek V4 Flash and Step 3.7
-  - 说明：This PR adds 投机-解码 acceptance checks to two A5 single-node 夜间 configurations: - DeepSeek V4 Flash A5 : 新增 spec 解码 acceptance to test content , bind acceptance sampling to the GPQA 精度 benchmark acc , and record
-- [PR #23590](https://github.com/vllm-project/vllm-ascend/pull/23590) 进行中
-  - 中文：[BugFix][v0.30.0] 修复 Qwen, GLM and DeepSeek 权重 reload
-  - 原文：[BugFix][v0.30.0] Fix Qwen, GLM and DeepSeek weight reload
-  - 说明：修复 repeated 权重 reload and constant-buffer handling on the matched vLLM v0.30.0 baseline for Qwen3.5-VL, GLM-5.3-Flash and DeepSeek-V4 Flash Vision. Integrates the release repairs from 23627 and 23629 with repository 回退 tests. T
-
-#### 2026-11-26
-
-- [PR #23408](https://github.com/vllm-project/vllm-ascend/pull/23408) 草稿
-  - 中文：[Doc][配方] 为 DeepSeek-V4-Flash 添加 A3 PD 预设
-  - 原文：[Doc][Recipe] Add A3 PD preset for DeepSeek-V4-Flash
-  - 说明：新增 an opt-in Ascend A3 PD preset for DeepSeek-V4-Flash using the W8A8 0731 检查点 and the v0.32.0rc1 A3 image. It uses one 预填充 node (DP2, TP1, PCP8) and one 解码 node (DP16, TP1), with MRV2, DSpark, and MooncakeHybridConnector. T
-- [PR #23317](https://github.com/vllm-project/vllm-ascend/pull/23317) 进行中
-  - 中文：[CI] 配置单节点 A5 PD 夜间 test
-  - 原文：[CI] Configure single-node A5 PD nightly test
-  - 说明：Replace the entire contents of tests/SIT/cases/models/configs/DeepSeek/DeepSeek V4 Flash A5.yaml with the contents of tests/SIT/cases/models/configs/DeepSeek/DeepSeek-V4-Flash-0731-A5-PD.yaml from guxin's PR 21149, removing only the line VL
-- [Issue #23306](https://github.com/vllm-project/vllm-ascend/issues/23306) 进行中
-  - 中文：[Doc] Feedback for `/zh-cn/v0.32.0rc/tutorials/models/DeepSeek-V4-Flash.html`
-  - 原文：[Doc]: Feedback for `/zh-cn/v0.32.0rc/tutorials/models/DeepSeek-V4-Flash.html`
-  - 说明：📚 The doc issue PD 分离部署模块，预填充节点和解码节点的 --max-model-len 配置不同，请教一下是否有专门的考量？其余模型的PD分离脚本该参数均一致； P节点： --max-model-len 150000 D节点： --max-model-len 508576 Suggest a potential alternative/修复 No response
-
-#### 2026-11-25
-
-- [PR #22746](https://github.com/vllm-project/vllm-ascend/pull/22746) 已合并
-  - 中文：[Feature][Recipe] 新增 Ascend 910B (A2) W8A8 0731 支持 to DeepSeek-V4-Flash overlay
-  - 原文：[Feature][Recipe] Add Ascend 910B (A2) W8A8 0731 support to DeepSeek-V4-Flash overlay
-  - 说明：Adds Atlas 800I A2 (Ascend 910B4) 支持 for DeepSeek-V4-Flash-0731 on Ascend, mirroring the A2 overlay work in 21852 (V4.1-Flash) and the A3 measured 配置 in 20562. The new variants.ascend w8a8 0731 serves Eco-Tech/DeepSeek-V4-Flash-073
-
-#### 2026-11-24
-
-- [PR #23064](https://github.com/vllm-project/vllm-ascend/pull/23064) 进行中
-  - 中文：[CI] 配置单节点 A5 PD 夜间 test
-  - 原文：[CI] Configure single-node A5 PD nightly test
-  - 说明：Reproduces the current changes in vllm-project/vllm-ascend 21149 by @guxin108: configure the DeepSeek-V4-Flash-0731 A5 夜间用例 for single-node 预填充/解码 disaggregation and 新增 it to the A5 夜间 matrix. The original commits and
-- [PR #23014](https://github.com/vllm-project/vllm-ascend/pull/23014) 草稿
-  - 中文：[Test] Refresh DeepSeek V4 Flash A5 夜间 with whitespace change
-  - 原文：[Test] Refresh DeepSeek V4 Flash A5 nightly with whitespace change
-  - 说明：新增 one blank line to the 共享 environment block in tests/SIT/cases/models/configs/DeepSeek/DeepSeek V4 Flash A5.yaml to create a fresh PR revision for rerunning the DeepSeek V4 Flash A5 夜间用例. This is a whitespace-only change. It
-
-#### 2026-11-23
-
-- [PR #22849](https://github.com/vllm-project/vllm-ascend/pull/22849) 已合并
-  - 中文：[Test] 新增 KV pool A/B hit watch to DeepSeek-V4-Flash A3 four-card e2e cases
-  - 原文：[Test] Add KV pool A/B hit watch to DeepSeek-V4-Flash A3 four-card e2e cases
-  - 说明：Adds the 共享 KV-pool A/B hit-watch harness and three four-card A3 e2e cases that already pass and require no product-code changes: - four card/test deepseek v4.py : DeepSeek-V4-Flash TP4+EP, MTP1, mooncake block-key layerwise. - four car
-- [PR #22886](https://github.com/vllm-project/vllm-ascend/pull/22886) 草稿
-  - 中文：[Feature][KV Pool] 支持 DeepSeek-V4-Flash Mooncake layerwise 卸载
-  - 原文：[Feature][KV Pool] Support DeepSeek-V4-Flash Mooncake layerwise offload
-  - 说明：启用 Mooncake layerwise KV 卸载 for DeepSeek-V4-Flash in 预填充/解码 disaggregation. The patch integrates named 缓存 components with 共享-buffer planning and accounts for the physical buffers in the KV 缓存 budget. It also adds
-- [PR #19328](https://github.com/vllm-project/vllm-ascend/pull/19328) 已合并
-  - 中文：[BugFix][WeightTransfer] 修复 DeepSeek-V4 Flash Vision reload 权重 and 新增 ipc e2e test for V4 Vision
-  - 原文：[BugFix][WeightTransfer] Fix DeepSeek-V4 Flash Vision reload weight and add ipc e2e test for V4 Vision
-  - 说明：修复 DeepSeek-V4 Flash Vision reload after level-2 sleep and 新增 a TP2 NPU IPC 回退 using the 共享 权重-transfer framework from 20535. The fixes 1. Preserve weightless normalization state. Register the existing 权重 tensor as a n
-
-#### 2026-11-20
-
-- [PR #22628](https://github.com/vllm-project/vllm-ascend/pull/22628) 进行中
-  - 中文：[Test] DeepSeek V4 Flash 在 A5 上的夜间验证
-  - 原文：[Test] Nightly verification for DeepSeek V4 Flash on A5
-  - 说明：Create a verification-only PR to run /夜间 DeepSeek V4 Flash A5 , following 22460. Based on main at c6165f8234748e54bb2b2791ce17ebe7f6ce931b , which includes 22350. This PR adds only a Markdown verification marker and is not intended for
-- [PR #22626](https://github.com/vllm-project/vllm-ascend/pull/22626) 进行中
-  - 中文：[CI] 新增 prompt_tokens validation to the DeepSeek_V4_Flash_K15_dspark_A5 测试用例
-  - 原文：[CI] Add prompt_tokens validation to the DeepSeek_V4_Flash_K15_dspark_A5 test case
-  - 说明：Changes in the DeepSeek V4 Flash K15 dspark A5 测试用例： 新增 validation for prompt tokens. No by running the 测试用例 - vLLM main:
-- [Issue #22104](https://github.com/vllm-project/vllm-ascend/issues/22104) 已关闭
-  - 中文：[Bug]：在PD解耦的DeepSeek-V4-Flash（单Atlas 650E节点）中启用Memcache KV缓存池后，在请求时创建通道失败
-  - 原文：[Bug]: [HIXL] create Channel failed at request time after enabling Memcache KV Cache Pool in PD-disaggregated DeepSeek-V4-Flash (single Atlas 650E node)
-
-#### 2026-11-19
-
-- [Issue #22402](https://github.com/vllm-project/vllm-ascend/issues/22402) 进行中
-  - 中文：[Doc]：关于`/en/v0.30.0/tutorials/models/DeepSeek-V4-Flash.html`的反馈【Worker层KV传输失败】
-  - 原文：[Doc]: Feedback for `/en/v0.30.0/tutorials/models/DeepSeek-V4-Flash.html`【Worker层KV传输失败】
-  - 说明：📚 文档问题建议潜在的替代方案/解决方案无响应
-
-#### 2026-11-18
-
-- [Issue #19605](https://github.com/vllm-project/vllm-ascend/issues/19605) 已关闭
-  - 中文：[Bug][DeepSeekV4-flash-0731] Mooncake connector E1021 06:26:49.437224 6454 transfer_executor_base.cpp:263] Failed to connect to target: 10.233.1.248:20335, status: 103905, errmsg: E19999: Inner Error!
-  - 原文：[Bug]: [DeepSeekV4-flash-0731] Mooncake connector E1021 06:26:49.437224  6454 transfer_executor_base.cpp:263] Failed to connect to target: 10.233.1.248:20335, status: 103905, errmsg: E19999: Inner Error!
-- [PR #18604](https://github.com/vllm-project/vllm-ascend/pull/18604) 已合并
-  - 中文：[功能] [教育部]为V2 eager添加精确的专家卸载并解码ACL图
-  - 原文：[Feature][MoE] Add exact expert offload for V2 eager and decode ACL graphs
-  - 说明：This PR adds exact MoE expert 卸载 for single-device inference on Ascend 950PR/950DT (A5). It enables large MoE 检查点, including DeepSeek-V4-Flash-0731 and GLM-5.3-Flash , to run when their full expert 权重 exceed NPU 显存 cap
-
-#### 2026-11-17
-
-- [PR #22196](https://github.com/vllm-project/vllm-ascend/pull/22196) 草稿
-  - 中文：[Feature] 支持 DeepSeek-V4-Flash Mooncake layerwise KV 卸载
-  - 原文：[Feature] Support DeepSeek-V4-Flash Mooncake layerwise KV offload
-  - 说明：Adds DeepSeek-V4-Flash to the Mooncake layerwise KV 卸载 path for 分离式预填充 and 解码. Builds on 21301 and uses 22024 as a reference for model 缓存 components. - Plan 共享 slots for compressed KV history, sliding-window K
-- [PR #22137](https://github.com/vllm-project/vllm-ascend/pull/22137) 进行中
-  - 中文：[Doc] 修复 DeepSeek-V4-Flash HCCL 缓冲区说明和 Qwen3.8-Flash-Next 容器挂载
-  - 原文：[Doc] Fix DeepSeek-V4-Flash HCCL buffer note and Qwen3.8-Flash-Next container mounts
-  - 说明：Changes Two tutorial doc fixes from community feedback: 1. DeepSeek-V4-Flash — HCCL buffer note (Fixes 22111) On A3 single-node deployment the service can abort during startup with: and VLLM ENGINE READY TIMEOUT S may need to be raised or t
-- [Issue #22111](https://github.com/vllm-project/vllm-ascend/issues/22111) 进行中
-  - 中文：[Doc] Feedback for `/en/latest/tutorials/models/DeepSeek-V4-Flash.html`
-  - 原文：[Doc]: Feedback for `/en/latest/tutorials/models/DeepSeek-V4-Flash.html`
-  - 说明：[AIV Block 45/48][ASSERT] 📚 The doc issue For A3 single node deployment, hccl buffer is insufficient, need to be increased. /usr1/cann eco/ops/ops-transformer/build/binary/ascend910 93/src/moe distribute dispatch v2 a3/op 内核/arch22/mo
-- [Issue #22096](https://github.com/vllm-project/vllm-ascend/issues/22096) 进行中
-  - 中文：[Bug: v0.30.0] DSpark 投机解码 acceptance collapses to near-zero on DeepSeek-V4-Flash (worked on a 0.25.1-based build)
-  - 原文：[Bug: v0.30.0] DSpark speculative decoding acceptance collapses to near-zero on DeepSeek-V4-Flash (worked on a 0.25.1-based build)
-
-#### 2026-11-16
-
-- [PR #22003](https://github.com/vllm-project/vllm-ascend/pull/22003) 草稿
-  - 中文：[CI] Re-run DeepSeek V4 Flash K15 DSpark A5 夜间 test
-  - 原文：[CI] Re-run DeepSeek V4 Flash K15 DSpark A5 nightly test
-  - 说明：Temporary 夜间 validation PR; please do not 合并. Follows the rerun-only approach in 21993. Validate DeepSeek V4 Flash K15 dspark A5 on the A5 夜间 runners, including both DeepSeek-V4-Flash-DSpark-Static and DeepSeek-V4-Flash-DSpark-
-
-#### 2026-11-12
-
-- [Issue #21538](https://github.com/vllm-project/vllm-ascend/issues/21538) 已关闭
-  - 中文：夜间 Daily test failure on 2026-11-11 12:00 - please check
-  - 原文：Nightly Daily test failure on 2026-11-11 12:00 - please check
-  - 说明：The 夜间 Daily test for vllm-ascend reported failures at 12:00 on 2026-11-11. Failed on: DeepSeek-V4-Flash-W8A8-A3 Failed 测试用例: - test single node — RuntimeError: Server at 0.0.0.0 exited unexpectedly. Failed run(s): Merged PRs in
-- [Issue #21515](https://github.com/vllm-project/vllm-ascend/issues/21515) 已关闭
-  - 中文：夜间 Daily test failure on 2026-11-11 08:00 - please check
-  - 原文：Nightly Daily test failure on 2026-11-11 08:00 - please check
-  - 说明：The 夜间 Daily test for vllm-ascend reported failures at 08:00 on 2026-11-11. Failed on: DeepSeek-V4-Flash-W8A8-A3, Kimi-K2.6-w4a8-A3, MiniMax-M3-BF16-A3 Failed 测试用例: - test single node — AssertionError: some aisbench cases failed,
-- [Issue #20077](https://github.com/vllm-project/vllm-ascend/issues/20077) 已关闭
-  - 中文：夜间 Daily test failure on 2026-10-28 12:00 - please check
-  - 原文：Nightly Daily test failure on 2026-10-28 12:00 - please check
-  - 说明：The 夜间 Daily test for vllm-ascend reported failures at 12:00 on 2026-10-28. Failed on: DeepSeek-V4-Flash-W8A8-A3 Failed 测试用例: - test single node — AssertionError: some aisbench cases failed, info were shown above. Failed run(s):
-- [Issue #20530](https://github.com/vllm-project/vllm-ascend/issues/20530) 已关闭
-  - 中文：夜间 Daily test failure on 2026-11-01 08:00 - please check
-  - 原文：Nightly Daily test failure on 2026-11-01 08:00 - please check
-  - 说明：The 夜间 Daily test for vllm-ascend reported failures at 08:00 on 2026-11-01. Failed on: a3-4 card-(part 2-5), DeepSeek-V4-Flash-W8A8-A3, Qwen3-32B-QuaRot, Kimi-K2.6-w4a8-A3, MiniMax-M3-BF16-A3, glm-5.2-w4a8-dspark Failed 测试用例: - t
-- [Issue #19779](https://github.com/vllm-project/vllm-ascend/issues/19779) 已关闭
-  - 中文：夜间 Daily test failure on 2026-10-26 08:00 - please check
-  - 原文：Nightly Daily test failure on 2026-10-26 08:00 - please check
-  - 说明：The 夜间 Daily test for vllm-ascend reported failures at 08:00 on 2026-10-26. Failed on: a2-1 card-(part 4-7), DeepSeek-V4-Flash-W8A8-A3 Failed 测试用例: - TestPauseResume::test pause mode keep resumes frozen request — RuntimeError: vl
-- [Issue #19830](https://github.com/vllm-project/vllm-ascend/issues/19830) 已关闭
-  - 中文：夜间 Daily test failure on 2026-10-26 08:00 - please check
-  - 原文：Nightly Daily test failure on 2026-10-26 08:00 - please check
-  - 说明：The 夜间 Daily test for vllm-ascend reported failures at 08:00 on 2026-10-26. Failed on: a2-1 card-(part 4-7), DeepSeek-V4-Flash-W8A8-A3 Failed 测试用例: - TestPauseResume::test pause mode keep resumes frozen request — RuntimeError: vl
-- [Issue #19829](https://github.com/vllm-project/vllm-ascend/issues/19829) 已关闭
-  - 中文：夜间 Daily test failure on 2026-10-26 08:00 - please check
-  - 原文：Nightly Daily test failure on 2026-10-26 08:00 - please check
-  - 说明：The 夜间 Daily test for vllm-ascend reported failures at 08:00 on 2026-10-26. Failed on: a2-1 card-(part 4-7), DeepSeek-V4-Flash-W8A8-A3 Failed 测试用例: - TestPauseResume::test pause mode keep resumes frozen request — RuntimeError: vl
-- [Issue #19343](https://github.com/vllm-project/vllm-ascend/issues/19343) 已关闭
-  - 中文：夜间 Daily test failure on 2026-10-21 12:00 - please check
-  - 原文：Nightly Daily test failure on 2026-10-21 12:00 - please check
-  - 说明：The 夜间 Daily test for vllm-ascend reported failures at 12:00 on 2026-10-21. Failed on: a3-4 card-(part 2-5), DeepSeek-V4-Flash-W8A8-A3 Failed 测试用例: - test deepseek v4 w4a8 tp4 basic greedy — psutil.NoSuchProcess: process no longe
-
-#### 2026-11-11
-
-- [PR #21631](https://github.com/vllm-project/vllm-ascend/pull/21631) 进行中
-  - 中文：[Feature] 新增 Ascend overlay for deepseek-ai/DeepSeek-V4-Flash
-  - 原文：[Feature] Add Ascend overlay for deepseek-ai/DeepSeek-V4-Flash
-  - 说明：Closing: accidentally opened by platform E2E verification against a test batch (tuning 230420). The existing community-maintained overlay at this path must not be overwritten by auto-generated test data. Sorry for the noise. - vLLM main:
-
-#### 2026-11-10
-
-- [PR #20263](https://github.com/vllm-project/vllm-ascend/pull/20263) 已关闭
-  - 中文：[CI] 新增 DeepSeek-V4-Flash Mooncake 池化 coverage on A3
-  - 原文：[CI] Add DeepSeek-V4-Flash Mooncake pooling coverage on A3
-  - 说明：[] 清单 Testing - Boundary / edge-case coverage : I reviewed whether this change involves boundary conditions (e.g. empty input, single/zero element, min/max values, off-by-one, seque
-- [PR #21438](https://github.com/vllm-project/vllm-ascend/pull/21438) 已合并
-  - 中文：[Doc][Misc] Rectify A3 DeepSeek V4 Flash model tutorial deployment for main
-  - 说明：This PR 更新 the DeepSeek-V4-Flash tutorial deployment configurations for v30. It corrects the parameter from to in the A3 series deployment examples to prevent potential out-of-显存 (OOM) issues during short-序列 deployment. It al
-- [PR #21436](https://github.com/vllm-project/vllm-ascend/pull/21436) 已合并
-  - 中文：[Doc][Misc] Rectify A3 DeepSeek V4 Flash model tutorial deployment for v32
-  - 说明：This PR 更新 the DeepSeek-V4-Flash tutorial deployment configurations for v30. It corrects the parameter from to in the A3 series deployment examples to prevent potential out-of-显存 (OOM) issues during short-序列 deployment. It al
-- [PR #21222](https://github.com/vllm-project/vllm-ascend/pull/21222) 已合并
-  - 中文：[Doc][Misc] Rectify A3 DeepSeek V4 Flash model tutorial deployment for v30
-  - 说明：This PR 更新 the DeepSeek-V4-Flash tutorial deployment configurations for v30. It corrects the --max-model-len parameter from 1048576 to 512000 in the A3 series deployment examples to prevent potential out-of-显存 (OOM) issues during s
-- [Issue #20563](https://github.com/vllm-project/vllm-ascend/issues/20563) 已关闭
-  - 中文：[Recipes] overlay 无法更新 DeepSeek-V4-Flash 的 A3 配置（新增-only 与 modes.variants 限制）
-  - 原文：[Recipes] overlay 无法更新 DeepSeek-V4-Flash 的 A3 配置（add-only 与 modes.variants 限制）
-  - 说明：现象 尝试用 recipes/overlays/deepseek-ai/DeepSeek-V4-Flash.yaml 更新 Ascend 910C（A3）的实测配置（ v0.30.0rc2-a3 ），CI Recipes / Validate 三种写法全部失败： 1. 新增 variant（ ascend w8a8 mtp a3 / ascend w8a8 dspark a3 ）： features.spec 解码 has no mode available fo
-- [PR #18630](https://github.com/vllm-project/vllm-ascend/pull/18630) 已关闭
-  - 中文：【特点】【WeightTransfer】支持DeepSeek-V4 Flash Vision权重转移
-  - 原文：[Feature][WeightTransfer] Support DeepSeek-V4 Flash Vision weight transfer
-  - 说明：Adds a DeepSeek-V4-Flash-Vision lane to the one-card NPU IPC 权重-transfer e2e test, and fixes the defects in the --启用-sleep-mode + layerwise 权重-更新 + ACL-graph-replay path that the multimodal model exposes. The vision tower is
-- [PR #19248](https://github.com/vllm-project/vllm-ascend/pull/19248) 已关闭
-  - 中文：[BugFix][WeightTransfer] 修复 DeepSeek-V4 Flash Vision reload across sleep and wake
-  - 原文：[BugFix][WeightTransfer] Fix DeepSeek-V4 Flash Vision reload across sleep and wake
-  - 说明：Adds a one-card DeepSeek-V4 Flash Vision NPU IPC 权重-transfer lane and fixes the sleep → wake → layerwise reload → graph replay path. This follows 18630 and reuses the already-merged Worker sleep preserve parameter names mechanism from 1
-
-#### 2026-11-09
-
-- [Issue #21335](https://github.com/vllm-project/vllm-ascend/issues/21335) 进行中
-  - 中文：[Doc] Feedback for `/en/v0.30.0/tutorials/models/DeepSeek-V4-Flash.html`，启动模型报HCCL函数错误：hcclGetRootInfo(&hcclID)，错误代码为19（调用网络API失败）
-  - 原文：[Doc]: Feedback for `/en/v0.30.0/tutorials/models/DeepSeek-V4-Flash.html`，启动模型报HCCL函数错误：hcclGetRootInfo(&hcclID)，错误代码为19（调用网络API失败）
-  - 说明：[multiproc executor.py:944][ERROR] 📚 The doc issue A2单机用vllm v0.30启动DeepSeek V4 Flash，报HCCL函数错误：hcclGetRootInfo(&hcclID)，错误代码为19（调用网络API失败）下面为错误详情： Worker TP0 EP0 pid=8713) ERROR 11-09 11:23:33 2026-11-09-11:23:31 (PID:8713, Device:0, Ran
-
-#### 2026-11-06
-
-- [Issue #21182](https://github.com/vllm-project/vllm-ascend/issues/21182) 进行中
-  - 中文：[Doc] Feedback for `/en/latest/tutorials/models/DeepSeek-V4-Flash.html`
-  - 原文：[Doc]: Feedback for `/en/latest/tutorials/models/DeepSeek-V4-Flash.html`
-  - 说明：📚 The doc issue 设备为650E，使用镜像为v0.30.0rc2-a5，使用4卡部署DeepSeek-V4-Flash-0731模型，出现报错导致部署失败，请大佬帮忙看看如何解决； 模型服务启动脚本： export VLLM USE V2 MODEL RUNNER=1 export OMP PROC BIND=false export OMP NUM THREADS=10 export PYTORCH NPU ALLOC CONF=expandable seg
-- [Issue #21122](https://github.com/vllm-project/vllm-ascend/issues/21122) 进行中
-  - 中文：[Bug] HCCL Error 19 during DeepSeek-V4-Flash initialization: 修复 by configuring loopback interface inside Docker container / 单机部署 HCCL Error 19 解决方案
-  - 原文：[Bug] HCCL Error 19 during DeepSeek-V4-Flash initialization: Fixed by configuring loopback interface inside Docker container / 单机部署 HCCL Error 19 解决方案
 
 ### DeepSeek V4
 
+#### 2026-12-03
+
+- [PR #24527](https://github.com/vllm-project/vllm-ascend/pull/24527) 已关闭
+  - 中文：[Closed][Wont-backport] layer-20 trim needs the ForwardContext/custom-op infra from main (bf074627)
+  - 说明：[Performance][DSv4.1][no piecewise] What Backport of main-branch commit bf074627 ( Trim the last KV-source layer in bounded replay) onto releases/v0.32.0rc . The last KV-source layer ( cut = max(kv source layer ids) = 20 ) writes its full-ba
+- [PR #24498](https://github.com/vllm-project/vllm-ascend/pull/24498) 草稿
+  - 中文：[Feature] 新增 VQ2A8 GS32 mixed-量化 inference for DeepSeek-V4
+  - 原文：[Feature] Add VQ2A8 GS32 mixed-quantization inference for DeepSeek-V4
+  - 说明：新增 VQ2A8 GS32 mixed-量化 inference for DeepSeek-V4 on Ascend 950. 支持 source-v3 检查点 with VQ2 and MXFP4 expert projections through the standard 量化 配置 and 权重-加载 interfaces. Integrate GS32 com
+- [PR #24475](https://github.com/vllm-project/vllm-ascend/pull/24475) 草稿
+  - 中文：[Feature][Performance] 新增 FlashMLA for the DeepSeek V4 family
+  - 原文：[Feature][Performance] Add FlashMLA for the DeepSeek V4 family
+  - 说明：Bundle the FlashMLA Ascend 稀疏-注意力 operators used by the DeepSeek V4 family into the A5 wheel, following the delivery pattern of the bundled DeepGEMM. CMake fetches a pinned FlashMLA revision and tools/flashmla/build.py compiles it
+- [Issue #9220](https://github.com/vllm-project/vllm-ascend/issues/9220) 已关闭
+  - 中文：[Bug] DeepSeek-V4-Flash-W8A8 PD Disaggration intermittent error when transferring KVCache, resulting garbled inference result
+  - 原文：[Bug]: DeepSeek-V4-Flash-W8A8 PD Disaggration intermittent error when transferring KVCache, resulting garbled inference result
+- [PR #17806](https://github.com/vllm-project/vllm-ascend/pull/17806) 已关闭
+  - 中文：feat(kv-缓存): 支持 DeepSeek V4 layerwise component reuse
+  - 原文：feat(kv-cache): support DeepSeek V4 layerwise component reuse
+  - 说明：What this PR does Enables DeepSeek V4 layerwise component reuse on Ascend: layers whose execution windows do not 重叠 can share the same physical KV 缓存 显存. Since different DSV4 physical layers may use different compression ratios,
+
 #### 2026-12-02
 
-- [PR #24309](https://github.com/vllm-project/vllm-ascend/pull/24309) 草稿
+- [PR #24309](https://github.com/vllm-project/vllm-ascend/pull/24309) 进行中
   - 中文：[BugFix][Graph] Limit multistream SuperKernel exclusions to capture
   - 说明：The DeepSeek V4 索引器 and 共享-expert MoE paths emit native exclusion markers whenever 重叠 is active, including in eager 模式. A forward error also leaves the inner scope open. Route both through the existing scope manager so marker
 - [Issue #24308](https://github.com/vllm-project/vllm-ascend/issues/24308) 进行中
@@ -1409,7 +1145,7 @@
 - [PR #23637](https://github.com/vllm-project/vllm-ascend/pull/23637) 进行中
   - 中文：[BugFix][Model] Skip reserved-block writes in the DeepSeek V4 压缩器
   - 原文：[BugFix][Model] Skip reserved-block writes in the DeepSeek V4 compressor
-  - 说明：DeepSeek V4 dummy or graph-padding rows can resolve compressed KV slots that point at the reserved null block, and the compressed KV written there can be non-finite. In the observed multi-rank 配置 that value later reached a real r
+  - 说明：Where this came from: the original A6 observation The motivation is a report from a fork of this repository (wangyao-i/vllm-ascend 65), where the failure was observed end to end: - 配置: A6, DP4 with 专家并行, FP8 KV 缓存,
 
 #### 2026-11-27
 
@@ -1740,50 +1476,298 @@
   - 原文：[Doc]: Feedback for `/en/v0.30.0/tutorials/models/DeepSeek-V4-Flash.html`，启动模型报HCCL函数错误：hcclGetRootInfo(&hcclID)，错误代码为19（调用网络API失败）
   - 说明：[multiproc executor.py:944][ERROR] 📚 The doc issue A2单机用vllm v0.30启动DeepSeek V4 Flash，报HCCL函数错误：hcclGetRootInfo(&hcclID)，错误代码为19（调用网络API失败）下面为错误详情： Worker TP0 EP0 pid=8713) ERROR 11-09 11:23:33 2026-11-09-11:23:31 (PID:8713, Device:0, Ran
 
-#### 2026-11-07
+### DeepSeek V4 Flash
 
-- [PR #21259](https://github.com/vllm-project/vllm-ascend/pull/21259) 进行中
-  - 中文：[Performance][模型] 在完整图中捕获 DeepSeek V4 解码元数据
-  - 原文：[Performance][Model] Capture DeepSeek V4 decode metadata in full graphs
-  - 说明：Capture DeepSeek V4 target-model SAS/QLI 元数据 producers in FULL 解码 graphs, avoiding repeated host executor construction and CPU scalar preparation. Persistent inputs are refreshed before replay; producer outputs retain stable storag
+#### 2026-12-03
 
-#### 2026-11-06
+- [PR #24496](https://github.com/vllm-project/vllm-ascend/pull/24496) 进行中
+  - 中文：[Test] 新增 DeepSeek-V4 Flash 1P1D PD 池化 e2e case
+  - 原文：[Test] Add DeepSeek-V4 Flash 1P1D PD pooling e2e case
+  - 说明：Extends the plain 1P1D PD case from 24455 with the pool-watch coverage of 22849 , on the same single-host 16-die A3 topology (prefiller on dies 0-7 / cards 0-3, decoder on dies 8-15 / cards 4-7, both TP8+EP): - Leg A (pool) : PD disaggregat
+- [PR #24478](https://github.com/vllm-project/vllm-ascend/pull/24478) 进行中
+  - 中文：[BugFix][KV Pool] Fall back to local 预填充 when MemCache KV blocks do not fit
+  - 原文：[BugFix][KV Pool] Fall back to local prefill when MemCache KV blocks do not fit
+  - 说明：Refs 22545 An A3 four-card DeepSeek V4 Flash DSpark W4A8 end-to-end run stalls on its first 36,408-token request with MemCache 启用. The 7.03 GiB KV 缓存 budget holds 49,986 tokens, but the request needs a local suffix in addition to it
+- [Issue #9220](https://github.com/vllm-project/vllm-ascend/issues/9220) 已关闭
+  - 中文：[Bug] DeepSeek-V4-Flash-W8A8 PD Disaggration intermittent error when transferring KVCache, resulting garbled inference result
+  - 原文：[Bug]: DeepSeek-V4-Flash-W8A8 PD Disaggration intermittent error when transferring KVCache, resulting garbled inference result
+- [PR #24455](https://github.com/vllm-project/vllm-ascend/pull/24455) 进行中
+  - 中文：[Test] 新增 DeepSeek-V4 Flash 1P1D PD disaggregation e2e case
+  - 原文：[Test] Add DeepSeek-V4 Flash 1P1D PD disaggregation e2e case
+  - 说明：Adapts the colocated TP4 DeepSeek-V4 Flash W4A8 MTP case ( four card/test deepseek v4.py ) to a single-host 1P1D PD disaggregated deployment : - One TP8 prefiller ( kv producer , dies 0-7 / cards 0-3, eager) and one TP8 decoder ( kv consume
 
-- [PR #20420](https://github.com/vllm-project/vllm-ascend/pull/20420) 已合并
-  - 中文：[Refactor] 移除 unused tid2eid param after fused_moe refactor.
-  - 原文：[Refactor] Remove unused tid2eid param after fused_moe refactor.
-  - 说明：[input ids] Background. DeepSeek-V4 hash-routed MoE layers do not run top-k over router logits: the experts for a token come from a 检查点 table, topk ids = tid2eid . When V4 支持 landed ( 9270, 7bce23cc0 ), expert selection still liv
-- [Issue #21180](https://github.com/vllm-project/vllm-ascend/issues/21180) 进行中
-  - 中文：[Bug] DSV4.1-Flash w4a8 预填充 crashes in aclnnIndex (压缩器.wgate) — vector core exception 507035 on 910B
-  - 原文：[Bug]: DSV4.1-Flash w4a8 prefill crashes in aclnnIndex (compressor.wgate) — vector core exception 507035 on 910B
-- [PR #21177](https://github.com/vllm-project/vllm-ascend/pull/21177) 进行中
-  - 中文：[Performance][DSV4.1] 在全聚合之前进行项目序列分片
-  - 原文：[Performance][DSV4.1] Project sequence shards before all-gather
-  - 说明：With DeepSeek V4.1 序列 parallelism, each TP rank currently gathers the full hidden states before computing replicated 注意力 input projections. This repeats the same projection work across ranks. This PR computes those projections o
-- [PR #21142](https://github.com/vllm-project/vllm-ascend/pull/21142) 进行中
-  - 中文：[注意][Feature] 为纯 TP 部署的 DeepSeek-V4 添加预填充索引器行分片
-  - 原文：[Attention][Feature] Add prefill indexer row sharding for DeepSeek-V4 on pure-TP deployments
-  - 说明：What On pure-TP deployments every rank runs the C4 lightning 索引器 over all 预填充 rows with identical (replicated) 索引器 projections — the scoring work is duplicated 张量并行 size -fold. This PR gives each rank a contiguous, co
+#### 2026-12-02
 
-### DeepSeek V3.1
+- [PR #23077](https://github.com/vllm-project/vllm-ascend/pull/23077) 已合并
+  - 中文：[CI] 将 DeepSeek V4 Flash A5 DSpark 猜测设置为五个代币
+  - 原文：[CI] Set DeepSeek V4 Flash A5 DSpark speculation to five tokens
+  - 说明：更新 the A5 DeepSeek V4 Flash DSpark 夜间 配置 to request five 投机 tokens instead of 15 for both the static and adaptive-verification cases. The 配置 file and 夜间用例 name now use K5. Both performance cas
+- [PR #16233](https://github.com/vllm-project/vllm-ascend/pull/16233) 已关闭
+  - 中文：[CI][nightly] 新增 DeepSeek-V4-Flash-DSpark-W4A8 spec 解码 夜间 tests
+  - 原文：[CI][nightly] Add DeepSeek-V4-Flash-DSpark-W4A8 spec decode nightly tests
+  - 说明：新增 a 夜间 test for DeepSeek-V4-Flash-DSpark-w4a8 acceptance rate per position. No Nighly test passed. - vLLM main:
+- [PR #23629](https://github.com/vllm-project/vllm-ascend/pull/23629) 已关闭
+  - 中文：[v0.30.0][BugFix][WeightTransfer] 修复 DeepSeek-V4 Flash Vision 重新加载问题
+  - 原文：[v0.30.0][BugFix][WeightTransfer] Fix DeepSeek-V4 Flash Vision reload
+  - 说明：Backport the production fixes from 18199 and 19328 to releases/v0.30.0 for DeepSeek-V4-Flash-Vision-Exp. - Build image-marker tables from live parameters instead of retaining a detached table across 权重 更新 and sleep/wake cycles. - R
+- [Issue #24031](https://github.com/vllm-project/vllm-ascend/issues/24031) 已关闭
+  - 中文：[Bug][Ascend950PR] DSA SAS 元数据 buffer is undersized with CANN 9.3.0
+  - 原文：[Bug][Ascend950PR] DSA SAS metadata buffer is undersized with CANN 9.3.0
+  - 说明：Bug Description On Ascend950PR with CANN 9.3.0, DeepSeek-V4-Flash fails during EngineCore initialization after integrating upstream PR 23510. The failure occurs while building DSA SAS 元数据. The device-core-based sizing formula calculate
+- [Issue #24198](https://github.com/vllm-project/vllm-ascend/issues/24198) 进行中
+  - 中文：[Doc] Feedback for `/en/v0.30.0/tutorials/models/DeepSeek-V4-Flash.html`1P1D社区配置，dp2,pcp8场景下，无法跑256K请求
+  - 原文：[Doc]: Feedback for `/en/v0.30.0/tutorials/models/DeepSeek-V4-Flash.html`1P1D社区配置，dp2,pcp8场景下，无法跑256K请求
+  - 说明：📚 The doc issue Feedback for /en/v0.30.0/tutorials/models/DeepSeek-V4-Flash.html 1P1D社区配置，dp2,pcp8场景下，无法跑256K请求 Suggest a potential alternative/修复 No response
+- [PR #24181](https://github.com/vllm-project/vllm-ascend/pull/24181) 进行中
+  - 中文：[Doc][Misc] 补充文档 IndexCache enablement for DeepSeek-V4-Flash
+  - 原文：[Doc][Misc] Document IndexCache enablement for DeepSeek-V4-Flash
+  - 说明：Documents IndexCache on the DeepSeek-V4-Flash tutorial page. IndexCache (merged in 9390) reuses the top-k KV block indices selected by the LightningIndexer across 解码 steps, skipping the 索引器 recomputation on most layers. It is curren
 
 #### 2026-12-01
 
-- [PR #22604](https://github.com/vllm-project/vllm-ascend/pull/22604) 已合并
-  - 中文：[Doc][配方] 添加 DeepSeek-V3.1 Ascend 覆盖层
-  - 原文：[Doc][Recipe] Add DeepSeek-V3.1 Ascend overlay
-  - 说明：Adds the Huawei-scoped recipe overlay for DeepSeek-V3.1: recipes/overlays/deepseek-ai/DeepSeek-V3.1.yaml vllm-project/vllm already ships the base recipe recipes/models/deepseek-ai/DeepSeek-V3.1.yaml with no Ascend content, so this is an 新增
+- [Issue #24053](https://github.com/vllm-project/vllm-ascend/issues/24053) 进行中
+  - 中文：[Doc] Feedback for `/zh-cn/v0.32.0rc/tutorials/models/DeepSeek-V4-Flash.html`
+  - 原文：[Doc]: Feedback for `/zh-cn/v0.32.0rc/tutorials/models/DeepSeek-V4-Flash.html`
+  - 说明：📚 The doc issue DeepSeek-V4-Flash指导文档的“5.1 单节点在线部署”章节，A2系列的在线推理脚本中参数设置--gpu-显存-utilization 0.9 \可能会导致在A2系统设备上实际运行有时会出现NPU out of 显存，建议将参数设置为--gpu-显存-utilization 0.95 \能有效避免出现NPU out of 显存 Suggest a potential alternative/修复
+- [PR #23927](https://github.com/vllm-project/vllm-ascend/pull/23927) 已关闭
+  - 中文：[Test] Cover APC in Qwen3.8 and DeepSeek V4 Flash 夜间用例
+  - 原文：[Test] Cover APC in Qwen3.8 and DeepSeek V4 Flash nightly cases
+  - 说明：新增 an automatic 前缀缓存 (APC) probe to two registered 夜间用例. - Qwen3.8-27B W8A8 + MTP (A3) uses a 32,768-token 共享 前缀 to cross the 16,384-token 预填充 batch budget. Warm requests must reuse at least 95% of the 共享
+- [PR #24020](https://github.com/vllm-project/vllm-ascend/pull/24020) 进行中
+  - 中文：[Test][CI][Nightly] Cover APC in Qwen3.8 and DeepSeek V4 Flash 夜间用例
+  - 原文：[Test][CI][Nightly] Cover APC in Qwen3.8 and DeepSeek V4 Flash nightly cases
+  - 说明：新增 an automatic 前缀缓存 (APC) probe to two registered 夜间用例. - Qwen3.8-27B W8A8 + MTP (A3) uses a 32,768-token 共享 前缀 to cross the 16,384-token 预填充 batch budget. Warm requests must reuse at least 95% of the 共享
+- [PR #24007](https://github.com/vllm-project/vllm-ascend/pull/24007) 进行中
+  - 中文：[Feature][KV Pool] 支持 Mooncake layerwise KV 卸载 for DeepSeek V4 Flash
+  - 原文：[Feature][KV Pool] Support Mooncake layerwise KV offload for DeepSeek V4 Flash
+  - 说明：This PR extends Mooncake layerwise KV 卸载 to the sliding-window 缓存 groups in DeepSeek V4 Flash. 共享 HBM buffers are reused across layers, so the KV and 压缩器 state needed by the next 预填充 chunk must be preserved before tho
 
-### DeepSeek V3
+#### 2026-11-30
 
-#### 2026-12-01
+- [PR #21680](https://github.com/vllm-project/vllm-ascend/pull/21680) 已合并
+  - 中文：[Feature][MoE] 添加选择加入 DSpark 专家池路由，以便将个别设备专家移交
+  - 原文：[Feature][MoE] Add opt-in DSpark expert-pool routing for single-device expert offload
+  - 说明：Offloading some MoE expert 权重 to CPU 显存 makes it possible to serve DeepSeek-V4-Flash on a single Ascend 950PR or 950DT device ( 18604). During inference, the NPU can stall while waiting for selected expert 权重 to arrive from CP
+- [PR #23889](https://github.com/vllm-project/vllm-ascend/pull/23889) 进行中
+  - 中文：[v0.32.0rc][Doc] Set A3 预填充 max-num-batched-tokens to 8192
+  - 原文：[v0.32.0rc][Doc] Set A3 prefill max-num-batched-tokens to 8192
+  - 说明：Docs only. Lower the A3 预填充 (P) node --max-num-batched-tokens from 16384 to 8192 in the DeepSeek-V4-Flash tutorial, so the A3 PD separation examples match the settings that keep long-context requests admissible: - §5.2 PD Separation Dep
+- [PR #23888](https://github.com/vllm-project/vllm-ascend/pull/23888) 进行中
+  - 中文：[v0.30.0][Doc] Set A3 预填充 max-num-batched-tokens to 8192
+  - 原文：[v0.30.0][Doc] Set A3 prefill max-num-batched-tokens to 8192
+  - 说明：Docs only. Lower the A3 预填充 (P) node --max-num-batched-tokens from 16384 to 8192 in the DeepSeek-V4-Flash tutorial, so the A3 PD separation examples match the settings that keep long-context requests admissible: - §5.2 PD Separation Dep
 
-- [PR #23979](https://github.com/vllm-project/vllm-ascend/pull/23979) 草稿
-  - 中文：[Feature][KV Pool] 新增 compact MemCache keys for configured shards
-  - 原文：[Feature][KV Pool] Add compact MemCache keys for configured shards
-  - 说明：A full-block MemCache key repeats the physical shard identity for every cached block. This is expensive in large 元数据 indexes. The ordinary DeepSeek-V3 example in the documentation uses 153 ASCII bytes. The single-group layerwise exampl
+#### 2026-11-29
+
+- [PR #17624](https://github.com/vllm-project/vllm-ascend/pull/17624) 已关闭
+  - 中文：[Test] 新增 KV 池化 to DSV4-Flash 夜间 (PD / A5 / A3 / MTP3)
+  - 原文：[Test] Add KV pooling to DSV4-Flash nightly (PD / A5 / A3 / MTP3)
+  - 说明：Motivation KV 池化 (AscendStoreConnector, both memcache and mooncake backends, with/without use layerwise ) currently has no 夜间 coverage : a 池化 回退 would not be caught until a manual 每周/CI run happens. This PR brings
+
+#### 2026-11-28
+
+- [PR #23650](https://github.com/vllm-project/vllm-ascend/pull/23650) 进行中
+  - 中文：[Feature] 支持 direct reload for BF16 DeepSeek-V4-Flash on Ascend
+  - 原文：[Feature] Support direct reload for BF16 DeepSeek-V4-Flash on Ascend
+  - 说明：启用 direct 权重 reload for unquantized BF16 DeepSeek-V4-Flash on Ascend 950DT. A running rollout worker can load a new 检查点 and continue 服务 in eager 模式 or replay its captured 解码 graph. DeepSeek-V4-Flash stores wo a.wei
+- [PR #23624](https://github.com/vllm-project/vllm-ascend/pull/23624) 进行中
+  - 中文：[CI][夜间] 为 DeepSeek V4 Flash 和步骤 3.7 添加 A5 猜测接受基准
+  - 原文：[CI][Nightly] Add A5 speculative acceptance baselines for DeepSeek V4 Flash and Step 3.7
+  - 说明：This PR adds 投机-解码 acceptance checks to two A5 single-node 夜间 configurations: - DeepSeek V4 Flash A5 : 新增 spec 解码 acceptance to test content , bind acceptance sampling to the GPQA 精度 benchmark acc , and record
+- [PR #23590](https://github.com/vllm-project/vllm-ascend/pull/23590) 进行中
+  - 中文：[BugFix][v0.30.0] 修复 Qwen, GLM and DeepSeek 权重 reload
+  - 原文：[BugFix][v0.30.0] Fix Qwen, GLM and DeepSeek weight reload
+  - 说明：修复 repeated 权重 reload and constant-buffer handling on the matched vLLM v0.30.0 baseline for Qwen3.5-VL, GLM-5.3-Flash and DeepSeek-V4 Flash Vision. Integrates the release repairs from 23627 and 23629 with repository 回退 tests. T
+
+#### 2026-11-26
+
+- [PR #23408](https://github.com/vllm-project/vllm-ascend/pull/23408) 草稿
+  - 中文：[Doc][配方] 为 DeepSeek-V4-Flash 添加 A3 PD 预设
+  - 原文：[Doc][Recipe] Add A3 PD preset for DeepSeek-V4-Flash
+  - 说明：新增 an opt-in Ascend A3 PD preset for DeepSeek-V4-Flash using the W8A8 0731 检查点 and the v0.32.0rc1 A3 image. It uses one 预填充 node (DP2, TP1, PCP8) and one 解码 node (DP16, TP1), with MRV2, DSpark, and MooncakeHybridConnector. T
+- [PR #23317](https://github.com/vllm-project/vllm-ascend/pull/23317) 进行中
+  - 中文：[CI] 配置单节点 A5 PD 夜间 test
+  - 原文：[CI] Configure single-node A5 PD nightly test
+  - 说明：Replace the contents of tests/SIT/cases/models/configs/DeepSeek/DeepSeek V4 Flash A5.yaml with the single-node PD 配置 from guxin's PR 21149, removing VLLM USE V2 MODEL RUNNER: "1" . The 预填充 and 解码 kv connector extra 配置
+- [Issue #23306](https://github.com/vllm-project/vllm-ascend/issues/23306) 进行中
+  - 中文：[Doc] Feedback for `/zh-cn/v0.32.0rc/tutorials/models/DeepSeek-V4-Flash.html`
+  - 原文：[Doc]: Feedback for `/zh-cn/v0.32.0rc/tutorials/models/DeepSeek-V4-Flash.html`
+  - 说明：📚 The doc issue PD 分离部署模块，预填充节点和解码节点的 --max-model-len 配置不同，请教一下是否有专门的考量？其余模型的PD分离脚本该参数均一致； P节点： --max-model-len 150000 D节点： --max-model-len 508576 Suggest a potential alternative/修复 No response
+
+#### 2026-11-25
+
+- [PR #22746](https://github.com/vllm-project/vllm-ascend/pull/22746) 已合并
+  - 中文：[Feature][Recipe] 新增 Ascend 910B (A2) W8A8 0731 支持 to DeepSeek-V4-Flash overlay
+  - 原文：[Feature][Recipe] Add Ascend 910B (A2) W8A8 0731 support to DeepSeek-V4-Flash overlay
+  - 说明：Adds Atlas 800I A2 (Ascend 910B4) 支持 for DeepSeek-V4-Flash-0731 on Ascend, mirroring the A2 overlay work in 21852 (V4.1-Flash) and the A3 measured 配置 in 20562. The new variants.ascend w8a8 0731 serves Eco-Tech/DeepSeek-V4-Flash-073
+
+#### 2026-11-24
+
+- [PR #23064](https://github.com/vllm-project/vllm-ascend/pull/23064) 进行中
+  - 中文：[CI] 配置单节点 A5 PD 夜间 test
+  - 原文：[CI] Configure single-node A5 PD nightly test
+  - 说明：Reproduces the current changes in vllm-project/vllm-ascend 21149 by @guxin108: configure the DeepSeek-V4-Flash-0731 A5 夜间用例 for single-node 预填充/解码 disaggregation and 新增 it to the A5 夜间 matrix. The original commits and
+- [PR #23014](https://github.com/vllm-project/vllm-ascend/pull/23014) 草稿
+  - 中文：[Test] Refresh DeepSeek V4 Flash A5 夜间 with whitespace change
+  - 原文：[Test] Refresh DeepSeek V4 Flash A5 nightly with whitespace change
+  - 说明：新增 one blank line to the 共享 environment block in tests/SIT/cases/models/configs/DeepSeek/DeepSeek V4 Flash A5.yaml to create a fresh PR revision for rerunning the DeepSeek V4 Flash A5 夜间用例. This is a whitespace-only change. It
+
+#### 2026-11-23
+
+- [PR #22849](https://github.com/vllm-project/vllm-ascend/pull/22849) 已合并
+  - 中文：[Test] 新增 KV pool A/B hit watch to DeepSeek-V4-Flash A3 four-card e2e cases
+  - 原文：[Test] Add KV pool A/B hit watch to DeepSeek-V4-Flash A3 four-card e2e cases
+  - 说明：Adds the 共享 KV-pool A/B hit-watch harness and three four-card A3 e2e cases that already pass and require no product-code changes: - four card/test deepseek v4.py : DeepSeek-V4-Flash TP4+EP, MTP1, mooncake block-key layerwise. - four car
+- [PR #22886](https://github.com/vllm-project/vllm-ascend/pull/22886) 草稿
+  - 中文：[Feature][KV Pool] 支持 DeepSeek-V4-Flash Mooncake layerwise 卸载
+  - 原文：[Feature][KV Pool] Support DeepSeek-V4-Flash Mooncake layerwise offload
+  - 说明：启用 Mooncake layerwise KV 卸载 for DeepSeek-V4-Flash in 预填充/解码 disaggregation. The patch integrates named 缓存 components with 共享-buffer planning and accounts for the physical buffers in the KV 缓存 budget. It also adds
+- [PR #19328](https://github.com/vllm-project/vllm-ascend/pull/19328) 已合并
+  - 中文：[BugFix][WeightTransfer] 修复 DeepSeek-V4 Flash Vision reload 权重 and 新增 ipc e2e test for V4 Vision
+  - 原文：[BugFix][WeightTransfer] Fix DeepSeek-V4 Flash Vision reload weight and add ipc e2e test for V4 Vision
+  - 说明：修复 DeepSeek-V4 Flash Vision reload after level-2 sleep and 新增 a TP2 NPU IPC 回退 using the 共享 权重-transfer framework from 20535. The fixes 1. Preserve weightless normalization state. Register the existing 权重 tensor as a n
+
+#### 2026-11-20
+
+- [PR #22628](https://github.com/vllm-project/vllm-ascend/pull/22628) 进行中
+  - 中文：[Test] DeepSeek V4 Flash 在 A5 上的夜间验证
+  - 原文：[Test] Nightly verification for DeepSeek V4 Flash on A5
+  - 说明：Create a verification-only PR to run /夜间 DeepSeek V4 Flash A5 , following 22460. Based on main at c6165f8234748e54bb2b2791ce17ebe7f6ce931b , which includes 22350. This PR adds only a Markdown verification marker and is not intended for
+- [PR #22626](https://github.com/vllm-project/vllm-ascend/pull/22626) 进行中
+  - 中文：[CI] 新增 prompt_tokens validation to the DeepSeek_V4_Flash_K15_dspark_A5 测试用例
+  - 原文：[CI] Add prompt_tokens validation to the DeepSeek_V4_Flash_K15_dspark_A5 test case
+  - 说明：Changes in the DeepSeek V4 Flash K15 dspark A5 测试用例： 新增 validation for prompt tokens. No by running the 测试用例 - vLLM main:
+- [Issue #22104](https://github.com/vllm-project/vllm-ascend/issues/22104) 已关闭
+  - 中文：[Bug]：在PD解耦的DeepSeek-V4-Flash（单Atlas 650E节点）中启用Memcache KV缓存池后，在请求时创建通道失败
+  - 原文：[Bug]: [HIXL] create Channel failed at request time after enabling Memcache KV Cache Pool in PD-disaggregated DeepSeek-V4-Flash (single Atlas 650E node)
+
+#### 2026-11-19
+
+- [Issue #22402](https://github.com/vllm-project/vllm-ascend/issues/22402) 进行中
+  - 中文：[Doc]：关于`/en/v0.30.0/tutorials/models/DeepSeek-V4-Flash.html`的反馈【Worker层KV传输失败】
+  - 原文：[Doc]: Feedback for `/en/v0.30.0/tutorials/models/DeepSeek-V4-Flash.html`【Worker层KV传输失败】
+  - 说明：📚 文档问题建议潜在的替代方案/解决方案无响应
+
+#### 2026-11-18
+
+- [Issue #19605](https://github.com/vllm-project/vllm-ascend/issues/19605) 已关闭
+  - 中文：[Bug][DeepSeekV4-flash-0731] Mooncake connector E1021 06:26:49.437224 6454 transfer_executor_base.cpp:263] Failed to connect to target: 10.233.1.248:20335, status: 103905, errmsg: E19999: Inner Error!
+  - 原文：[Bug]: [DeepSeekV4-flash-0731] Mooncake connector E1021 06:26:49.437224  6454 transfer_executor_base.cpp:263] Failed to connect to target: 10.233.1.248:20335, status: 103905, errmsg: E19999: Inner Error!
+- [PR #18604](https://github.com/vllm-project/vllm-ascend/pull/18604) 已合并
+  - 中文：[功能] [教育部]为V2 eager添加精确的专家卸载并解码ACL图
+  - 原文：[Feature][MoE] Add exact expert offload for V2 eager and decode ACL graphs
+  - 说明：This PR adds exact MoE expert 卸载 for single-device inference on Ascend 950PR/950DT (A5). It enables large MoE 检查点, including DeepSeek-V4-Flash-0731 and GLM-5.3-Flash , to run when their full expert 权重 exceed NPU 显存 cap
+
+#### 2026-11-17
+
+- [PR #22196](https://github.com/vllm-project/vllm-ascend/pull/22196) 草稿
+  - 中文：[Feature] 支持 DeepSeek-V4-Flash Mooncake layerwise KV 卸载
+  - 原文：[Feature] Support DeepSeek-V4-Flash Mooncake layerwise KV offload
+  - 说明：Adds DeepSeek-V4-Flash to the Mooncake layerwise KV 卸载 path for 分离式预填充 and 解码. Builds on 21301 and uses 22024 as a reference for model 缓存 components. - Plan 共享 slots for compressed KV history, sliding-window K
+- [PR #22137](https://github.com/vllm-project/vllm-ascend/pull/22137) 进行中
+  - 中文：[Doc] 修复 DeepSeek-V4-Flash HCCL 缓冲区说明和 Qwen3.8-Flash-Next 容器挂载
+  - 原文：[Doc] Fix DeepSeek-V4-Flash HCCL buffer note and Qwen3.8-Flash-Next container mounts
+  - 说明：Changes Two tutorial doc fixes from community feedback: 1. DeepSeek-V4-Flash — HCCL buffer note (Fixes 22111) On A3 single-node deployment the service can abort during startup with: and VLLM ENGINE READY TIMEOUT S may need to be raised or t
+- [Issue #22111](https://github.com/vllm-project/vllm-ascend/issues/22111) 进行中
+  - 中文：[Doc] Feedback for `/en/latest/tutorials/models/DeepSeek-V4-Flash.html`
+  - 原文：[Doc]: Feedback for `/en/latest/tutorials/models/DeepSeek-V4-Flash.html`
+  - 说明：[AIV Block 45/48][ASSERT] 📚 The doc issue For A3 single node deployment, hccl buffer is insufficient, need to be increased. /usr1/cann eco/ops/ops-transformer/build/binary/ascend910 93/src/moe distribute dispatch v2 a3/op 内核/arch22/mo
+- [Issue #22096](https://github.com/vllm-project/vllm-ascend/issues/22096) 进行中
+  - 中文：[Bug: v0.30.0] DSpark 投机解码 acceptance collapses to near-zero on DeepSeek-V4-Flash (worked on a 0.25.1-based build)
+  - 原文：[Bug: v0.30.0] DSpark speculative decoding acceptance collapses to near-zero on DeepSeek-V4-Flash (worked on a 0.25.1-based build)
+
+#### 2026-11-16
+
+- [PR #22003](https://github.com/vllm-project/vllm-ascend/pull/22003) 草稿
+  - 中文：[CI] Re-run DeepSeek V4 Flash K15 DSpark A5 夜间 test
+  - 原文：[CI] Re-run DeepSeek V4 Flash K15 DSpark A5 nightly test
+  - 说明：Temporary 夜间 validation PR; please do not 合并. Follows the rerun-only approach in 21993. Validate DeepSeek V4 Flash K15 dspark A5 on the A5 夜间 runners, including both DeepSeek-V4-Flash-DSpark-Static and DeepSeek-V4-Flash-DSpark-
+
+#### 2026-11-12
+
+- [Issue #21538](https://github.com/vllm-project/vllm-ascend/issues/21538) 已关闭
+  - 中文：夜间 Daily test failure on 2026-11-11 12:00 - please check
+  - 原文：Nightly Daily test failure on 2026-11-11 12:00 - please check
+  - 说明：The 夜间 Daily test for vllm-ascend reported failures at 12:00 on 2026-11-11. Failed on: DeepSeek-V4-Flash-W8A8-A3 Failed 测试用例: - test single node — RuntimeError: Server at 0.0.0.0 exited unexpectedly. Failed run(s): Merged PRs in
+- [Issue #21515](https://github.com/vllm-project/vllm-ascend/issues/21515) 已关闭
+  - 中文：夜间 Daily test failure on 2026-11-11 08:00 - please check
+  - 原文：Nightly Daily test failure on 2026-11-11 08:00 - please check
+  - 说明：The 夜间 Daily test for vllm-ascend reported failures at 08:00 on 2026-11-11. Failed on: DeepSeek-V4-Flash-W8A8-A3, Kimi-K2.6-w4a8-A3, MiniMax-M3-BF16-A3 Failed 测试用例: - test single node — AssertionError: some aisbench cases failed,
+- [Issue #20077](https://github.com/vllm-project/vllm-ascend/issues/20077) 已关闭
+  - 中文：夜间 Daily test failure on 2026-10-28 12:00 - please check
+  - 原文：Nightly Daily test failure on 2026-10-28 12:00 - please check
+  - 说明：The 夜间 Daily test for vllm-ascend reported failures at 12:00 on 2026-10-28. Failed on: DeepSeek-V4-Flash-W8A8-A3 Failed 测试用例: - test single node — AssertionError: some aisbench cases failed, info were shown above. Failed run(s):
+- [Issue #20530](https://github.com/vllm-project/vllm-ascend/issues/20530) 已关闭
+  - 中文：夜间 Daily test failure on 2026-11-01 08:00 - please check
+  - 原文：Nightly Daily test failure on 2026-11-01 08:00 - please check
+  - 说明：The 夜间 Daily test for vllm-ascend reported failures at 08:00 on 2026-11-01. Failed on: a3-4 card-(part 2-5), DeepSeek-V4-Flash-W8A8-A3, Qwen3-32B-QuaRot, Kimi-K2.6-w4a8-A3, MiniMax-M3-BF16-A3, glm-5.2-w4a8-dspark Failed 测试用例: - t
+- [Issue #19779](https://github.com/vllm-project/vllm-ascend/issues/19779) 已关闭
+  - 中文：夜间 Daily test failure on 2026-10-26 08:00 - please check
+  - 原文：Nightly Daily test failure on 2026-10-26 08:00 - please check
+  - 说明：The 夜间 Daily test for vllm-ascend reported failures at 08:00 on 2026-10-26. Failed on: a2-1 card-(part 4-7), DeepSeek-V4-Flash-W8A8-A3 Failed 测试用例: - TestPauseResume::test pause mode keep resumes frozen request — RuntimeError: vl
+- [Issue #19830](https://github.com/vllm-project/vllm-ascend/issues/19830) 已关闭
+  - 中文：夜间 Daily test failure on 2026-10-26 08:00 - please check
+  - 原文：Nightly Daily test failure on 2026-10-26 08:00 - please check
+  - 说明：The 夜间 Daily test for vllm-ascend reported failures at 08:00 on 2026-10-26. Failed on: a2-1 card-(part 4-7), DeepSeek-V4-Flash-W8A8-A3 Failed 测试用例: - TestPauseResume::test pause mode keep resumes frozen request — RuntimeError: vl
+- [Issue #19829](https://github.com/vllm-project/vllm-ascend/issues/19829) 已关闭
+  - 中文：夜间 Daily test failure on 2026-10-26 08:00 - please check
+  - 原文：Nightly Daily test failure on 2026-10-26 08:00 - please check
+  - 说明：The 夜间 Daily test for vllm-ascend reported failures at 08:00 on 2026-10-26. Failed on: a2-1 card-(part 4-7), DeepSeek-V4-Flash-W8A8-A3 Failed 测试用例: - TestPauseResume::test pause mode keep resumes frozen request — RuntimeError: vl
+- [Issue #19343](https://github.com/vllm-project/vllm-ascend/issues/19343) 已关闭
+  - 中文：夜间 Daily test failure on 2026-10-21 12:00 - please check
+  - 原文：Nightly Daily test failure on 2026-10-21 12:00 - please check
+  - 说明：The 夜间 Daily test for vllm-ascend reported failures at 12:00 on 2026-10-21. Failed on: a3-4 card-(part 2-5), DeepSeek-V4-Flash-W8A8-A3 Failed 测试用例: - test deepseek v4 w4a8 tp4 basic greedy — psutil.NoSuchProcess: process no longe
+
+#### 2026-11-11
+
+- [PR #21631](https://github.com/vllm-project/vllm-ascend/pull/21631) 进行中
+  - 中文：[Feature] 新增 Ascend overlay for deepseek-ai/DeepSeek-V4-Flash
+  - 原文：[Feature] Add Ascend overlay for deepseek-ai/DeepSeek-V4-Flash
+  - 说明：Closing: accidentally opened by platform E2E verification against a test batch (tuning 230420). The existing community-maintained overlay at this path must not be overwritten by auto-generated test data. Sorry for the noise. - vLLM main:
+
+#### 2026-11-10
+
+- [PR #20263](https://github.com/vllm-project/vllm-ascend/pull/20263) 已关闭
+  - 中文：[CI] 新增 DeepSeek-V4-Flash Mooncake 池化 coverage on A3
+  - 原文：[CI] Add DeepSeek-V4-Flash Mooncake pooling coverage on A3
+  - 说明：[] 清单 Testing - Boundary / edge-case coverage : I reviewed whether this change involves boundary conditions (e.g. empty input, single/zero element, min/max values, off-by-one, seque
+- [PR #21438](https://github.com/vllm-project/vllm-ascend/pull/21438) 已合并
+  - 中文：[Doc][Misc] Rectify A3 DeepSeek V4 Flash model tutorial deployment for main
+  - 说明：This PR 更新 the DeepSeek-V4-Flash tutorial deployment configurations for v30. It corrects the parameter from to in the A3 series deployment examples to prevent potential out-of-显存 (OOM) issues during short-序列 deployment. It al
+- [PR #21436](https://github.com/vllm-project/vllm-ascend/pull/21436) 已合并
+  - 中文：[Doc][Misc] Rectify A3 DeepSeek V4 Flash model tutorial deployment for v32
+  - 说明：This PR 更新 the DeepSeek-V4-Flash tutorial deployment configurations for v30. It corrects the parameter from to in the A3 series deployment examples to prevent potential out-of-显存 (OOM) issues during short-序列 deployment. It al
+- [PR #21222](https://github.com/vllm-project/vllm-ascend/pull/21222) 已合并
+  - 中文：[Doc][Misc] Rectify A3 DeepSeek V4 Flash model tutorial deployment for v30
+  - 说明：This PR 更新 the DeepSeek-V4-Flash tutorial deployment configurations for v30. It corrects the --max-model-len parameter from 1048576 to 512000 in the A3 series deployment examples to prevent potential out-of-显存 (OOM) issues during s
+- [Issue #20563](https://github.com/vllm-project/vllm-ascend/issues/20563) 已关闭
+  - 中文：[Recipes] overlay 无法更新 DeepSeek-V4-Flash 的 A3 配置（新增-only 与 modes.variants 限制）
+  - 原文：[Recipes] overlay 无法更新 DeepSeek-V4-Flash 的 A3 配置（add-only 与 modes.variants 限制）
+  - 说明：现象 尝试用 recipes/overlays/deepseek-ai/DeepSeek-V4-Flash.yaml 更新 Ascend 910C（A3）的实测配置（ v0.30.0rc2-a3 ），CI Recipes / Validate 三种写法全部失败： 1. 新增 variant（ ascend w8a8 mtp a3 / ascend w8a8 dspark a3 ）： features.spec 解码 has no mode available fo
+- [PR #18630](https://github.com/vllm-project/vllm-ascend/pull/18630) 已关闭
+  - 中文：【特点】【WeightTransfer】支持DeepSeek-V4 Flash Vision权重转移
+  - 原文：[Feature][WeightTransfer] Support DeepSeek-V4 Flash Vision weight transfer
+  - 说明：Adds a DeepSeek-V4-Flash-Vision lane to the one-card NPU IPC 权重-transfer e2e test, and fixes the defects in the --启用-sleep-mode + layerwise 权重-更新 + ACL-graph-replay path that the multimodal model exposes. The vision tower is
+- [PR #19248](https://github.com/vllm-project/vllm-ascend/pull/19248) 已关闭
+  - 中文：[BugFix][WeightTransfer] 修复 DeepSeek-V4 Flash Vision reload across sleep and wake
+  - 原文：[BugFix][WeightTransfer] Fix DeepSeek-V4 Flash Vision reload across sleep and wake
+  - 说明：Adds a one-card DeepSeek-V4 Flash Vision NPU IPC 权重-transfer lane and fixes the sleep → wake → layerwise reload → graph replay path. This follows 18630 and reuses the already-merged Worker sleep preserve parameter names mechanism from 1
+
+#### 2026-11-09
+
+- [Issue #21335](https://github.com/vllm-project/vllm-ascend/issues/21335) 进行中
+  - 中文：[Doc] Feedback for `/en/v0.30.0/tutorials/models/DeepSeek-V4-Flash.html`，启动模型报HCCL函数错误：hcclGetRootInfo(&hcclID)，错误代码为19（调用网络API失败）
+  - 原文：[Doc]: Feedback for `/en/v0.30.0/tutorials/models/DeepSeek-V4-Flash.html`，启动模型报HCCL函数错误：hcclGetRootInfo(&hcclID)，错误代码为19（调用网络API失败）
+  - 说明：[multiproc executor.py:944][ERROR] 📚 The doc issue A2单机用vllm v0.30启动DeepSeek V4 Flash，报HCCL函数错误：hcclGetRootInfo(&hcclID)，错误代码为19（调用网络API失败）下面为错误详情： Worker TP0 EP0 pid=8713) ERROR 11-09 11:23:33 2026-11-09-11:23:31 (PID:8713, Device:0, Ran
 
 ### DeepSeek V4 Pro
+
+#### 2026-12-03
+
+- [PR #22606](https://github.com/vllm-project/vllm-ascend/pull/22606) 已合并
+  - 中文：[Doc][配方] 添加 DeepSeek-V4-Pro Ascend 覆盖层
+  - 原文：[Doc][Recipe] Add DeepSeek-V4-Pro Ascend overlay
+  - 说明：Adds the Huawei-scoped recipe overlay for DeepSeek-V4-Pro: recipes/overlays/deepseek-ai/DeepSeek-V4-Pro.yaml vllm-project/vllm already ships the base recipe recipes/models/deepseek-ai/DeepSeek-V4-Pro.yaml with no Ascend content, so this is
 
 #### 2026-11-30
 
@@ -1844,10 +1828,6 @@
 
 #### 2026-11-20
 
-- [PR #22606](https://github.com/vllm-project/vllm-ascend/pull/22606) 进行中
-  - 中文：[Doc][配方] 添加 DeepSeek-V4-Pro Ascend 覆盖层
-  - 原文：[Doc][Recipe] Add DeepSeek-V4-Pro Ascend overlay
-  - 说明：Adds the Huawei-scoped recipe overlay for DeepSeek-V4-Pro: recipes/overlays/deepseek-ai/DeepSeek-V4-Pro.yaml vllm-project/vllm already ships the base recipe recipes/models/deepseek-ai/DeepSeek-V4-Pro.yaml with no Ascend content, so this is
 - [PR #22395](https://github.com/vllm-project/vllm-ascend/pull/22395) 已合并
   - 中文：[CI] 更新 the 测试用例 of DeepSeek-V4-Pro-0813-w4a8
   - 原文：[CI] update the test case of DeepSeek-V4-Pro-0813-w4a8
@@ -1873,6 +1853,31 @@
   - 中文：[CI][MRV2] 更新 existing DeepSeek V4 Pro PD cases for DSpark
   - 原文：[CI][MRV2] Update existing DeepSeek V4 Pro PD cases for DSpark
   - 说明：更新 the existing DeepSeek-V4-Pro-w4a8-1M-PD.yaml and DeepSeek-V4-Pro-w4a8-前缀-缓存-PD.yaml cases to use the four-node DSpark/MRV2 deployment configurations with Eco-Tech/DeepSeek-V4-Pro-0813-w4a8 . Keep both existing case names, all
+
+### DeepSeek V3.1
+
+#### 2026-12-03
+
+- [PR #24392](https://github.com/vllm-project/vllm-ascend/pull/24392) 进行中
+  - 中文：[BugFix][MLA] 禁用 PROLOG_V3 writer when static W8A8 projections carry quant_bias
+  - 原文：[BugFix][MLA] Disable PROLOG_V3 writer when static W8A8 projections carry quant_bias
+  - 说明：Fixes 23953. On static W8A8 检查点 (such as DeepSeek-V3.1-Terminus-w8a8-mtp-QuaRot ), AscendW8A8LinearMethod projections ( 融合 qkv a proj , q proj ) carry per-channel INT32 quant bias (including input-offset compensation) and static
+
+#### 2026-12-01
+
+- [PR #22604](https://github.com/vllm-project/vllm-ascend/pull/22604) 已合并
+  - 中文：[Doc][配方] 添加 DeepSeek-V3.1 Ascend 覆盖层
+  - 原文：[Doc][Recipe] Add DeepSeek-V3.1 Ascend overlay
+  - 说明：Adds the Huawei-scoped recipe overlay for DeepSeek-V3.1: recipes/overlays/deepseek-ai/DeepSeek-V3.1.yaml vllm-project/vllm already ships the base recipe recipes/models/deepseek-ai/DeepSeek-V3.1.yaml with no Ascend content, so this is an 新增
+
+### DeepSeek V3
+
+#### 2026-12-01
+
+- [PR #23979](https://github.com/vllm-project/vllm-ascend/pull/23979) 草稿
+  - 中文：[Feature][KV Pool] 新增 compact MemCache keys for configured shards
+  - 原文：[Feature][KV Pool] Add compact MemCache keys for configured shards
+  - 说明：A full-block MemCache key repeats the physical shard identity for every cached block. This is expensive in large 元数据 indexes. The ordinary DeepSeek-V3 example in the documentation uses 153 ASCII bytes. The single-group layerwise exampl
 
 ### DeepSeek R1
 
@@ -1909,12 +1914,34 @@
 
 ### Qwen3.5
 
+#### 2026-12-03
+
+- [PR #20979](https://github.com/vllm-project/vllm-ascend/pull/20979) 已合并
+  - 中文：[Doc][Recipe] 新增 first-party A3 (ascend_910c) validation and W8A8 TP16 variant for Qwen3.5-397B-A17B
+  - 原文：[Doc][Recipe] Add first-party A3 (ascend_910c) validation and W8A8 TP16 variant for Qwen3.5-397B-A17B
+  - 说明：The initial overlay import for Qwen/Qwen3.5-397B-A17B ( 19381) carries only the two 950DT variants (W8A8 / W4A4-mxfp4) extracted from the vLLM base recipe, with ascend 950dt: verified . No Atlas 800I A3 (ascend 910c) 配置 existed u
+- [PR #21193](https://github.com/vllm-project/vllm-ascend/pull/21193) 已关闭
+  - 中文：[Performance][Model][v0.32.0rc] 启用 Qwen4Exp device preprocessing and host ViT 元数据
+  - 原文：[Performance][Model][v0.32.0rc] Enable Qwen4Exp device preprocessing and host ViT metadata
+  - 说明：Qwen4Exp (Qwen3.8-Flash-Next) inherits the upstream multimodal processor and therefore misses the Ascend raw-image preprocessing path already used by Qwen3.5-VL. Register the existing Ascend processor and preprocessing mixin while preservin
+- [PR #24373](https://github.com/vllm-project/vllm-ascend/pull/24373) 草稿
+  - 中文：[Refactor] Integrate RecoverSSM for A5 Next and A3 Qwen3.5-397B
+  - 说明：Integrate RecoverSSM for A5 Qwen4Exp / Flash Next and A3 Qwen3.5-397B , paired with 24372. Keep Next-specific PLE, draft isolation and pooled 缓存 layout under models/qwen4 exp/ ; share GDN 元数据, per-group Commit ownership and persiste
+- [PR #24372](https://github.com/vllm-project/vllm-ascend/pull/24372) 草稿
+  - 中文：[Feature][Ops] 新增 standalone Ascend A5/A3 TileLang GDN RecoverSSM 内核
+  - 原文：[Feature][Ops] Add standalone Ascend A5/A3 TileLang GDN RecoverSSM kernels
+  - 说明：Provide tensor-only TileLang GDN Verify/Compact/Commit for A5 and the measured FP32 A3 Qwen3.5-397B path. Model admission, 缓存 ownership and graph scheduling belong to companion 24373. The A3 recovery entrypoint receives tensors and prebo
+
 #### 2026-12-02
 
 - [PR #24363](https://github.com/vllm-project/vllm-ascend/pull/24363) 进行中
   - 中文：[BugFix] Load quantized Qwen3.5 共享-expert gates on Ascend
   - 原文：[BugFix] Load quantized Qwen3.5 shared-expert gates on Ascend
   - 说明：Ascend ModelSlim 检查点 may store Qwen3.5/Qwen3-Next 共享专家 gate as W8A8 DYNAMIC (including MTP), while upstream constructs that linear with quant 配置=None . This makes 权重 加载 fail on 共享专家 gate.权重 scale o
+- [PR #24343](https://github.com/vllm-project/vllm-ascend/pull/24343) 进行中
+  - 中文：[Performance][Qwen3.5] 融合 inline RoPE 缓存 gather and unit offset in AscendQwen3NextAttention
+  - 原文：[Performance][Qwen3.5] Fuse inline RoPE cache gather and unit offset in AscendQwen3NextAttention
+  - 说明：[positions] In AscendQwen3NextAttention.forward ( vllm ascend/patch/worker/patch qwen3 5.py ), the multimodal RoPE path still materializes self.rotary emb.cos sin 缓存 , casts it to qkv.dtype , and allocates 1.0 + self.q norm.权重 / 1.0 +
 - [PR #22265](https://github.com/vllm-project/vllm-ascend/pull/22265) 已合并
   - 中文：[Doc][配方] 为 Qwen3.5-27B/Qwen3.6-27B 添加并对齐 Ascend 覆盖层
   - 原文：[Doc][Recipe] Add and align Ascend overlays for Qwen3.5-27B / Qwen3.6-27B
@@ -1969,6 +1996,9 @@
   - 中文：[Doc] 新增 Qwen3.5-397B-A17B pooled PD deployment on 950DT
   - 原文：[Doc] Add Qwen3.5-397B-A17B pooled PD deployment on 950DT
   - 说明：Adds a 950DT UB pooled deployment example for Qwen3.5-397B-A17B W4A8C8. It documents MetaService, the in-process MemCache DRAM pool, and complete 预填充 and 解码 launchers using Mooncake V2 and AscendStore. - 更新 the existing 950DT
+- [PR #23944](https://github.com/vllm-project/vllm-ascend/pull/23944) 草稿
+  - 中文：[Performance][SpecDecode] Use device-side FA3 for single-token Qwen MTP
+  - 说明：启用 device-side FA3 tiling for full-注意力 layers in eligible Qwen3-Next and Qwen3.5-family deployments using single-token MTP on Ascend A2/A3. This covers the target verification and the native MTP draft. The MTP draft uses the targe
 - [PR #23866](https://github.com/vllm-project/vllm-ascend/pull/23866) 进行中
   - 中文：[BugFix][Model] 对齐 Qwen3.5-VL NPU image normalization with Hugging Face
   - 原文：[BugFix][Model] Align Qwen3.5-VL NPU image normalization with Hugging Face
@@ -2019,7 +2049,7 @@
 - [PR #23440](https://github.com/vllm-project/vllm-ascend/pull/23440) 进行中
   - 中文：[BugFix] 使用区块 quant 配置构建 Qwen3.5 MoE shared_expert_gate
   - 原文：[BugFix] Build Qwen3.5 MoE shared_expert_gate with the block quant config
-  - 说明：vLLM builds the Qwen3Next/Qwen3.5 MoE 共享专家 gate with quant 配置=None , so that tensor is always loaded as an unquantized linear. 检查点 produced by msmodelslim on Ascend do quantize it (for example the W4A8 main model with a
+  - 说明：vLLM builds the Qwen3Next / Qwen3.5 MoE 共享专家 gate (a hidden - 1 projection) with quant 配置=None , so that layer is always created as an unquantized linear. A 检查点 that stores the gate as a quantized tensor therefore cannot
 - [PR #23375](https://github.com/vllm-project/vllm-ascend/pull/23375) 进行中
   - 中文：[Refactor] 对 Qwen GQA 和 GDN 使用统一的 KV 缓存分配
   - 原文：[Refactor] Use unified KV cache allocation for Qwen GQA and GDN
@@ -2052,11 +2082,12 @@
   - 原文：[BugFix][Model] Align Qwen3.5-VL device bicubic resize with separable half-up uint8 resampling
   - 说明：Refs 21797. With mm device do normalize=True (default since 16996), AscendVLPreprocessMixin. resize and patchify runs a single 2D F.interpolate(..., mode="bicubic", 对齐 corners=False, antialias=True) plus clamp(0, 255).round() . Across fi
 - [Issue #22689](https://github.com/vllm-project/vllm-ascend/issues/22689) 进行中
-  - 中文：[Bug][950PR][Batch Invariance] Two A5 operator-level invariance gaps under MXFP8 + MTP (npu_quant_matmul M-tiling & TND FIA q_len > 1)
-  - 说明：In the Batch Invariance guide (tracking issue 5487, related to 21742), Qwen/Qwen3.5-35B-A3B on 950PR&950DT is currently marked unsupported ( ❌ ). While investigating batch / 投机-width divergence on Ascend 950PR ( Ascend950PR , torch
+  - 中文：[Bug][Ascend 950][Batch Invariance] Two A5 operator-level invariance gaps under MXFP8 + MTP (npu_quant_matmul M-tiling & TND FIA q_len > 1)
+  - 说明：In the Batch Invariance guide (tracking issue 5487, related to 21742), Qwen/Qwen3.5-35B-A3B on Ascend 950&950DT is currently marked unsupported ( ❌ ). While investigating batch / 投机-width divergence on Ascend 950 ( Ascend 950 , tor
 - [PR #22688](https://github.com/vllm-project/vllm-ascend/pull/22688) 进行中
-  - 中文：[BugFix][Quantization] Use CEIL MXFP8 scale_alg for Qwen3.5 on Ascend 950
-  - 说明：On Ascend 950 (A5), get dynamic mx quant scale alg() 启用 CEIL ( scale alg=1 ) only for MiniMaxM3 , leaving block-FP8 Qwen3.5 ( Qwen/Qwen3.5-35B-A3B-FP8 ) on scale alg=0 ( MAX EXPONENT ), clamping [448 2^k, 512 2^k) MX blocks at 448 (950
+  - 中文：[BugFix][Quantization] Use ceil scaling for Qwen3.5 MXFP8 量化
+  - 原文：[BugFix][Quantization] Use ceil scaling for Qwen3.5 MXFP8 quantization
+  - 说明：Use ceil scaling ( scale alg=1 ) for Qwen3.5 MXFP8 权重 and activations on Ascend 950 while preserving the existing MC2 通信 mode ( mode=4 ). With floor/max-exponent scaling ( scale alg=0 ), DynamicMxQuantV3 clamps values in [44
 
 #### 2026-11-20
 
@@ -2179,8 +2210,7 @@
 #### 2026-11-11
 
 - [PR #21592](https://github.com/vllm-project/vllm-ascend/pull/21592) 进行中
-  - 中文：[Bugfix] Skip MambaSpec groups in native offloading to 支持 hybrid 注意力 models
-  - 原文：[Bugfix] Skip MambaSpec groups in native offloading to support hybrid attention models
+  - 中文：[Bugfix] Mark Mamba groups non-transferable for native offloading
   - 说明：Fixes 21590 Purpose Native KV offloading (OffloadingConnector) crashes on hybrid 注意力 models (e.g. Qwen3.5 with GDN linear 注意力 + full 注意力) because AscendOffloadingConnectorWorker.register kv caches() attempts to build int8
 - [PR #21445](https://github.com/vllm-project/vllm-ascend/pull/21445) 已合并
   - 中文：[Model][Feature] 支持 CLEF decision models on Ascend
@@ -2205,252 +2235,47 @@
   - 原文：[Performance][Model] Enable Qwen4Exp device preprocessing and host ViT metadata
   - 说明：Qwen4Exp (Qwen3.8-Flash-Next) inherits the upstream multimodal processor and therefore misses the Ascend raw-image preprocessing path already used by Qwen3.5-VL. Register the existing Ascend processor and preprocessing mixin while preservin
 
-#### 2026-11-08
+### Qwen3.8
 
-- [PR #21272](https://github.com/vllm-project/vllm-ascend/pull/21272) 进行中
-  - 中文：[Feature] 融合 序列 collective into dense SP GEMMs for Qwen3.5
-  - 原文：[Feature] Fuse sequence collective into dense SP GEMMs for Qwen3.5
-  - 说明：Dense 序列 parallelism (FlashComm 切换, Qwen3.5 dense family) now fuses the 序列 all-gather into the column GEMMs ( torch npu.npu all gather base mm ) and the 减少-scatter into the row GEMMs ( torch npu.npu mm 减少 scatter bas
+#### 2026-12-03
 
-#### 2026-11-06
-
-- [PR #21193](https://github.com/vllm-project/vllm-ascend/pull/21193) 进行中
+- [PR #22444](https://github.com/vllm-project/vllm-ascend/pull/22444) 已合并
+  - 中文：[Doc] Refresh Kimi and Qwen 上下文并行 支持 tables
+  - 原文：[Doc] Refresh Kimi and Qwen context parallel support tables
+  - 说明：The CP tables omit Kimi-K3 PCP/DCP, Kimi-K3.1-Pro DCP and Qwen3.8-Flash-Next PCP. The model matrix also incorrectly marks Kimi-K3 PCP as unimplemented. - 新增 explicit KDA + MLA (Kimi-K3) PCP and A3 and 950PR/950DT DCP rows, alongside KDA +
+- [PR #21697](https://github.com/vllm-project/vllm-ascend/pull/21697) 已合并
+  - 中文：[BugFix][CI] 添加 Qwen3.8-Flash-Next TP2 解包 IPC 覆盖范围
+  - 原文：[BugFix][CI] Add Qwen3.8-Flash-Next TP2 unpacked IPC coverage
+  - 说明：新增 TP2 unpacked IPC 权重-transfer coverage for Qwen3.8-Flash-Next in test qwen ipc.py via pytest qwen38 flash reload cases("npu ipc") (merged into test npu ipc 权重 transfer transaction , unpacked + layerwise only), exercising a four
+- [PR #24465](https://github.com/vllm-project/vllm-ascend/pull/24465) 草稿
+  - 中文：[CI][Nightly] 新增 Qwen3.8 A5 共享 PD performance and full GPQA
+  - 原文：[CI][Nightly] Add Qwen3.8 A5 shared PD performance and full GPQA
+  - 说明：拆分 the Qwen3.8 Flash Next W4A8-MXFP A5 夜间用例 out of 22291 so A3 and A5 can be reviewed and validated independently. This PR targets main and contains the unchanged A5 YAML, its A5 夜间 registration and A5 model preload. - Model
+- [PR #21193](https://github.com/vllm-project/vllm-ascend/pull/21193) 已关闭
   - 中文：[Performance][Model][v0.32.0rc] 启用 Qwen4Exp device preprocessing and host ViT 元数据
   - 原文：[Performance][Model][v0.32.0rc] Enable Qwen4Exp device preprocessing and host ViT metadata
   - 说明：Qwen4Exp (Qwen3.8-Flash-Next) inherits the upstream multimodal processor and therefore misses the Ascend raw-image preprocessing path already used by Qwen3.5-VL. Register the existing Ascend processor and preprocessing mixin while preservin
-
-### Qwen3.6
-
-#### 2026-12-02
-
-- [PR #22265](https://github.com/vllm-project/vllm-ascend/pull/22265) 已合并
-  - 中文：[Doc][配方] 为 Qwen3.5-27B/Qwen3.6-27B 添加并对齐 Ascend 覆盖层
-  - 原文：[Doc][Recipe] Add and align Ascend overlays for Qwen3.5-27B / Qwen3.6-27B
-  - 说明：Adds the Ascend overlay for Qwen/Qwen3.5-27B and aligns Qwen/Qwen3.6-27B with the v0.30.0 line. Both changes are Huawei-scoped. - recipes/overlays/Qwen/Qwen3.5-27B.yaml (new) : default BF16 TP2; ascend w8a8 a3 (TP2 + DP8, 133120 context, MT
-- [PR #24291](https://github.com/vllm-project/vllm-ascend/pull/24291) 进行中
-  - 中文：[Doc] 新增 Qwen3.6-35B A3 and 950DT pooled PD examples
-  - 原文：[Doc] Add Qwen3.6-35B A3 and 950DT pooled PD examples
-  - 说明：What this PR does Adds Section 5.4 to the Qwen3.6-35B-A3B model guide with separate A3 Series and 950DT Products tabs for 预填充-解码 disaggregation with a 共享 MemCache DRAM KV 缓存 pool. - Reuses the ordinary PD launchers and Moonca
-
-#### 2026-12-01
-
-- [PR #23978](https://github.com/vllm-project/vllm-ascend/pull/23978) 进行中
-  - 中文：[BugFix] Select the 融合 MoE scaling contract from the native factory
-  - 原文：[BugFix] Select the fused MoE scaling contract from the native factory
-  - 说明：After fixing worker-patch import in 23977, Qwen3.6-35B-A3B MXFP8 TP2 + EP reached model construction but failed because Ascend forwarded apply routed scale to output to a core factory that accepts routed scale mode . The pinned main checkou
-- [PR #23977](https://github.com/vllm-project/vllm-ascend/pull/23977) 进行中
-  - 中文：[BugFix] Select the DeepSeek Eagle relay by core API capability
-  - 说明：On the pinned vLLM main commit, a Qwen3.6 MXFP8 TP2 launch failed while eagerly importing Ascend's worker patches. The DeepSeek patch selected the legacy relay using the version label 0.34.0 and tried to copy EagleModelMixin. aux upstream t
-
-#### 2026-11-30
-
-- [PR #23959](https://github.com/vllm-project/vllm-ascend/pull/23959) 进行中
-  - 中文：[Doc] 新增 Qwen3.6-35B A3 PD deployment example
-  - 原文：[Doc] Add Qwen3.6-35B A3 PD deployment example
-  - 说明：Adds a Qwen3.6-35B-A3B W8A8 A3 预填充-解码 deployment example, following the structure of 23900 while using the supplied A3 colocated 配置 as the starting point. - Single-host 1P1D on four A3 NPUs: P uses devices 4/5 and D uses
-- [PR #23900](https://github.com/vllm-project/vllm-ascend/pull/23900) 进行中
-  - 中文：[Doc] 新增 Qwen3.6 950DT PD deployment example
-  - 原文：[Doc] Add Qwen3.6 950DT PD deployment example
-  - 说明：Adds an English 950DT 预填充-解码 disaggregation example to the Qwen3.6-35B-A3B model guide. The example runs 1P1D on two NPUs of one host (TP1/DP1 per service), with MooncakeConnectorV2, HIXL endpoint 配置, a Pull proxy, and re
-- [PR #23108](https://github.com/vllm-project/vllm-ascend/pull/23108) 已合并
-  - 中文：[BugFix][Worker] Drop the hard divisibility check for hybrid KV pages
-  - 说明：The Ascend worker 必填 unpadded hybrid KV page sizes to divide evenly so it could pack an integer number of smaller 内核 pages into each 共享 调度器 page. It rejected non-divisible layouts before physical page padding. vLLM-Ascen
-
-#### 2026-11-28
-
-- [PR #23620](https://github.com/vllm-project/vllm-ascend/pull/23620) 进行中
-  - 中文：[Doc][配方] 将 Qwen/Qwen3.6-35B-A3B A3 W8A8 预设与教程对齐
-  - 原文：[Doc][Recipe] Align Qwen/Qwen3.6-35B-A3B A3 W8A8 preset with tutorial
-  - 说明：Adds ascend a3 w8a8 tp2 ep as the default Recipes preset for Qwen/Qwen3.6-35B-A3B → Ascend A3 ( ascend 910c ) → W8A8 → single-node TP . The tutorial uses two NPUs to serve this 稀疏 MoE 检查点. The preset makes that deployment selecta
-- [PR #23580](https://github.com/vllm-project/vllm-ascend/pull/23580) 草稿
-  - 中文：[Feature] 将预填充图像网格转发到 PD 代理进行解码
-  - 原文：[Feature] Forward prefill image grids to decode in the PD proxy
-  - 说明：The PD example proxy currently forwards original images to 解码 after 预填充 has already processed them. For the validated Qwen3.6 deployment, forward the 预填充 image grids so 解码 can construct multimodal placeholders while skipping
-
-#### 2026-11-27
-
-- [PR #9529](https://github.com/vllm-project/vllm-ascend/pull/9529) 已关闭
-  - 中文：[CI][Doc] 添加对 Qwen3.6 模型的支持并更新 E2E tests
-  - 原文：[CI][Doc] Add Qwen3.6 model support and update E2E tests
-  - 说明：新增 Qwen3.6 model 支持 and 更新 E2E tests Qwen/Qwen3.5-35B-A3B --- Qwen/Qwen3.6-35B-A3B Qwen/Qwen3.5-27B --- Qwen/Qwen3.6-27B 1. 新增 Qwen/Qwen3.6-27B and Qwen/Qwen3.6-35B-A3B to the model/dataset download list for CI 重命名 4-cards E2E
-
-#### 2026-11-25
-
-- [PR #23262](https://github.com/vllm-project/vllm-ascend/pull/23262) 草稿
-  - 中文：[Feature] 新增 Qwen3.6-27B DMTP 投机解码 on Ascend
-  - 原文：[Feature] Add Qwen3.6-27B DMTP speculative decoding on Ascend
-  - 说明：新增 experimental Piggy12/Qwen3.6-27B-DMTP 支持 in Ascend Model Runner V2. The target's native MTP head proposes T1, its normalized hidden state conditions the DFlash2 residual, and DFlash2 proposes T2–T7. The Qwen3.6-27B target verifies
-- [Issue #23260](https://github.com/vllm-project/vllm-ascend/issues/23260) 进行中
-  - 中文：[RFC] Qwen3.6-27B DMTP 投机解码 on Ascend A3
-  - 原文：[RFC]: Qwen3.6-27B DMTP speculative decoding on Ascend A3
-  - 说明：Motivation. This is an implementation follow-up to @HF-001’s DMTP RFC 21947. We propose an opt-in dmtp method for Qwen/Qwen3.6-27B on Ascend Model Runner V2. The target already has a native multi-token prediction (MTP) head. The DMTP checkp
-- [PR #23211](https://github.com/vllm-project/vllm-ascend/pull/23211) 草稿
-  - 中文：[Performance][310P] Async MTP step 0 and 减少 post-MTP host preparation overhead
-  - 原文：[Performance][310P] Async MTP step 0 and reduce post-MTP host preparation overhead
-  - 说明：On Ascend 310P MRv2 with MTP 投机解码 (e.g., Qwen3.6-35B-A3B W8A8, Qwen3.6-27B), profiling showed two major host-side 解码 bubbles compared to the MRv1 baseline: 1. Main Graph → MTP Draft Graph serialization bubble (~3.8–4.2 m
-- [PR #22588](https://github.com/vllm-project/vllm-ascend/pull/22588) 已合并
-  - 中文：[Doc][配方] 为 Qwen3.6-35B-A3B Ascend 配方添加 ascend_910b 支持
-  - 原文：[Doc][Recipe] Add ascend_910b support for Qwen3.6-35B-A3B Ascend recipe
-  - 说明：更新 Qwen3.6-35B-A3B.yaml under vllm-ascend/recipes/overlays/Qwen, 新增 Ascend 910B 支持 for Qwen3.6-35B-A3B. No. Recipes 元数据 only (builder output for Huawei hardware on recipes.vllm.a
-- [PR #22546](https://github.com/vllm-project/vllm-ascend/pull/22546) 已合并
-  - 中文：[Doc][配方]更新 Qwen3.6-27B.yaml 以支持 Ascend 910B
-  - 原文：[Doc][recipe]update Qwen3.6-27B.yaml to support ascend 910B
-  - 说明：更新 Qwen3.6-27B.yaml under vllm-ascend/recipes/overlays/Qwen, 新增 Ascend 910B 支持 for Qwen3.6-27B-w8a8 No. Recipes 元数据 only (builder output for Huawei hardware on recipes.vllm.ai),
-- [PR #23127](https://github.com/vllm-project/vllm-ascend/pull/23127) 草稿
-  - 中文：[Performance] Reuse Qwen vision RoPE coefficients on A5
-  - 说明：This PR reduces Qwen3.6 vision-预填充 launch overhead on Ascend A5 (950PR/950DT) while retaining the existing ACLNN rotary-position-embedding and FusedInferAttention paths. AscendApplyRotaryEmb expands half-width NeoX cosine and sine tenso
-
-#### 2026-11-20
-
-- [PR #22166](https://github.com/vllm-project/vllm-ascend/pull/22166) 已关闭
-  - 中文：[BugFix][MRV2] 为 DFlash2 对齐不可分割的混合注意力页面
-  - 原文：[BugFix][MRV2] Align non-divisible hybrid attention pages for DFlash2
-  - 说明：Qwen3.6-35B-A3B with a DFlash2 draft can fail during MRV2 hybrid KV-缓存 initialization because the largest dense 注意力 page is not necessarily divisible by every smaller page. In the tested TP=2 配置, the target's unpadded at
-- [PR #22120](https://github.com/vllm-project/vllm-ascend/pull/22120) 已合并
-  - 中文：[CI] 修复 984k scenario 测试用例 under 每周
-  - 原文：[CI] Fix 984k scenario test cases under weekly
-  - 说明：1、修复 984k scenario 测试用例: Qwen3.5-122B-A10B-w4a8-A3 Qwen3.6-35B-A3B-w4a8-A3 2、Increase the output length limit for AIME 精度 cases — the current limit is too short and causes a severe 精度 drop due to truncation. 3、更新 the
-
-#### 2026-11-19
-
-- [PR #22489](https://github.com/vllm-project/vllm-ascend/pull/22489) 草稿
-  - 中文：[Performance][A3] 集成 Qwen3.6 GDN 和注意力优化
-  - 原文：[Performance][A3] Integrate Qwen3.6 GDN and attention optimizations
-  - 说明：Consolidates the current Qwen3.6-35B-A3B adaptation and 优化 work into one reviewable integration snapshot, based on 6abfc9dee6bc6e14067e0f7704ee5636416b87a5 . - Integrates head-first GDN 预填充 layout work from 22010, the minimal
-
-#### 2026-11-17
-
-- [PR #22117](https://github.com/vllm-project/vllm-ascend/pull/22117) 进行中
-  - 中文：[BugFix][KV Transfer] 修复 Mooncake TP1 pull with MXFP8 KV 缓存
-  - 原文：[BugFix][KV Transfer] Fix Mooncake TP1 pull with MXFP8 KV cache
-  - 说明：Fixes 22110 MooncakeConnectorV2 rejects the four-dimensional physical PA NZ block during KV 缓存 registration for Qwen3.6-35B-A3B with MXFP8 KV 缓存 and Model Runner V2. The GQA layout parser expects three dimensions. Register the PA NZ v
-- [Issue #22110](https://github.com/vllm-project/vllm-ascend/issues/22110) 进行中
-  - 中文：[Bug] MooncakeConnectorV2 rejects the MXFP8 KV block on Qwen3.6-35B-A3B with Model Runner V2
-  - 原文：[Bug]: MooncakeConnectorV2 rejects the MXFP8 KV block on Qwen3.6-35B-A3B with Model Runner V2
-
-#### 2026-11-13
-
-- [PR #20808](https://github.com/vllm-project/vllm-ascend/pull/20808) 已合并
-  - 中文：[Doc][Recipe] 新增 Ascend overlay for Qwen3.6-35B-A3B
-  - 原文：[Doc][Recipe] Add Ascend overlay for Qwen3.6-35B-A3B
-  - 说明：This PR adds the Huawei-scoped recipe overlay for Qwen/Qwen3.6-35B-A3B . Variants: - ascend w8a8 a3 (Ascend 910C): W8A8 检查点, variant tp: 2 , BF16 activations, no 专家并行, 135168 context, FULL AND PIECEWISE ACLGraph, HCCL BUFF
-- [PR #21757](https://github.com/vllm-project/vllm-ascend/pull/21757) 进行中
-  - 中文：[Doc] 避免 disabling ACLGraph in Qwen3.6 MTP guidance
-  - 原文：[Doc] Avoid disabling ACLGraph in Qwen3.6 MTP guidance
-  - 说明：移除 enforce eager: true from the Qwen3.6 MTP performance-tuning example. On Model Runner V2, this option forces the draft model's compilation mode to NONE ; the multi-module MTP speculator also sets its ACLGraph mode to NONE . Following
-
-#### 2026-11-12
-
-- [Issue #20609](https://github.com/vllm-project/vllm-ascend/issues/20609) 已关闭
-  - 中文：[MRV2] Qwen3.6-35B-A3B batched MTP is not batch-invariant: identical prompts in one batch diverge (MRV1 and MRV2)
-  - 说明：Summary On Atlas 800T A3, Qwen3.6-35B-A3B W8A8 with qwen3 5 mtp and two concurrent prompts is not reproducible within either MRV1 or MRV2. Both runners exceed the 解码 tolerance on the second prompt and both eventually diverge on token id
-- [Issue #20608](https://github.com/vllm-project/vllm-ascend/issues/20608) 已关闭
-  - 中文：[MRV2] Qwen3.6-35B-A3B 预填充 TTFT 回退: host ACLNN workspace/tiling is not reused
-  - 原文：[MRV2] Qwen3.6-35B-A3B prefill TTFT regression: host ACLNN workspace/tiling is not reused
-  - 说明：Summary On Atlas 800T A3, with Qwen3.6-35B-A3B W8A8, TP=2, MTP=3 and ACL Graph 启用, the MRV2 model runner is 25.4% slower than MRV1 on 预填充 TTFT for batch=4, prompt len=2048, max tokens=1 . The 回退 is reproducible and is not c
-- [Issue #20153](https://github.com/vllm-project/vllm-ascend/issues/20153) 已关闭
-  - 中文：[MRV2] Complete Qwen3.6 adaptation on Model Runner v2 and ensure 精度/performance parity with MRV1
-  - 原文：[MRV2] Complete Qwen3.6 adaptation on Model Runner v2 and ensure accuracy/performance parity with MRV1
-  - 说明：Motivation Model Runner v2 is the next-generation worker path in vllm-ascend ( vllm ascend/worker/v2/ ), and the Qwen3.6 family (dense 27B and MoE 35B-A3B) is currently exercised on MRV1 only. Existing reports show the MRV2 path is not read
-- [PR #20624](https://github.com/vllm-project/vllm-ascend/pull/20624) 已关闭
-  - 中文：test: 新增 Qwen3.6 MRV1/MRV2 parity e2e coverage
-  - 原文：test: add Qwen3.6 MRV1/MRV2 parity e2e coverage
-  - 说明：Summary Adds tests/e2e/pull request/one card/model runner v2/test qwen3 6 mrv2.py covering the Qwen3.6 family on Model Runner V2 versus Model Runner V1. Coverage: - batch=1 parity: TP1 and TP2, eager and FULL 解码 ONLY , greedy and random
-- [PR #20623](https://github.com/vllm-project/vllm-ascend/pull/20623) 已关闭
-  - 中文：docs: 补充文档 Qwen3.6 Model Runner V2 支持 and known issues
-  - 原文：docs: document Qwen3.6 Model Runner V2 support and known issues
-  - 说明：Summary - 35B-A3B tutorial: 新增 Known Issues for Model Runner V2 covering the 预填充 TTFT host overhead ( 20608) and the batch 1 divergence ( 20609); renumber FAQ to 11 and 更新 its in-page reference. - 27B tutorial: 新增 a Model Runner V
-- [Issue #21749](https://github.com/vllm-project/vllm-ascend/issues/21749) 进行中
-  - 中文：[MRV2] Qwen3.6 在 Model Runner v2 上的适配以及与 Model Runner v1 的准确性/performance 对比
-  - 原文：[MRV2] Qwen3.6 adaptation on Model Runner v2 and accuracy/performance parity with Model Runner v1
-  - 说明：Objective Complete Qwen3.6 adaptation on Model Runner V2 and establish 精度 / performance parity with the frozen Model Runner V1 reference, on a reproducible environment. Reference environment for every number below: vLLM-Ascend v0.30.0
-- [PR #21748](https://github.com/vllm-project/vllm-ascend/pull/21748) 进行中
-  - 中文：[Misc][MRV2] 公开 ACLNN_CACHE_LIMIT 以诊断 Qwen3.6 预填充开销
-  - 原文：[Misc][MRV2] Expose ACLNN_CACHE_LIMIT to diagnose Qwen3.6 prefill overhead
-  - 说明：Branch status (2026-12-02): rebased onto main 8409f73f . The FAQ section was renumbered to 27 after the current FAQ list; the advisory, env comment and test keep the per-thread / process-wide wording. CI runs the unit test on the current tr
-- [PR #21747](https://github.com/vllm-project/vllm-ascend/pull/21747) 进行中
-  - 中文：[Doc][MRV2] Document Qwen3.6 模型运行器 V2 支持和已知问题
-  - 原文：[Doc][MRV2] Document Qwen3.6 Model Runner V2 support and known issues
-  - 说明：Documents how Qwen3.6 runs on Model Runner V2 and what is currently known to be imperfect: - docs/source/user guide/支持 matrix/supported models.md : notes that Model Runner V2 is the only runner in this release and links the two open V2
-- [PR #21746](https://github.com/vllm-project/vllm-ascend/pull/21746) 进行中
-  - 中文：[Test][MRV2] 添加 Qwen3.6 MRV1/MRV2 准确性奇偶校验案例和记录的黄金标准
-  - 原文：[Test][MRV2] Add Qwen3.6 MRV1/MRV2 accuracy parity cases and recorded goldens
-  - 说明：Branch status (2026-12-02): rebased onto main 8409f73f . The three CI lists were re-applied to the current entries (only the Qwen3.6 rows were 新增; existing estimates were kept), and the test modules were adjusted to the current lint rule
-- [PR #21745](https://github.com/vllm-project/vllm-ascend/pull/21745) 进行中
-  - 中文：[Feature][模型][MRV2] 在 Model Runner V2 上启用 Qwen3.6 dense/MoE W8A8，并与 Model Runner V1 保持一致
-  - 原文：[Feature][Model][MRV2] Enable Qwen3.6 dense/MoE W8A8 on Model Runner V2 with Model Runner V1 parity
-  - 说明：Task scope This is the main (code) pull request of the task "Complete Qwen3.6 adaptation on Model Runner V2 and ensure 精度/performance parity with Model Runner V1" . - Sibling PRs: 21746 (parity tests + recorded goldens), 21747 (suppor
-- [Issue #21743](https://github.com/vllm-project/vllm-ascend/issues/21743) 进行中
-  - 中文：[Test] Qwen3.6/Qwen3.5 spec-解码 acceptance goldens are stale and not reproducible
-  - 原文：[Test] Qwen3.6/Qwen3.5 spec-decode acceptance goldens are stale and not reproducible
-  - 说明：Summary Three in-tree spec-解码 acceptance tests assert a 修复 golden value with an 8-10% tolerance. On vLLM-Ascend v0.30.0 (CANN 9.1.0, driver 25.5.0, Atlas 800T A3) all three measure higher , two of them fail, and the dense case additi
-- [Issue #21742](https://github.com/vllm-project/vllm-ascend/issues/21742) 进行中
-  - 中文：[MRV2] Qwen3.6-35B-A3B batched MTP is not batch-invariant: identical prompts diverge at index 10-22
-  - 说明：Summary With more than one 序列 in a 调度器 batch and MTP 投机解码 启用, two identical prompts can produce different final token sequences , on Model Runner V1 as well as on Model Runner V2. The first divergent token i
-- [Issue #21741](https://github.com/vllm-project/vllm-ascend/issues/21741) 进行中
-  - 中文：[MRV2] Qwen3.6 预填充：主机端 ACLNN 工作空间/分块开销随着算子工作集增加而增加
-  - 原文：[MRV2] Qwen3.6 prefill: host-side ACLNN workspace/tiling overhead grows with the operator working set
-  - 说明：Summary On Model Runner V2 with 投机解码 and ACL Graph, the host side of a 预填充 wave costs more than on Model Runner V1: the NPU executes the same operators at the same speed, but aclnn GetWorkspaceSize / Tiling calls occupy
-- [Issue #21740](https://github.com/vllm-project/vllm-ascend/issues/21740) 进行中
-  - 中文：[MRV2] Qwen3.6 long-context 预填充 is ~36% slower on Model Runner V2: the blocking seq-len sync removes stream 重叠
-  - 原文：[MRV2] Qwen3.6 long-context prefill is ~36% slower on Model Runner V2: the blocking seq-len sync removes stream overlap
-  - 说明：Summary On Atlas 800T A3, Qwen3.6-27B W8A8 with TP=2, Model Runner V2 needs +36% wall time for a ~200k-token 预填充 while executing the same operators, the same number of times, at the same speed as Model Runner V1 (+0.4% NPU time, +2.4% h
-- [PR #21649](https://github.com/vllm-project/vllm-ascend/pull/21649) 进行中
-  - 中文：[Doc][Misc] 修复 Supported Features link in Qwen3.5-27B/Qwen3.6-27B tutorial
-  - 原文：[Doc][Misc] Fix Supported Features link in Qwen3.5-27B/Qwen3.6-27B tutorial
-  - 说明：The first link in the "Supported Features" section of the Qwen3.5-27B & Qwen3.6-27B tutorial is labeled "Supported Features List", but it pointed to user guide/支持 matrix/supported models.md (the Supported Models page). This PR points i
-
-#### 2026-11-11
-
-- [PR #21365](https://github.com/vllm-project/vllm-ascend/pull/21365) 已合并
-  - 中文：[Test][DSpark] Make the 修复 Qwen3.6 logprob comparison opt-in
-  - 原文：[Test][DSpark] Make the fixed Qwen3.6 logprob comparison opt-in
-  - 说明：The Qwen3.6-27B DSpark graph replay test intermittently fails when comparing ordinary 解码 with 修复 DSpark. In the reported failure, both paths selected the same token, but their logprobs differed by 0.1472 , exceeding the 0.1378 tole
-- [Issue #21532](https://github.com/vllm-project/vllm-ascend/issues/21532) 已关闭
-  - 中文：[Doc] Qwen3.6-35B-A3B A2/A3 w8a8 example still uses --dtype float16 and fails with aclnn 161002 (page not covered by #12919)
-  - 原文：[Doc]: Qwen3.6-35B-A3B A2/A3 w8a8 example still uses --dtype float16 and fails with aclnn 161002 (page not covered by #12919)
-  - 说明：📚 The doc issue Page : tutorials/models/Qwen3.6-35B-A3B.html — both the zh-cn latest (dev) and the stable v0.30.0 source are affected. Section 5.1 "A2 Series / A3 Series" still ships the following startup example for the W8A8 检查点 Ec
-- [PR #21559](https://github.com/vllm-project/vllm-ascend/pull/21559) 已合并
-  - 中文：[Doc] Drop --dtype from Qwen3.6-35B-A3B A2/A3 w8a8 example
-  - 说明：The Qwen3.6-35B-A3B tutorial ("A2 Series / A3 Series" deployment tab) forces --dtype float16 for the Eco-Tech/Qwen3.6-35B-A3B-w8a8 检查点. On Atlas 800I A3/A2 the CANN A8W8 quantized-matmul 内核 ( aclnnGroupedMatmulWeightNz , aclnnQu
-- [PR #21561](https://github.com/vllm-project/vllm-ascend/pull/21561) 已合并
-  - 中文：[v0.32.0rc][Doc] Drop --dtype from Qwen3.6-35B-A3B A2/A3 w8a8 example
-  - 说明：This is a backport of Doc PR 21559 to the v0.32.0rc branch. The releases/v0.32.0rc branch of the Qwen3.6-35B-A3B tutorial ("A2 Series / A3 Series" deployment tab) still ships --dtype float16 for the Eco-Tech/Qwen3.6-35B-A3B-w8a8 检查点.
-- [PR #21560](https://github.com/vllm-project/vllm-ascend/pull/21560) 已合并
-  - 中文：[v0.30.0][Doc] Drop --dtype from Qwen3.6-35B-A3B A2/A3 w8a8 example
-  - 说明：This is a backport of Doc PR 21559 to the v0.30.0 branch. The releases/v0.30.0 branch of the Qwen3.6-35B-A3B tutorial ("A2 Series / A3 Series" deployment tab) still ships --dtype float16 for the Eco-Tech/Qwen3.6-35B-A3B-w8a8 检查点. On
-
-#### 2026-11-10
-
-- [Issue #21462](https://github.com/vllm-project/vllm-ascend/issues/21462) 进行中
-  - 中文：[Bug] Qwen3.6-35B-A3B MoE W8A8（compressed-tensors）在 vllm-ascend v0.30.0rc2 输出乱码，v0.18 正常
-  - 原文：[Bug]:Qwen3.6-35B-A3B MoE W8A8（compressed-tensors）在 vllm-ascend v0.30.0rc2 输出乱码，v0.18 正常
-- [PR #20253](https://github.com/vllm-project/vllm-ascend/pull/20253) 已关闭
-  - 中文：Recon struction
-  - 说明：[] qwen3.6-mtp、MiniMax-M3 on A3 --- 清单 Testing - Boundary / edge-case coverage : I reviewed whether this change involves boundary conditions (e.g. empty input, single/zero element, min/
-- [Issue #10401](https://github.com/vllm-project/vllm-ascend/issues/10401) 已关闭
-  - 中文：[Bug] v0.20.2rc1 2*910B3 部署 Qwen3.6-27B 推理速度较慢，不到10 tokens/s
-  - 原文：[Bug]: v0.20.2rc1  2*910B3  部署 Qwen3.6-27B 推理速度较慢，不到10 tokens/s
-
-### Qwen3.8
+- [PR #24288](https://github.com/vllm-project/vllm-ascend/pull/24288) 已合并
+  - 中文：[Doc] 新增 HCCL AIV for Qwen3.8-Flash-Next A2/A3 colocated and PD 解码 examples
+  - 原文：[Doc] Add HCCL AIV for Qwen3.8-Flash-Next A2/A3 colocated and PD decode examples
+  - 说明：What this PR does 新增 export HCCL OP EXPANSION MODE=AIV to: - the Atlas 800I A2/A3 single-node (colocated) examples; - the A2/A3 解码 nodes in the PD separation sections 5.2-5.5. 预填充 nodes keep the default AI CPU expansion because lon
+- [PR #24302](https://github.com/vllm-project/vllm-ascend/pull/24302) 已合并
+  - 中文：[Doc] 启用 HCCL AIV for Qwen3.8-27B Atlas 800I A2/A3 colocated example
+  - 原文：[Doc] Enable HCCL AIV for Qwen3.8-27B Atlas 800I A2/A3 colocated example
+  - 说明：What this PR does 新增 HCCL OP EXPANSION MODE="AIV" to the Atlas 800I A3/A2 single-node example for Qwen3.8-27B, with a note that it should be unset for long-input 预填充-heavy workloads. Why The PD section of this tutorial already enables
+- [PR #24425](https://github.com/vllm-project/vllm-ascend/pull/24425) 草稿
+  - 中文：[Feature][Attention] Integrate unified GDN RecoverSSM for A3 and A5 Qwen models
+  - 说明：Wire GDN RecoverSSM to the companion operators in 24424. This brings the A3 Qwen3.8 Flash Next integration from 23966 together with the A5 Flash Next and A3 Qwen3.5-397B framework from 24373. Each 缓存 group binds the model-appropriate Ver
 
 #### 2026-12-02
 
 - [PR #24320](https://github.com/vllm-project/vllm-ascend/pull/24320) 进行中
   - 中文：[BugFix][Communicator] Isolate draft ACL graph HCCL domains
   - 说明：Multiple captured draft graphs 共享 one HCCL communicator. On Atlas A5 (Ascend 950PR) with Qwen3.8-Flash-Next W4A8, TP2, target+draft FULL ACL graphs and qwen3 5 mtp ×3, dynamic batch transitions can fail with: - EI0018 Execution Error UB
-- [PR #24302](https://github.com/vllm-project/vllm-ascend/pull/24302) 进行中
-  - 中文：[Doc] 启用 HCCL AIV for Qwen3.8-27B Atlas 800I A2/A3 colocated example
-  - 原文：[Doc] Enable HCCL AIV for Qwen3.8-27B Atlas 800I A2/A3 colocated example
-  - 说明：What this PR does 新增 HCCL OP EXPANSION MODE="AIV" to the Atlas 800I A3/A2 single-node example for Qwen3.8-27B, with a note that it should be unset for long-input 预填充-heavy workloads. Why The PD section of this tutorial already enables
 - [Issue #24298](https://github.com/vllm-project/vllm-ascend/issues/24298) 进行中
   - 中文：[Docs][Bug] Qwen3.8-Flash-Next tutorial W4A8 commands 崩溃 with "Ascend PLE 卸载 requires BF16 权重" (cpu_offload must be false for this 检查点)
   - 原文：[Docs][Bug] Qwen3.8-Flash-Next tutorial W4A8 commands crash with "Ascend PLE offload requires BF16 weights" (cpu_offload must be false for this checkpoint)
   - 说明：What happened Following the tutorial Qwen3.8-Flash-Next §5.1 (A3 series, single-node) verbatim on v0.32.0rc1-a3-openeuler crashes at model init on all 8 workers: Root cause: the tutorial instructs downloading the W4A8 检查点 ( Eco-Tech/
-- [PR #24288](https://github.com/vllm-project/vllm-ascend/pull/24288) 进行中
-  - 中文：[Doc] 启用 HCCL AIV for Qwen3.8-Flash-Next A2/A3 colocated examples
-  - 原文：[Doc] Enable HCCL AIV for Qwen3.8-Flash-Next A2/A3 colocated examples
-  - 说明：What this PR does 新增 export HCCL OP EXPANSION MODE=AIV to the Atlas 800I A2 and A3 single-node (colocated) examples for Qwen3.8-Flash-Next. Why AIV reduces 解码-side small-message collective latency. This PR now contains only the AIV env
 - [PR #21638](https://github.com/vllm-project/vllm-ascend/pull/21638) 已合并
   - 中文：[Feature][Qwen] 重复使用共享的 Engram 后端，用于 PLE 表
   - 原文：[Feature][Qwen] Reuse shared Engram backends for PLE tables
@@ -2487,8 +2312,8 @@
   - 原文：[Test] Cover APC in Qwen3.8 and DeepSeek V4 Flash nightly cases
   - 说明：新增 an automatic 前缀缓存 (APC) probe to two registered 夜间用例. - Qwen3.8-27B W8A8 + MTP (A3) uses a 32,768-token 共享 前缀 to cross the 16,384-token 预填充 batch budget. Warm requests must reuse at least 95% of the 共享
 - [PR #24020](https://github.com/vllm-project/vllm-ascend/pull/24020) 进行中
-  - 中文：[Test] Cover APC in Qwen3.8 and DeepSeek V4 Flash 夜间用例
-  - 原文：[Test] Cover APC in Qwen3.8 and DeepSeek V4 Flash nightly cases
+  - 中文：[Test][CI][Nightly] Cover APC in Qwen3.8 and DeepSeek V4 Flash 夜间用例
+  - 原文：[Test][CI][Nightly] Cover APC in Qwen3.8 and DeepSeek V4 Flash nightly cases
   - 说明：新增 an automatic 前缀缓存 (APC) probe to two registered 夜间用例. - Qwen3.8-27B W8A8 + MTP (A3) uses a 32,768-token 共享 前缀 to cross the 16,384-token 预填充 batch budget. Warm requests must reuse at least 95% of the 共享
 - [PR #24003](https://github.com/vllm-project/vllm-ascend/pull/24003) 已关闭
   - 中文：[Feature][Model] 支持 Qwen3.8-Flash-Next QSA MXFP4 KV 缓存 on Ascend 950
@@ -2519,7 +2344,7 @@
 - [PR #23914](https://github.com/vllm-project/vllm-ascend/pull/23914) 进行中
   - 中文：Integrate Qwen3.8-Next A3 operator 优化
   - 原文：Integrate Qwen3.8-Next A3 operator optimizations
-  - 说明：[[Performance][Qwen4Exp] Summary This PR integrates the validated Qwen3.8-Next A3 operator 优化 stack on top of the vLLM Ascend main branch. Included PRs - Integrate QSA, GDN and MoE hot-path 优化 on main 23824 ]( — Overal
+  - 说明：Summary This PR rebases the validated Qwen3.8-Next A3 优化 stack onto the latest vLLM Ascend main branch. Included work Source PR Scope --- --- 23824 QSA, GDN, and MoE hot-path operator 优化 23576 A3 修复 for single-row QSA
 - [PR #23892](https://github.com/vllm-project/vllm-ascend/pull/23892) 已关闭
   - 中文：[Doc] 更新 Ascend Qwen3.8-Flash-Next A3 overlay
   - 原文：[Doc] Update Ascend Qwen3.8-Flash-Next A3 overlay
@@ -2758,10 +2583,6 @@
   - 中文：[Misc]交错 Qwen4 GDN 缓存组
   - 原文：[Misc]interleave Qwen4 GDN cache groups
   - 说明：This PR changes the way that the GDN layers are grouped for Qwen3.8-Next. Before it's like consecutive layers: group 0: 0, 1, 2, ... now it's enqueued by intervals (according to num groups): group 0: 0, 4, 8, ... Does this PR introduce any
-- [PR #22444](https://github.com/vllm-project/vllm-ascend/pull/22444) 进行中
-  - 中文：[Doc] Refresh Kimi and Qwen 上下文并行 支持 tables
-  - 原文：[Doc] Refresh Kimi and Qwen context parallel support tables
-  - 说明：The CP tables omit Kimi-K3 PCP/DCP, Kimi-K3.1-Pro DCP and Qwen3.8-Flash-Next PCP. The model matrix also incorrectly marks Kimi-K3 PCP as unimplemented. - 新增 explicit KDA + MLA (Kimi-K3) PCP and A3/950DT DCP rows, alongside KDA + SFA (Kimi-
 - [PR #22352](https://github.com/vllm-project/vllm-ascend/pull/22352) 已关闭
   - 中文：新增 recipe for 910B(atlas 800I A2)
   - 原文：add recipe for 910B(atlas 800I A2)
@@ -2782,9 +2603,9 @@
   - 原文：[Feature] Support ModelSlim INT8 and MXFP8 PLE embeddings for Qwen3.8
   - 说明：启用 ModelSlim group-32 INT8 and MXFP8 PLE embeddings for Qwen3.8-Flash-Next. Quantized PLE tables remain compact on the NPU or in registered host 显存; lookup dequantizes only requested rows to BF16 instead of expanding the full table.
 - [PR #22291](https://github.com/vllm-project/vllm-ascend/pull/22291) 进行中
-  - 中文：[CI][Nightly] 新增 Qwen3.8 A3/A5 共享 PD performance and full GPQA
-  - 原文：[CI][Nightly] Add Qwen3.8 A3/A5 shared PD performance and full GPQA
-  - 说明：新增 Qwen3.8 Flash Next 夜间 coverage using one 共享 PD service lifecycle per platform: A3-560T W4A8 and A5 W4A8-MXFP. Each YAML starts P, D and the proxy once, then runs P128K, P16K, D128K, D16K and full GPQA Diamond through that proxy
+  - 中文：[CI][Nightly] 新增 Qwen3.8 A3-560T 共享 PD performance and full GPQA
+  - 原文：[CI][Nightly] Add Qwen3.8 A3-560T shared PD performance and full GPQA
+  - 说明：新增 Qwen3.8 Flash Next W4A8 夜间 coverage on A3-560T. One 共享 PD service lifecycle starts P, D and the proxy once, then runs four performance cases and full GPQA Diamond. - Model: Eco-Tech/Qwen3.8-Flash-Next-w4a8 . - 16 logical device
 - [PR #22278](https://github.com/vllm-project/vllm-ascend/pull/22278) 进行中
   - 中文：功能：为Qwen3.8 Flash Next添加原生INT8 C8支持
   - 原文：feat: add native INT8 C8 support for Qwen3.8 Flash Next
@@ -2886,10 +2707,6 @@
   - 中文：[Feature] 310P运行Qwen3.8-27B-w8a8-310p，出现DIST call hccl api failed
   - 原文：[Feature]: 310P运行Qwen3.8-27B-w8a8-310p，出现DIST call hccl api failed
   - 说明：启动容器的命令： docker run -it -d \ --shm-size=1g \ --net=host \ --name Qwen3.8-27B \ --device=/dev/davinci0 \ --device=/dev/davinci1 \ --device=/dev/davinci2 \ --device=/dev/davinci3 \ --device /dev/davinci manager \ --device /dev/devmm svm \ --d
-- [PR #21697](https://github.com/vllm-project/vllm-ascend/pull/21697) 进行中
-  - 中文：[BugFix][CI] 添加 Qwen3.8-Flash-Next TP2 解包 IPC 覆盖范围
-  - 原文：[BugFix][CI] Add Qwen3.8-Flash-Next TP2 unpacked IPC coverage
-  - 说明：新增 TP2 unpacked IPC 权重-transfer coverage for Qwen3.8-Flash-Next in test qwen ipc.py via pytest qwen38 flash reload cases("npu ipc") (merged into test npu ipc 权重 transfer transaction , unpacked + layerwise only), exercising a four
 - [Issue #21647](https://github.com/vllm-project/vllm-ascend/issues/21647) 进行中
   - 中文：[Bug] Fail to load Qwen3.8-Flash-Next model.
   - 原文：[Bug]: Fail to load Qwen3.8-Flash-Next model.
@@ -2949,35 +2766,235 @@
   - 中文：[BugFix][Spec Decode] Size nested MTP draft position 缓存
   - 原文：[BugFix][Spec Decode] Size nested MTP draft position cache
   - 说明：What this PR does Fixes long-context MTP startup/运行时 failures for models whose text 配置 is nested under hf text 配置 (for example Qwen3.8-style configs). The vLLM revision currently pinned by vLLM Ascend tries to size the MT
-- [PR #21295](https://github.com/vllm-project/vllm-ascend/pull/21295) 进行中
-  - 中文：[Feature] Share the QSA top-k buffer across layers for Qwen4Exp
-  - 说明：Qwen3.8-Flash-Next allocates a separate Top-K index buffer for each target QSA layer on Ascend. During sequential execution, each layer writes and consumes its selection before the next QSA layer runs. This PR reuses one non-persistent scra
-- [PR #20326](https://github.com/vllm-project/vllm-ascend/pull/20326) 已关闭
-  - 中文：[Feat][Model] 新增 Qwen3.8-Next PLE host 卸载
-  - 原文：[Feat][Model] Add Qwen3.8-Next PLE host offload
-  - 说明：新增 opt-in BF16 PLE/ngram embedding host 卸载 for Qwen3.8-Next (Qwen4Exp) on Ascend, based on current main after 16981. Keep vocabulary shards in CANN-registered host 显存 and gather the selected rows directly on NPU with a masked Trit
-- [Issue #21286](https://github.com/vllm-project/vllm-ascend/issues/21286) 进行中
-  - 中文：enable_super_kernel + enable_static_kernel crashes at startup with AI Core Error 271 (mxfp8 KV + MTP)
-  - 说明：Environment - Hardware: Ascend 950DT (aarch64), 7 NPUs, DP=7 TP=1 - Image: ascend/vllm-ascend:v0.30.0-a5 (CANN 9.2.1, torch npu 2.10.0.post7) - Model: Qwen3.8-27B-w8a8c8-mxfp8, --kv-缓存-dtype mxfp8 - MTP 投机解码: {"method": "
-- [PR #20750](https://github.com/vllm-project/vllm-ascend/pull/20750) 已合并
-  - 中文：[Doc] Expand Qwen3.8-Flash-Next deployment guide for A2, A3 and 950DT products
-  - 说明：Expand the Qwen3.8-Flash-Next tutorial with Docker, colocated 服务, basic PD, functional verification, evaluation, and tuning guidance for A2 series, A3 series, and 950DT products. Keep hardware tabs in that order, use W4A8/W4A8-MXFP Mod
-- [PR #20965](https://github.com/vllm-project/vllm-ascend/pull/20965) 已合并
-  - 中文：[Doc][releases/v0.32.0rc] Backport Qwen3.8-Flash-Next deployment guide
-  - 说明：Expand the Qwen3.8-Flash-Next tutorial with Docker, colocated 服务, basic PD, functional verification, evaluation, and tuning guidance for A2 series, A3 series, and 950DT products. Keep hardware tabs in that order, use W4A8/W4A8-MXFP Mod
 
-#### 2026-11-06
+### Qwen3.6
 
-- [PR #21193](https://github.com/vllm-project/vllm-ascend/pull/21193) 进行中
-  - 中文：[Performance][Model][v0.32.0rc] 启用 Qwen4Exp device preprocessing and host ViT 元数据
-  - 原文：[Performance][Model][v0.32.0rc] Enable Qwen4Exp device preprocessing and host ViT metadata
-  - 说明：Qwen4Exp (Qwen3.8-Flash-Next) inherits the upstream multimodal processor and therefore misses the Ascend raw-image preprocessing path already used by Qwen3.5-VL. Register the existing Ascend processor and preprocessing mixin while preservin
-- [Issue #21189](https://github.com/vllm-project/vllm-ascend/issues/21189) 进行中
-  - 中文：[Doc] Feedback for `/en/v0.30.0/tutorials/models/Qwen3.8-27B.html`使用650E设备单卡部署Qwen3.8-27B-w8a8-mxfp8-mtp模型服务，指导中--additional-配置 '{"enable_cpu_binding": true, "enable_flashcomm1": true}'，但是实际拉模型服务 Flash Comm v1 is only supported when tp_size > 1报错
-  - 原文：[Doc]: Feedback for `/en/v0.30.0/tutorials/models/Qwen3.8-27B.html`使用650E设备单卡部署Qwen3.8-27B-w8a8-mxfp8-mtp模型服务，指导中--additional-config '{"enable_cpu_binding": true, "enable_flashcomm1": true}'，但是实际拉模型服务 Flash Comm v1 is only supported when tp_size > 1报错
-  - 说明：📚 The doc issue 模型服务脚本： !/bin/sh Load model from ModelScope to speed up download export MODEL PATH=/home/beifen/zll/Qwen3.8-27B-w8a8-mxfp8-mtp/ export VLLM USE MODELSCOPE=True export HCCL BUFFSIZE=512 export PYTORCH NPU ALLOC CONF=expandab
+#### 2026-12-03
+
+- [Issue #24429](https://github.com/vllm-project/vllm-ascend/issues/24429) 进行中
+  - 中文：[Doc] Feedback for `/zh-cn/v0.30.0/tutorials/models/Qwen3.6-35B-A3B.html`A3社区配置和基线不一致，社区配置也达不到基线
+  - 原文：[Doc]: Feedback for `/zh-cn/v0.30.0/tutorials/models/Qwen3.6-35B-A3B.html`A3社区配置和基线不一致，社区配置也达不到基线
+  - 说明：📚 The doc issue wiki里有基线配置为 现在基线上一般都是默认为社区配置的，所以最好社区配置和基线配置保持一致 Suggest a potential alternative/修复 No response
+- [PR #23959](https://github.com/vllm-project/vllm-ascend/pull/23959) 已合并
+  - 中文：[Doc] 新增 Qwen3.6-35B A3 PD deployment example
+  - 原文：[Doc] Add Qwen3.6-35B A3 PD deployment example
+  - 说明：Adds a Qwen3.6-35B-A3B W8A8 A3 预填充-解码 deployment example, following the structure of 23900 while using the supplied A3 colocated 配置 as the starting point. - Single-host 1P1D on four A3 NPUs: P uses devices 4/5 and D uses
+
+#### 2026-12-02
+
+- [PR #22265](https://github.com/vllm-project/vllm-ascend/pull/22265) 已合并
+  - 中文：[Doc][配方] 为 Qwen3.5-27B/Qwen3.6-27B 添加并对齐 Ascend 覆盖层
+  - 原文：[Doc][Recipe] Add and align Ascend overlays for Qwen3.5-27B / Qwen3.6-27B
+  - 说明：Adds the Ascend overlay for Qwen/Qwen3.5-27B and aligns Qwen/Qwen3.6-27B with the v0.30.0 line. Both changes are Huawei-scoped. - recipes/overlays/Qwen/Qwen3.5-27B.yaml (new) : default BF16 TP2; ascend w8a8 a3 (TP2 + DP8, 133120 context, MT
+- [PR #24291](https://github.com/vllm-project/vllm-ascend/pull/24291) 进行中
+  - 中文：[Doc] 新增 Qwen3.6-35B A3 and 950DT pooled PD examples
+  - 原文：[Doc] Add Qwen3.6-35B A3 and 950DT pooled PD examples
+  - 说明：What this PR does Adds Section 5.4 to the Qwen3.6-35B-A3B model guide with separate A3 Series and 950DT Products tabs for 预填充-解码 disaggregation with a 共享 MemCache DRAM KV 缓存 pool. - Reuses the ordinary PD launchers and Moonca
+
+#### 2026-12-01
+
+- [PR #23978](https://github.com/vllm-project/vllm-ascend/pull/23978) 进行中
+  - 中文：[BugFix] Select the 融合 MoE scaling contract from the native factory
+  - 原文：[BugFix] Select the fused MoE scaling contract from the native factory
+  - 说明：After fixing worker-patch import in 23977, Qwen3.6-35B-A3B MXFP8 TP2 + EP reached model construction but failed because Ascend forwarded apply routed scale to output to a core factory that accepts routed scale mode . The pinned main checkou
+- [PR #23977](https://github.com/vllm-project/vllm-ascend/pull/23977) 进行中
+  - 中文：[BugFix] Select the DeepSeek Eagle relay by core API capability
+  - 说明：On the pinned vLLM main commit, a Qwen3.6 MXFP8 TP2 launch failed while eagerly importing Ascend's worker patches. The DeepSeek patch selected the legacy relay using the version label 0.34.0 and tried to copy EagleModelMixin. aux upstream t
+
+#### 2026-11-30
+
+- [PR #23900](https://github.com/vllm-project/vllm-ascend/pull/23900) 进行中
+  - 中文：[Doc] 新增 Qwen3.6 950DT PD deployment example
+  - 原文：[Doc] Add Qwen3.6 950DT PD deployment example
+  - 说明：Adds an English 950DT 预填充-解码 disaggregation example to the Qwen3.6-35B-A3B model guide. The example runs 1P1D on two NPUs of one host (TP1/DP1 per service), with MooncakeConnectorV2, HIXL endpoint 配置, a Pull proxy, and re
+- [PR #23108](https://github.com/vllm-project/vllm-ascend/pull/23108) 已合并
+  - 中文：[BugFix][Worker] Drop the hard divisibility check for hybrid KV pages
+  - 说明：The Ascend worker 必填 unpadded hybrid KV page sizes to divide evenly so it could pack an integer number of smaller 内核 pages into each 共享 调度器 page. It rejected non-divisible layouts before physical page padding. vLLM-Ascen
+
+#### 2026-11-28
+
+- [PR #23620](https://github.com/vllm-project/vllm-ascend/pull/23620) 进行中
+  - 中文：[Doc][配方] 将 Qwen/Qwen3.6-35B-A3B A3 W8A8 预设与教程对齐
+  - 原文：[Doc][Recipe] Align Qwen/Qwen3.6-35B-A3B A3 W8A8 preset with tutorial
+  - 说明：Adds ascend a3 w8a8 tp2 ep as the default Recipes preset for Qwen/Qwen3.6-35B-A3B → Ascend A3 ( ascend 910c ) → W8A8 → single-node TP . The tutorial uses two NPUs to serve this 稀疏 MoE 检查点. The preset makes that deployment selecta
+- [PR #23580](https://github.com/vllm-project/vllm-ascend/pull/23580) 草稿
+  - 中文：[Feature] 将预填充图像网格转发到 PD 代理进行解码
+  - 原文：[Feature] Forward prefill image grids to decode in the PD proxy
+  - 说明：The PD example proxy currently forwards original images to 解码 after 预填充 has already processed them. For the validated Qwen3.6 deployment, forward the 预填充 image grids so 解码 can construct multimodal placeholders while skipping
+
+#### 2026-11-27
+
+- [PR #9529](https://github.com/vllm-project/vllm-ascend/pull/9529) 已关闭
+  - 中文：[CI][Doc] 添加对 Qwen3.6 模型的支持并更新 E2E tests
+  - 原文：[CI][Doc] Add Qwen3.6 model support and update E2E tests
+  - 说明：新增 Qwen3.6 model 支持 and 更新 E2E tests Qwen/Qwen3.5-35B-A3B --- Qwen/Qwen3.6-35B-A3B Qwen/Qwen3.5-27B --- Qwen/Qwen3.6-27B 1. 新增 Qwen/Qwen3.6-27B and Qwen/Qwen3.6-35B-A3B to the model/dataset download list for CI 重命名 4-cards E2E
+
+#### 2026-11-25
+
+- [PR #23262](https://github.com/vllm-project/vllm-ascend/pull/23262) 草稿
+  - 中文：[Feature] 新增 Qwen3.6-27B DMTP 投机解码 on Ascend
+  - 原文：[Feature] Add Qwen3.6-27B DMTP speculative decoding on Ascend
+  - 说明：新增 experimental Piggy12/Qwen3.6-27B-DMTP 支持 in Ascend Model Runner V2. The target's native MTP head proposes T1, its normalized hidden state conditions the DFlash2 residual, and DFlash2 proposes T2–T7. The Qwen3.6-27B target verifies
+- [Issue #23260](https://github.com/vllm-project/vllm-ascend/issues/23260) 进行中
+  - 中文：[RFC] Qwen3.6-27B DMTP 投机解码 on Ascend A3
+  - 原文：[RFC]: Qwen3.6-27B DMTP speculative decoding on Ascend A3
+  - 说明：Motivation. This is an implementation follow-up to @HF-001’s DMTP RFC 21947. We propose an opt-in dmtp method for Qwen/Qwen3.6-27B on Ascend Model Runner V2. The target already has a native multi-token prediction (MTP) head. The DMTP checkp
+- [PR #23211](https://github.com/vllm-project/vllm-ascend/pull/23211) 草稿
+  - 中文：[Performance][310P] Async MTP step 0 and 减少 post-MTP host preparation overhead
+  - 原文：[Performance][310P] Async MTP step 0 and reduce post-MTP host preparation overhead
+  - 说明：On Ascend 310P MRv2 with MTP 投机解码 (e.g., Qwen3.6-35B-A3B W8A8, Qwen3.6-27B), profiling showed two major host-side 解码 bubbles compared to the MRv1 baseline: 1. Main Graph → MTP Draft Graph serialization bubble (~3.8–4.2 m
+- [PR #22588](https://github.com/vllm-project/vllm-ascend/pull/22588) 已合并
+  - 中文：[Doc][配方] 为 Qwen3.6-35B-A3B Ascend 配方添加 ascend_910b 支持
+  - 原文：[Doc][Recipe] Add ascend_910b support for Qwen3.6-35B-A3B Ascend recipe
+  - 说明：更新 Qwen3.6-35B-A3B.yaml under vllm-ascend/recipes/overlays/Qwen, 新增 Ascend 910B 支持 for Qwen3.6-35B-A3B. No. Recipes 元数据 only (builder output for Huawei hardware on recipes.vllm.a
+- [PR #22546](https://github.com/vllm-project/vllm-ascend/pull/22546) 已合并
+  - 中文：[Doc][配方]更新 Qwen3.6-27B.yaml 以支持 Ascend 910B
+  - 原文：[Doc][recipe]update Qwen3.6-27B.yaml to support ascend 910B
+  - 说明：更新 Qwen3.6-27B.yaml under vllm-ascend/recipes/overlays/Qwen, 新增 Ascend 910B 支持 for Qwen3.6-27B-w8a8 No. Recipes 元数据 only (builder output for Huawei hardware on recipes.vllm.ai),
+- [PR #23127](https://github.com/vllm-project/vllm-ascend/pull/23127) 草稿
+  - 中文：[Performance] Reuse Qwen vision RoPE coefficients on A5
+  - 说明：This PR reduces Qwen3.6 vision-预填充 launch overhead on Ascend A5 (950PR/950DT) while retaining the existing ACLNN rotary-position-embedding and FusedInferAttention paths. AscendApplyRotaryEmb expands half-width NeoX cosine and sine tenso
+
+#### 2026-11-20
+
+- [PR #22166](https://github.com/vllm-project/vllm-ascend/pull/22166) 已关闭
+  - 中文：[BugFix][MRV2] 为 DFlash2 对齐不可分割的混合注意力页面
+  - 原文：[BugFix][MRV2] Align non-divisible hybrid attention pages for DFlash2
+  - 说明：Qwen3.6-35B-A3B with a DFlash2 draft can fail during MRV2 hybrid KV-缓存 initialization because the largest dense 注意力 page is not necessarily divisible by every smaller page. In the tested TP=2 配置, the target's unpadded at
+- [PR #22120](https://github.com/vllm-project/vllm-ascend/pull/22120) 已合并
+  - 中文：[CI] 修复 984k scenario 测试用例 under 每周
+  - 原文：[CI] Fix 984k scenario test cases under weekly
+  - 说明：1、修复 984k scenario 测试用例: Qwen3.5-122B-A10B-w4a8-A3 Qwen3.6-35B-A3B-w4a8-A3 2、Increase the output length limit for AIME 精度 cases — the current limit is too short and causes a severe 精度 drop due to truncation. 3、更新 the
+
+#### 2026-11-19
+
+- [PR #22489](https://github.com/vllm-project/vllm-ascend/pull/22489) 草稿
+  - 中文：[Performance][A3] 集成 Qwen3.6 GDN 和注意力优化
+  - 原文：[Performance][A3] Integrate Qwen3.6 GDN and attention optimizations
+  - 说明：Consolidates the current Qwen3.6-35B-A3B adaptation and 优化 work into one reviewable integration snapshot, based on 6abfc9dee6bc6e14067e0f7704ee5636416b87a5 . - Integrates head-first GDN 预填充 layout work from 22010, the minimal
+
+#### 2026-11-17
+
+- [PR #22117](https://github.com/vllm-project/vllm-ascend/pull/22117) 进行中
+  - 中文：[BugFix][KV Transfer] 修复 Mooncake TP1 pull with MXFP8 KV 缓存
+  - 原文：[BugFix][KV Transfer] Fix Mooncake TP1 pull with MXFP8 KV cache
+  - 说明：Fixes 22110 MooncakeConnectorV2 rejects the four-dimensional physical PA NZ block during KV 缓存 registration for Qwen3.6-35B-A3B with MXFP8 KV 缓存 and Model Runner V2. The GQA layout parser expects three dimensions. Register the PA NZ v
+- [Issue #22110](https://github.com/vllm-project/vllm-ascend/issues/22110) 进行中
+  - 中文：[Bug] MooncakeConnectorV2 rejects the MXFP8 KV block on Qwen3.6-35B-A3B with Model Runner V2
+  - 原文：[Bug]: MooncakeConnectorV2 rejects the MXFP8 KV block on Qwen3.6-35B-A3B with Model Runner V2
+
+#### 2026-11-13
+
+- [PR #20808](https://github.com/vllm-project/vllm-ascend/pull/20808) 已合并
+  - 中文：[Doc][Recipe] 新增 Ascend overlay for Qwen3.6-35B-A3B
+  - 原文：[Doc][Recipe] Add Ascend overlay for Qwen3.6-35B-A3B
+  - 说明：This PR adds the Huawei-scoped recipe overlay for Qwen/Qwen3.6-35B-A3B . Variants: - ascend w8a8 a3 (Ascend 910C): W8A8 检查点, variant tp: 2 , BF16 activations, no 专家并行, 135168 context, FULL AND PIECEWISE ACLGraph, HCCL BUFF
+- [PR #21757](https://github.com/vllm-project/vllm-ascend/pull/21757) 进行中
+  - 中文：[Doc] 避免 disabling ACLGraph in Qwen3.6 MTP guidance
+  - 原文：[Doc] Avoid disabling ACLGraph in Qwen3.6 MTP guidance
+  - 说明：移除 enforce eager: true from the Qwen3.6 MTP performance-tuning example. On Model Runner V2, this option forces the draft model's compilation mode to NONE ; the multi-module MTP speculator also sets its ACLGraph mode to NONE . Following
+
+#### 2026-11-12
+
+- [Issue #20609](https://github.com/vllm-project/vllm-ascend/issues/20609) 已关闭
+  - 中文：[MRV2] Qwen3.6-35B-A3B batched MTP is not batch-invariant: identical prompts in one batch diverge (MRV1 and MRV2)
+  - 说明：Summary On Atlas 800T A3, Qwen3.6-35B-A3B W8A8 with qwen3 5 mtp and two concurrent prompts is not reproducible within either MRV1 or MRV2. Both runners exceed the 解码 tolerance on the second prompt and both eventually diverge on token id
+- [Issue #20608](https://github.com/vllm-project/vllm-ascend/issues/20608) 已关闭
+  - 中文：[MRV2] Qwen3.6-35B-A3B 预填充 TTFT 回退: host ACLNN workspace/tiling is not reused
+  - 原文：[MRV2] Qwen3.6-35B-A3B prefill TTFT regression: host ACLNN workspace/tiling is not reused
+  - 说明：Summary On Atlas 800T A3, with Qwen3.6-35B-A3B W8A8, TP=2, MTP=3 and ACL Graph 启用, the MRV2 model runner is 25.4% slower than MRV1 on 预填充 TTFT for batch=4, prompt len=2048, max tokens=1 . The 回退 is reproducible and is not c
+- [Issue #20153](https://github.com/vllm-project/vllm-ascend/issues/20153) 已关闭
+  - 中文：[MRV2] Complete Qwen3.6 adaptation on Model Runner v2 and ensure 精度/performance parity with MRV1
+  - 原文：[MRV2] Complete Qwen3.6 adaptation on Model Runner v2 and ensure accuracy/performance parity with MRV1
+  - 说明：Motivation Model Runner v2 is the next-generation worker path in vllm-ascend ( vllm ascend/worker/v2/ ), and the Qwen3.6 family (dense 27B and MoE 35B-A3B) is currently exercised on MRV1 only. Existing reports show the MRV2 path is not read
+- [PR #20624](https://github.com/vllm-project/vllm-ascend/pull/20624) 已关闭
+  - 中文：test: 新增 Qwen3.6 MRV1/MRV2 parity e2e coverage
+  - 原文：test: add Qwen3.6 MRV1/MRV2 parity e2e coverage
+  - 说明：Summary Adds tests/e2e/pull request/one card/model runner v2/test qwen3 6 mrv2.py covering the Qwen3.6 family on Model Runner V2 versus Model Runner V1. Coverage: - batch=1 parity: TP1 and TP2, eager and FULL 解码 ONLY , greedy and random
+- [PR #20623](https://github.com/vllm-project/vllm-ascend/pull/20623) 已关闭
+  - 中文：docs: 补充文档 Qwen3.6 Model Runner V2 支持 and known issues
+  - 原文：docs: document Qwen3.6 Model Runner V2 support and known issues
+  - 说明：Summary - 35B-A3B tutorial: 新增 Known Issues for Model Runner V2 covering the 预填充 TTFT host overhead ( 20608) and the batch 1 divergence ( 20609); renumber FAQ to 11 and 更新 its in-page reference. - 27B tutorial: 新增 a Model Runner V
+- [Issue #21749](https://github.com/vllm-project/vllm-ascend/issues/21749) 进行中
+  - 中文：[MRV2] Qwen3.6 在 Model Runner v2 上的适配以及与 Model Runner v1 的准确性/performance 对比
+  - 原文：[MRV2] Qwen3.6 adaptation on Model Runner v2 and accuracy/performance parity with Model Runner v1
+  - 说明：Objective Complete Qwen3.6 adaptation on Model Runner V2 and establish 精度 / performance parity with the frozen Model Runner V1 reference, on a reproducible environment. Reference environment for every number below: vLLM-Ascend v0.30.0
+- [PR #21748](https://github.com/vllm-project/vllm-ascend/pull/21748) 进行中
+  - 中文：[Misc][MRV2] 公开 ACLNN_CACHE_LIMIT 以诊断 Qwen3.6 预填充开销
+  - 原文：[Misc][MRV2] Expose ACLNN_CACHE_LIMIT to diagnose Qwen3.6 prefill overhead
+  - 说明：Branch status (2026-12-02): rebased onto main 8409f73f . The FAQ section was renumbered to 27 after the current FAQ list; the advisory, env comment and test keep the per-thread / process-wide wording. CI runs the unit test on the current tr
+- [PR #21747](https://github.com/vllm-project/vllm-ascend/pull/21747) 进行中
+  - 中文：[Doc][MRV2] Document Qwen3.6 模型运行器 V2 支持和已知问题
+  - 原文：[Doc][MRV2] Document Qwen3.6 Model Runner V2 support and known issues
+  - 说明：Documents how Qwen3.6 runs on Model Runner V2 and what is currently known to be imperfect: - docs/source/user guide/支持 matrix/supported models.md : notes that Model Runner V2 is the only runner in this release and links the two open V2
+- [PR #21746](https://github.com/vllm-project/vllm-ascend/pull/21746) 进行中
+  - 中文：[Test][MRV2] 添加 Qwen3.6 MRV1/MRV2 准确性奇偶校验案例和记录的黄金标准
+  - 原文：[Test][MRV2] Add Qwen3.6 MRV1/MRV2 accuracy parity cases and recorded goldens
+  - 说明：Branch status (2026-12-02): rebased onto main 8409f73f . The three CI lists were re-applied to the current entries (only the Qwen3.6 rows were 新增; existing estimates were kept), and the test modules were adjusted to the current lint rule
+- [PR #21745](https://github.com/vllm-project/vllm-ascend/pull/21745) 进行中
+  - 中文：[Feature][模型][MRV2] 在 Model Runner V2 上启用 Qwen3.6 dense/MoE W8A8，并与 Model Runner V1 保持一致
+  - 原文：[Feature][Model][MRV2] Enable Qwen3.6 dense/MoE W8A8 on Model Runner V2 with Model Runner V1 parity
+  - 说明：Task scope This is the main (code) pull request of the task "Complete Qwen3.6 adaptation on Model Runner V2 and ensure 精度/performance parity with Model Runner V1" . - Sibling PRs: 21746 (parity tests + recorded goldens), 21747 (suppor
+- [Issue #21743](https://github.com/vllm-project/vllm-ascend/issues/21743) 进行中
+  - 中文：[Test] Qwen3.6/Qwen3.5 spec-解码 acceptance goldens are stale and not reproducible
+  - 原文：[Test] Qwen3.6/Qwen3.5 spec-decode acceptance goldens are stale and not reproducible
+  - 说明：Summary Three in-tree spec-解码 acceptance tests assert a 修复 golden value with an 8-10% tolerance. On vLLM-Ascend v0.30.0 (CANN 9.1.0, driver 25.5.0, Atlas 800T A3) all three measure higher , two of them fail, and the dense case additi
+- [Issue #21742](https://github.com/vllm-project/vllm-ascend/issues/21742) 进行中
+  - 中文：[MRV2] Qwen3.6-35B-A3B batched MTP is not batch-invariant: identical prompts diverge at index 10-22
+  - 说明：Summary With more than one 序列 in a 调度器 batch and MTP 投机解码 启用, two identical prompts can produce different final token sequences , on Model Runner V1 as well as on Model Runner V2. The first divergent token i
+- [Issue #21741](https://github.com/vllm-project/vllm-ascend/issues/21741) 进行中
+  - 中文：[MRV2] Qwen3.6 预填充：主机端 ACLNN 工作空间/分块开销随着算子工作集增加而增加
+  - 原文：[MRV2] Qwen3.6 prefill: host-side ACLNN workspace/tiling overhead grows with the operator working set
+  - 说明：Summary On Model Runner V2 with 投机解码 and ACL Graph, the host side of a 预填充 wave costs more than on Model Runner V1: the NPU executes the same operators at the same speed, but aclnn GetWorkspaceSize / Tiling calls occupy
+- [Issue #21740](https://github.com/vllm-project/vllm-ascend/issues/21740) 进行中
+  - 中文：[MRV2] Qwen3.6 long-context 预填充 is ~36% slower on Model Runner V2: the blocking seq-len sync removes stream 重叠
+  - 原文：[MRV2] Qwen3.6 long-context prefill is ~36% slower on Model Runner V2: the blocking seq-len sync removes stream overlap
+  - 说明：Summary On Atlas 800T A3, Qwen3.6-27B W8A8 with TP=2, Model Runner V2 needs +36% wall time for a ~200k-token 预填充 while executing the same operators, the same number of times, at the same speed as Model Runner V1 (+0.4% NPU time, +2.4% h
+- [PR #21649](https://github.com/vllm-project/vllm-ascend/pull/21649) 进行中
+  - 中文：[Doc][Misc] 修复 Supported Features link in Qwen3.5-27B/Qwen3.6-27B tutorial
+  - 原文：[Doc][Misc] Fix Supported Features link in Qwen3.5-27B/Qwen3.6-27B tutorial
+  - 说明：The first link in the "Supported Features" section of the Qwen3.5-27B & Qwen3.6-27B tutorial is labeled "Supported Features List", but it pointed to user guide/支持 matrix/supported models.md (the Supported Models page). This PR points i
+
+#### 2026-11-11
+
+- [PR #21365](https://github.com/vllm-project/vllm-ascend/pull/21365) 已合并
+  - 中文：[Test][DSpark] Make the 修复 Qwen3.6 logprob comparison opt-in
+  - 原文：[Test][DSpark] Make the fixed Qwen3.6 logprob comparison opt-in
+  - 说明：The Qwen3.6-27B DSpark graph replay test intermittently fails when comparing ordinary 解码 with 修复 DSpark. In the reported failure, both paths selected the same token, but their logprobs differed by 0.1472 , exceeding the 0.1378 tole
+- [Issue #21532](https://github.com/vllm-project/vllm-ascend/issues/21532) 已关闭
+  - 中文：[Doc] Qwen3.6-35B-A3B A2/A3 w8a8 example still uses --dtype float16 and fails with aclnn 161002 (page not covered by #12919)
+  - 原文：[Doc]: Qwen3.6-35B-A3B A2/A3 w8a8 example still uses --dtype float16 and fails with aclnn 161002 (page not covered by #12919)
+  - 说明：📚 The doc issue Page : tutorials/models/Qwen3.6-35B-A3B.html — both the zh-cn latest (dev) and the stable v0.30.0 source are affected. Section 5.1 "A2 Series / A3 Series" still ships the following startup example for the W8A8 检查点 Ec
+- [PR #21559](https://github.com/vllm-project/vllm-ascend/pull/21559) 已合并
+  - 中文：[Doc] Drop --dtype from Qwen3.6-35B-A3B A2/A3 w8a8 example
+  - 说明：The Qwen3.6-35B-A3B tutorial ("A2 Series / A3 Series" deployment tab) forces --dtype float16 for the Eco-Tech/Qwen3.6-35B-A3B-w8a8 检查点. On Atlas 800I A3/A2 the CANN A8W8 quantized-matmul 内核 ( aclnnGroupedMatmulWeightNz , aclnnQu
+- [PR #21561](https://github.com/vllm-project/vllm-ascend/pull/21561) 已合并
+  - 中文：[v0.32.0rc][Doc] Drop --dtype from Qwen3.6-35B-A3B A2/A3 w8a8 example
+  - 说明：This is a backport of Doc PR 21559 to the v0.32.0rc branch. The releases/v0.32.0rc branch of the Qwen3.6-35B-A3B tutorial ("A2 Series / A3 Series" deployment tab) still ships --dtype float16 for the Eco-Tech/Qwen3.6-35B-A3B-w8a8 检查点.
+- [PR #21560](https://github.com/vllm-project/vllm-ascend/pull/21560) 已合并
+  - 中文：[v0.30.0][Doc] Drop --dtype from Qwen3.6-35B-A3B A2/A3 w8a8 example
+  - 说明：This is a backport of Doc PR 21559 to the v0.30.0 branch. The releases/v0.30.0 branch of the Qwen3.6-35B-A3B tutorial ("A2 Series / A3 Series" deployment tab) still ships --dtype float16 for the Eco-Tech/Qwen3.6-35B-A3B-w8a8 检查点. On
+
+#### 2026-11-10
+
+- [Issue #21462](https://github.com/vllm-project/vllm-ascend/issues/21462) 进行中
+  - 中文：[Bug] Qwen3.6-35B-A3B MoE W8A8（compressed-tensors）在 vllm-ascend v0.30.0rc2 输出乱码，v0.18 正常
+  - 原文：[Bug]:Qwen3.6-35B-A3B MoE W8A8（compressed-tensors）在 vllm-ascend v0.30.0rc2 输出乱码，v0.18 正常
+- [PR #20253](https://github.com/vllm-project/vllm-ascend/pull/20253) 已关闭
+  - 中文：Recon struction
+  - 说明：[] qwen3.6-mtp、MiniMax-M3 on A3 --- 清单 Testing - Boundary / edge-case coverage : I reviewed whether this change involves boundary conditions (e.g. empty input, single/zero element, min/
+- [Issue #10401](https://github.com/vllm-project/vllm-ascend/issues/10401) 已关闭
+  - 中文：[Bug] v0.20.2rc1 2*910B3 部署 Qwen3.6-27B 推理速度较慢，不到10 tokens/s
+  - 原文：[Bug]: v0.20.2rc1  2*910B3  部署 Qwen3.6-27B 推理速度较慢，不到10 tokens/s
 
 ### Qwen3 MoE
+
+#### 2026-12-03
+
+- [PR #22304](https://github.com/vllm-project/vllm-ascend/pull/22304) 已合并
+  - 中文：[Doc] 完成 Qwen3-30B-A3B Ascend 配方指南
+  - 原文：[Doc] Complete Qwen3-30B-A3B Ascend recipe guidance
+  - 说明：Complete the existing Qwen3-30B-A3B Ascend overlay with 检查点 selection, actual chat-inference verification, and reproducible 精度/performance guidance from the official tutorial. Distinguish the existing TP4 W8A8 validation from B
 
 #### 2026-12-02
 
@@ -3040,10 +3057,6 @@
 
 #### 2026-11-18
 
-- [PR #22304](https://github.com/vllm-project/vllm-ascend/pull/22304) 进行中
-  - 中文：[Doc] 完成 Qwen3-30B-A3B Ascend 配方指南
-  - 原文：[Doc] Complete Qwen3-30B-A3B Ascend recipe guidance
-  - 说明：Complete the existing Qwen3-30B-A3B Ascend overlay with 检查点 selection, actual chat-inference verification, and reproducible 精度/performance guidance from the official tutorial. Distinguish the existing TP4 W8A8 validation from B
 - [PR #22285](https://github.com/vllm-project/vllm-ascend/pull/22285) 进行中
   - 中文：[Doc][Misc] 补充文档 batch-invariant ACLGraph 支持 for Qwen3-30B-A3B
   - 原文：[Doc][Misc] Document batch-invariant ACLGraph support for Qwen3-30B-A3B
@@ -3070,6 +3083,52 @@
   - 中文：[Feature] 新增 dynamic token deferral, state restoration and rebatching for MoE 解码
   - 原文：[Feature] Add dynamic token deferral, state restoration and rebatching for MoE decoding
   - 说明：this PR introduces dynamic token deferral and rebatching for MoE 解码 on Ascend, initially targeting Qwen3-MoE on Ascend A3. During expert-parallel 解码, uneven token 路由 can create imbalanced expert workloads and increase step
+
+### Qwen3-Next
+
+#### 2026-12-02
+
+- [PR #24343](https://github.com/vllm-project/vllm-ascend/pull/24343) 进行中
+  - 中文：[Performance][Qwen3.5] 融合 inline RoPE 缓存 gather and unit offset in AscendQwen3NextAttention
+  - 原文：[Performance][Qwen3.5] Fuse inline RoPE cache gather and unit offset in AscendQwen3NextAttention
+  - 说明：[positions] In AscendQwen3NextAttention.forward ( vllm ascend/patch/worker/patch qwen3 5.py ), the multimodal RoPE path still materializes self.rotary emb.cos sin 缓存 , casts it to qkv.dtype , and allocates 1.0 + self.q norm.权重 / 1.0 +
+
+#### 2026-11-30
+
+- [PR #23944](https://github.com/vllm-project/vllm-ascend/pull/23944) 草稿
+  - 中文：[Performance][SpecDecode] Use device-side FA3 for single-token Qwen MTP
+  - 说明：启用 device-side FA3 tiling for full-注意力 layers in eligible Qwen3-Next and Qwen3.5-family deployments using single-token MTP on Ascend A2/A3. This covers the target verification and the native MTP draft. The MTP draft uses the targe
+
+#### 2026-11-25
+
+- [PR #21444](https://github.com/vllm-project/vllm-ascend/pull/21444) 已合并
+  - 中文：[Performance][DFlash2] Use device-length FA3 for Qwen DFlash2 drafts
+  - 说明：On Ascend A2/A3, the 注意力 selector can use FA3 for both the full-注意力 layers in a supported Qwen3-Next or Qwen3.5 hybrid target and the 注意力 layers in its DFlash2 draft. Both roles require the DFlash 投机 method and a
+
+#### 2026-11-24
+
+- [PR #23076](https://github.com/vllm-project/vllm-ascend/pull/23076) 进行中
+  - 中文：[BugFix][310P] 修复 MoE gating 崩溃 for >64-expert MoE models (Qwen3-Next-80B-A3B)
+  - 原文：[BugFix][310P] Fix MoE gating crash for >64-expert MoE models (Qwen3-Next-80B-A3B)
+  - 说明：Problem On Ascend 310P, npu moe gating top k softmax crashes with an AICore MTE out-of-bounds error (error code 507903) when the number of experts exceeds ~466. Measured boundary (subprocess-isolated, k=10): - E=464: OK, E=468: 崩溃 - E=80
+- [Issue #18611](https://github.com/vllm-project/vllm-ascend/issues/18611) 已关闭
+  - 中文：[Bug]: qwen3-8-flash-next （ GDN 混合架构） ~ 1% 请求推理跑飞：推理无限循环打满max_tokens、空回 （ GPU sglang/vllm 均无此问题）
+  - 原文：[Bug]: qwen3-8-flash-next（GDN 混合架构）~1% 请求推理跑飞：reasoning 无限循环打满 max_tokens、空回（GPU sglang/vllm 均无此问题）
+  - 说明：环境 项 值 --- --- 硬件 Atlas 800I A3（hpu910a3）16 卡 拓扑 TP8 × DP2， --max-num-seqs 8 （每 DP 槽 8 并发） 模型 qwen3-8-flash-next（GDN 混合架构，内部模型） 镜像 qwen3.8-next-a3-openeuler （ 0day 镜像，run a 轮所用——首次发现跑飞的运行环境） vllm 0.26.1.dev18+g3310aa047 vllm-ascend 内部构建（未开
+
+#### 2026-11-13
+
+- [PR #21552](https://github.com/vllm-project/vllm-ascend/pull/21552) 已合并
+  - 中文：[Doc][Recipe] 新增 Ascend overlay for Qwen3-Next-80B-A3B-Instruct
+  - 原文：[Doc][Recipe] Add Ascend overlay for Qwen3-Next-80B-A3B-Instruct
+  - 说明：Adds recipes/overlays/Qwen/Qwen3-Next-80B-A3B-Instruct.yaml for Qwen/Qwen3-Next-80B-A3B-Instruct . - ascend bf16 a3 : the BF16 检查点 with TP=4, --max-model-len 32768 , --gpu-显存-utilization 0.8 and FULL 解码 ONLY ACLGraph — the si
+
+#### 2026-11-12
+
+- [PR #19959](https://github.com/vllm-project/vllm-ascend/pull/19959) 已关闭
+  - 中文：[BugFix][Platform] 修复 prefix_cache_retention_interval silently ignored on hybrid models
+  - 原文：[BugFix][Platform] Fix prefix_cache_retention_interval silently ignored on hybrid models
+  - 说明：Fixes 19241 --前缀-缓存-保留-interval is silently ignored when 服务 hybrid models (e.g. Qwen3-Next) on Ascend: invalid values do not raise and the feature never takes effect. Root cause: upstream vLLM promoted VLLM 前缀缓存 R
 
 ### Qwen3
 
@@ -3399,45 +3458,16 @@
   - 中文：[Performance] Speed up Qwen3-ASR on Ascend: audio tower graph capture, sync-free prelude and M-RoPE index_select
   - 说明：Target branch: this PR is against releases/v0.23.0 , not main . The imported audio tower patch was written for vllm-ascend v0.23.0 and that is where it is needed; the branch was rebased onto releases/v0.23.0 for that reason. If maintainers
 
-### Qwen3-Next
-
-#### 2026-11-25
-
-- [PR #21444](https://github.com/vllm-project/vllm-ascend/pull/21444) 已合并
-  - 中文：[Performance][DFlash2] Use device-length FA3 for Qwen DFlash2 drafts
-  - 说明：On Ascend A2/A3, the 注意力 selector can use FA3 for both the full-注意力 layers in a supported Qwen3-Next or Qwen3.5 hybrid target and the 注意力 layers in its DFlash2 draft. Both roles require the DFlash 投机 method and a
-
-#### 2026-11-24
-
-- [PR #23076](https://github.com/vllm-project/vllm-ascend/pull/23076) 进行中
-  - 中文：[BugFix][310P] 修复 MoE gating 崩溃 for >64-expert MoE models (Qwen3-Next-80B-A3B)
-  - 原文：[BugFix][310P] Fix MoE gating crash for >64-expert MoE models (Qwen3-Next-80B-A3B)
-  - 说明：Problem On Ascend 310P, npu moe gating top k softmax crashes with an AICore MTE out-of-bounds error (error code 507903) when the number of experts exceeds ~466. Measured boundary (subprocess-isolated, k=10): - E=464: OK, E=468: 崩溃 - E=80
-- [Issue #18611](https://github.com/vllm-project/vllm-ascend/issues/18611) 已关闭
-  - 中文：[Bug]: qwen3-8-flash-next （ GDN 混合架构） ~ 1% 请求推理跑飞：推理无限循环打满max_tokens、空回 （ GPU sglang/vllm 均无此问题）
-  - 原文：[Bug]: qwen3-8-flash-next（GDN 混合架构）~1% 请求推理跑飞：reasoning 无限循环打满 max_tokens、空回（GPU sglang/vllm 均无此问题）
-  - 说明：环境 项 值 --- --- 硬件 Atlas 800I A3（hpu910a3）16 卡 拓扑 TP8 × DP2， --max-num-seqs 8 （每 DP 槽 8 并发） 模型 qwen3-8-flash-next（GDN 混合架构，内部模型） 镜像 qwen3.8-next-a3-openeuler （ 0day 镜像，run a 轮所用——首次发现跑飞的运行环境） vllm 0.26.1.dev18+g3310aa047 vllm-ascend 内部构建（未开
-
-#### 2026-11-13
-
-- [PR #21552](https://github.com/vllm-project/vllm-ascend/pull/21552) 已合并
-  - 中文：[Doc][Recipe] 新增 Ascend overlay for Qwen3-Next-80B-A3B-Instruct
-  - 原文：[Doc][Recipe] Add Ascend overlay for Qwen3-Next-80B-A3B-Instruct
-  - 说明：Adds recipes/overlays/Qwen/Qwen3-Next-80B-A3B-Instruct.yaml for Qwen/Qwen3-Next-80B-A3B-Instruct . - ascend bf16 a3 : the BF16 检查点 with TP=4, --max-model-len 32768 , --gpu-显存-utilization 0.8 and FULL 解码 ONLY ACLGraph — the si
-
-#### 2026-11-12
-
-- [PR #19959](https://github.com/vllm-project/vllm-ascend/pull/19959) 已关闭
-  - 中文：[BugFix][Platform] 修复 prefix_cache_retention_interval silently ignored on hybrid models
-  - 原文：[BugFix][Platform] Fix prefix_cache_retention_interval silently ignored on hybrid models
-  - 说明：Fixes 19241 --前缀-缓存-保留-interval is silently ignored when 服务 hybrid models (e.g. Qwen3-Next) on Ascend: invalid values do not raise and the feature never takes effect. Root cause: upstream vLLM promoted VLLM 前缀缓存 R
-
 ## GLM
 
 ### GLM-5
 
 #### 2026-12-03
 
+- [Issue #24485](https://github.com/vllm-project/vllm-ascend/issues/24485) 进行中
+  - 中文：[Bug] GLM-5.3 W4A4C8 MTP startup failure on A5 (v0.34.0rc1)
+  - 原文：[Bug]: GLM-5.3 W4A4C8 MTP startup failure on A5 (v0.34.0rc1)
+  - 说明：GLM-5.3 W4A4C8 + MTP ( Eco-Tech/GLM-5.3-w4a4c8-mxfp4 ) still has startup problems when directly running on v0.34.0rc1 on Ascend A5. The supporting 夜间-A5 job fails during engine initialization and never reaches a healthy 服务 state.
 - [Issue #24375](https://github.com/vllm-project/vllm-ascend/issues/24375) 进行中
   - 中文：[Bug] A5 GLM-5.3-W8A8C8-mxfp8 解码 侧首个真实请求触发 NPUGraph.replay 永久挂死（AICore 99% 空转内核死循环）
   - 原文：[Bug]: A5 GLM-5.3-W8A8C8-mxfp8 decode 侧首个真实请求触发 NPUGraph.replay 永久挂死（AICore 99% 空转内核死循环）
@@ -3569,9 +3599,9 @@
   - 原文：[BugFix][EPLB] Pass HIXL topology options through V2 and fix the A5 GLM test
   - 说明：The single-node A5 GLM5 1 W4A4 A5.yaml test can fail during async EPLB startup with HIXL EPLB connect to rank 1 failed with status 103901 , as in this 夜间 job. On the reproduced Atlas 850 node, HIXL selected an unavailable CLOS link whi
 - [PR #22370](https://github.com/vllm-project/vllm-ascend/pull/22370) 草稿
-  - 中文：[Feature] 新增 融合 TileLang KDA verification for GLM5Next on Ascend 950
-  - 原文：[Feature] Add fused TileLang KDA verification for GLM5Next on Ascend 950
-  - 说明：WholeKDA verifies 1–16 BF16 tokens per request for a single GLM5Next KDA layer on Ascend 950. One device launch covers the input projection, F/G projections, Q/K/V convolution, ReplaySSM verification, gated RMSNorm and output projection. Th
+  - 中文：[Feature] 新增 拆分-projection 融合 KDA verification for GLM5Next on Ascend 950
+  - 原文：[Feature] Add split-projection fused KDA verification for GLM5Next on Ascend 950
+  - 说明：新增 a BF16 GLM5Next KDA verifier for uniform windows of 1–16 tokens per request on Ascend 950. WholeKDA launches three stages on the current stream. 1. An independent GEMM projects the hidden states into Q/K/V and gate inputs. 2. A 融合 Ti
 
 #### 2026-11-18
 
@@ -3668,21 +3698,22 @@
   - 原文：[Performance] Prepare in-kernel Q/K L2 normalization support for chunk KDA
   - 说明：Prewire in-内核 Q/K L2 normalization 支持 for chunk KDA through the 共享 use qk l2norm in 内核 flag, which defaults to False . GLM explicitly passes use qk l2norm in 内核=False , so current chunk-KDA model callers retain external
 
-#### 2026-11-06
-
-- [Issue #21140](https://github.com/vllm-project/vllm-ascend/issues/21140) 进行中
-  - 中文：[Bug] 0.30.0部署GLM5.3,前缀缓存命中不了
-  - 原文：[Bug]: 0.30.0部署GLM5.3,Prefix Cache命中不了
-- [PR #21055](https://github.com/vllm-project/vllm-ascend/pull/21055) 已合并
-  - 中文：[BugFix][Model][v0.32.0rc] 恢复 GLM5Next device-side normalization
-  - 原文：[BugFix][Model][v0.32.0rc] Restore GLM5Next device-side normalization
-  - 说明：Apply the GLM5Next input-normalization 修复 to releases/v0.32.0rc . The model inherits supports mm device do normalize=True , so vLLM skips CPU rescaling/normalization and supplies raw pixels. Its Ascend-specific vision tower only cast those
-- [PR #21054](https://github.com/vllm-project/vllm-ascend/pull/21054) 已合并
-  - 中文：[BugFix][Model] 恢复 GLM5Next device-side normalization
-  - 原文：[BugFix][Model] Restore GLM5Next device-side normalization
-  - 说明：GLM5Next inherits supports mm device do normalize=True from its parent. vLLM therefore supplies raw pixels instead of rescaling and normalizing them on the CPU. The Ascend-specific vision tower did not install or call the input normalizer:
-
 ### GLM-5.2
+
+#### 2026-12-03
+
+- [PR #24389](https://github.com/vllm-project/vllm-ascend/pull/24389) 已合并
+  - 中文：[BugFix][MRV2] Implement unified 运行时 shapes for FlashAttention draft backends
+  - 原文：[BugFix][MRV2] Implement unified runtime shapes for FlashAttention draft backends
+  - 说明：Fixes the GLM-5.2-W4A4C8-DSpark-GQA-A5-V2 夜间 回退 introduced by 22440 by natively adapting the FlashAttention draft backends used with GLM ( glm moe dsa ) 投机解码 to the unified MRV2 KV 缓存 运行时 view interface (
+- [PR #24385](https://github.com/vllm-project/vllm-ascend/pull/24385) 已关闭
+  - 中文：[BugFix][MRV2] Revert GLM SFA unified KV 缓存 allocation (#22440)
+  - 原文：[BugFix][MRV2] Revert GLM SFA unified KV cache allocation (#22440)
+  - 说明：Revert 22440 (commit 34ee28956e5ca95647487408a5eaa2715c212e08 ). In the GLM-5.2 W4A4C8 DSpark GQA A5 夜间, MRV2 failed during startup while constructing unified KV 缓存 运行时 views. The admission check accepted AscendFlashAttentionBac
+- [PR #24390](https://github.com/vllm-project/vllm-ascend/pull/24390) 进行中
+  - 中文：[Revert][Refactor][MRV2] Revert " Reuse descriptor allocation for GLM SFA 缓存 views (#22440)"
+  - 原文：[Revert] Revert "[Refactor][MRV2] Reuse descriptor allocation for GLM SFA cache views (#22440)"
+  - 说明：Reverts 22440 ( 34ee28956e5ca95647487408a5eaa2715c212e08 ) per release policy to 恢复 main 夜间 stability after the A5 smoke 回退 on GLM-5.2-W4A4C8-DSpark-GQA-A5-V2 : Conflict resolution against main ( 23156 Main2Main 1125): - P
 
 #### 2026-12-02
 
@@ -3817,17 +3848,6 @@
   - 原文：[Doc] Update GLM-5.3 to MRV2 and ordinary PD Prefill PCP
   - 说明：切换 the GLM-5.2/GLM-5.3 guide to MRV2 and 迁移 only ordinary PD 预填充 parallelism following the 夜间 GLM-5.3 A3 PP+PCP recipe. - Keep explicit MRV2 in all 32 服务 scripts and 移除 obsolete 启用 dsa cp guidance. - Ordinary
 
-#### 2026-11-06
-
-- [PR #21175](https://github.com/vllm-project/vllm-ascend/pull/21175) 进行中
-  - 中文：[Doc][v0.32.0rc] 更新 GLM-5.3 to MRV2 and ordinary PD 预填充 PCP
-  - 原文：[Doc][v0.32.0rc] Update GLM-5.3 to MRV2 and ordinary PD Prefill PCP
-  - 说明：切换 the GLM-5.2/GLM-5.3 guide to MRV2 and 迁移 only ordinary PD 预填充 parallelism following the 夜间 GLM-5.3 A3 PP+PCP recipe. - Keep explicit MRV2 in all 32 服务 scripts and 移除 obsolete 启用 dsa cp guidance. - Ordinary
-- [PR #21127](https://github.com/vllm-project/vllm-ascend/pull/21127) 进行中
-  - 中文：[CI][Misc] 移除 DSA CP override from GLM-5.2 W8A8 MTP A5 case
-  - 原文：[CI][Misc] Remove DSA CP override from GLM-5.2 W8A8 MTP A5 case
-  - 说明：This PR removes the explicit "启用 dsa cp":true override from the --additional-配置 arguments for both nodes in the GLM-5.2 W8A8C8 MTP A5 夜间 配置. This follows up on 21035 to clean up the 配置 as requested. Does t
-
 ### GLM-5.1
 
 #### 2026-11-30
@@ -3937,14 +3957,57 @@
 
 ### Kimi K3
 
+#### 2026-12-03
+
+- [PR #23511](https://github.com/vllm-project/vllm-ascend/pull/23511) 已关闭
+  - 中文：[Doc] 在 Kimi K3.1 Pro 指南中说明预填充和解码实例数
+  - 原文：[Doc] Clarify Prefill and Decode instance counts in the Kimi K3.1 Pro guide
+  - 说明：The previous 4P4D shorthand could be read as four 预填充 instances and four 解码 instances. The basic, 1M, and pooled Kimi K3.1 Pro examples on Atlas 800I A3 and 950DT Products use one 预填充 instance across P0–P3 and one 解码 instanc
+- [PR #23583](https://github.com/vllm-project/vllm-ascend/pull/23583) 已合并
+  - 中文：[Doc][Misc] 准备 v0.34.0rc1 版本
+  - 原文：[Doc][Misc] Prepare v0.34.0rc1 release
+  - 说明：Prepare v0.34.0rc1 release information on main , aligned with upstream vLLM v0.34.0. 新增 release notes for DeepSeek-V4.1-Flash and Kimi-K3.1-Pro , covering features, performance, dependencies, model deprecations, 配置 changes, docu
+- [PR #24341](https://github.com/vllm-project/vllm-ascend/pull/24341) 已合并
+  - 中文：[Doc] 更新 the Kimi K3.1 Pro deployment guide
+  - 原文：[Doc] Update the Kimi K3.1 Pro deployment guide
+  - 说明：更新 the Kimi K3.1 Pro A3 Ubuntu and openEuler examples to 夜间-releases-v0.34.0-a3 and 夜间-releases-v0.34.0-a3-openeuler . - Refresh the A3 non-pooled and pooled 预填充 and 解码 templates from the A3 reference configurations.
+- [PR #24466](https://github.com/vllm-project/vllm-ascend/pull/24466) 已合并
+  - 中文：[Doc] 更新 the Kimi K3.1 Pro deployment guide
+  - 原文：[Doc] Update the Kimi K3.1 Pro deployment guide
+  - 说明：Backport the English Kimi K3 and Kimi K3.1 Pro documentation from 24341 to releases/v0.34.0 . The source snapshot is 3ce4a53d0ee5ddc2f63a7259978ecaad6f5ab596 . The changes apply cleanly to release base 5e7e865d9 . The backport includes the
+- [PR #24505](https://github.com/vllm-project/vllm-ascend/pull/24505) 已合并
+  - 中文：[Doc] Link Kimi K3.1 Pro and DeepSeek V4.1 Flash tutorials to vLLM Recipes
+  - 说明：新增 a link to each model's vLLM Recipes page in the opening note of the Kimi K3.1 Pro and DeepSeek V4.1 Flash deployment tutorials. The first numbered item directs readers to deployment configurations and scripts. The second keeps the exist
+- [PR #24401](https://github.com/vllm-project/vllm-ascend/pull/24401) 已合并
+  - 中文：[Doc][Recipe] Use ModelScope hub for Kimi-K3 950DT
+  - 说明：Set hub: modelscope on Kimi-K3's Ascend 950DT MXFP variant and 移除 its redundant manual VLLM USE MODELSCOPE override. The 检查点 already uses ModelScope, but the renderer previously treated the variant as Hugging Face: the selected c
+- [PR #23164](https://github.com/vllm-project/vllm-ascend/pull/23164) 已合并
+  - 中文：[Doc][Recipe] 新增 Kimi-K3.1-Pro A3/A5 PD and EP64 presets
+  - 原文：[Doc][Recipe] Add Kimi-K3.1-Pro A3/A5 PD and EP64 presets
+  - 说明：新增 three Kimi-K3.1-Pro deployment presets to Recipes for 分离式预填充 and 解码 on Atlas 800I A3 (910C) and Ascend 950DT (A5). All three configure a maximum context of 1,048,576 tokens, including input and output. Hardware and pr
+- [PR #22444](https://github.com/vllm-project/vllm-ascend/pull/22444) 已合并
+  - 中文：[Doc] Refresh Kimi and Qwen 上下文并行 支持 tables
+  - 原文：[Doc] Refresh Kimi and Qwen context parallel support tables
+  - 说明：The CP tables omit Kimi-K3 PCP/DCP, Kimi-K3.1-Pro DCP and Qwen3.8-Flash-Next PCP. The model matrix also incorrectly marks Kimi-K3 PCP as unimplemented. - 新增 explicit KDA + MLA (Kimi-K3) PCP and A3 and 950PR/950DT DCP rows, alongside KDA +
+- [PR #24470](https://github.com/vllm-project/vllm-ascend/pull/24470) 进行中
+  - 中文：[Performance][Kimi] Port K3.1 A5 解码 operators and HiSparse integration to main
+  - 原文：[Performance][Kimi] Port K3.1 A5 decode operators and HiSparse integration to main
+  - 说明：Port the Kimi K3.1 A5 解码 integration to main at 34253261a4 . Reuse the upstream fine-grained TP, KDA verify records, Kimi 解码 operator, and DSpark C8 implementations already on main . Bring over the remaining A5 内核 and integrati
+- [PR #24387](https://github.com/vllm-project/vllm-ascend/pull/24387) 已关闭
+  - 中文：[Doc][releases/v0.34.0] 更新 Kimi K3.1 Pro deployment configurations
+  - 原文：[Doc][releases/v0.34.0] Update Kimi K3.1 Pro deployment configurations
+  - 说明：Synchronize the complete English Kimi K3.1 Pro tutorial with main PR 24341 on releases/v0.34.0 . - Refresh the Kimi K3.1 Pro A3 and 950DT Products deployment examples for vLLM v0.34.0 and vLLM-Ascend releases/v0.34.0 , using the matching Ub
+- [PR #24364](https://github.com/vllm-project/vllm-ascend/pull/24364) 已关闭
+  - 中文：[Doc] 更新 Kimi K3.1 Pro deployment configurations for v0.34.0
+  - 原文：[Doc] Update Kimi K3.1 Pro deployment configurations for v0.34.0
+  - 说明：Superseded by 24341, which now includes these A5 changes together with the 更新 A3 templates and the EP64 预填充/解码 example. The synchronized v0.34.0 backport remains in 24387. 更新 the Kimi K3.1 Pro deployment guide on main . The
+- [PR #24378](https://github.com/vllm-project/vllm-ascend/pull/24378) 进行中
+  - 中文：[BugFix][Model] 启用 FULL_AND_PIECEWISE / PIECEWISE ACLGraph for Kimi K3
+  - 原文：[BugFix][Model] Enable FULL_AND_PIECEWISE / PIECEWISE ACLGraph for Kimi K3
+  - 说明：["output"] vllm ascend/ops/kimi kda.py : - Register vllm::kimi kda forward with output (decorated with @eager break during capture , mutates args= , fake impl ) and vllm::kimi kda forward (returning variant with symbolic SymInt fake impl c
+
 #### 2026-12-02
 
-- [PR #24364](https://github.com/vllm-project/vllm-ascend/pull/24364) 进行中
-  - 中文：[Doc] Refresh Kimi K3.1 Pro 950DT deployment configurations
-  - 说明：The A5 (950DT Products) examples in Chapter 5 of the Kimi K3.1 Pro tutorial have drifted from the supplied 0.34 deployment scripts. - 对齐 the basic and 1M 预填充/解码 templates with the same reference 配置: maximum length 1048
-- [PR #24341](https://github.com/vllm-project/vllm-ascend/pull/24341) 进行中
-  - 中文：[Doc] Refresh Kimi K3.1 Pro A3 PD deployment
-  - 说明：更新 the Kimi K3.1 Pro A3 Ubuntu and openEuler examples to 夜间-releases-v0.34.0-a3 and 夜间-releases-v0.34.0-a3-openeuler . - Refresh the A3 non-pooled and pooled 预填充 and 解码 templates from the A3 reference configurations.
 - [Issue #24289](https://github.com/vllm-project/vllm-ascend/issues/24289) 进行中
   - 中文：[Bug] v0.30.0 中 Kimi K3 开启 DSpark 生成结构化 JSON 时偶发 HTTP 500
   - 原文：[Bug]: v0.30.0 中 Kimi K3 开启 DSpark 生成结构化 JSON 时偶发 HTTP 500
@@ -3953,6 +4016,9 @@
   - 中文：[Performance][HiSparse] Reuse Kimi KDA 解码 元数据 across KV 缓存 groups
   - 原文：[Performance][HiSparse] Reuse Kimi KDA decode metadata across KV cache groups
   - 说明：Depends on 23038. Review the single incremental commit. With HiSparse, Kimi K3.1 can have 69 KDA 缓存 groups. When preparing a full-graph 解码 step, the CPU rebuilds the same request 元数据 for groups with the same layout. This change
+- [PR #24174](https://github.com/vllm-project/vllm-ascend/pull/24174) 进行中
+  - 中文：[BugFix][KV Pool] Gate MemCache layerwise FULL graphs
+  - 说明：Refs 23463, 23873, and 24149. 23463 启用 MemCache layerwise transfer outside the captured model graph. The change exposed two correctness failures in Kimi-K3.1 PCP/DCP + SSM + pooled-缓存 deployments: TP1/PCP=DCP ranks could address the
 
 #### 2026-12-01
 
@@ -4024,13 +4090,12 @@
   - 中文：[Test] 添加 Kimi-K3 A3 双节点 PD 前 100 条准确率覆盖
   - 原文：[Test] Add Kimi-K3 A3 two-node PD First100 accuracy coverage
   - 说明：新增 夜间 精度 coverage for the 256-expert Kimi-K3 W4A8 model on two A3 nodes with 分离式预填充/解码. Run the first 100 GSM8K prompts at concurrency 60 for five serial rounds on the same service. - 新增 and register Kimi-K3-
-- [PR #23583](https://github.com/vllm-project/vllm-ascend/pull/23583) 进行中
-  - 中文：[Doc][Misc] 准备 v0.34.0rc1 版本
-  - 原文：[Doc][Misc] Prepare v0.34.0rc1 release
-  - 说明：Prepare v0.34.0rc1 release information on main , aligned with upstream vLLM v0.34.0. 新增 release notes for DeepSeek-V4.1-Flash and Kimi-K3.1-Pro , covering features, performance, dependencies, model deprecations, 配置 changes, docu
 
 #### 2026-11-27
 
+- [PR #23573](https://github.com/vllm-project/vllm-ascend/pull/23573) 进行中
+  - 中文：[Doc] Clarify 1P1D instance counts for Kimi K3.1 Pro on 950DT
+  - 说明：Clarify how the Kimi K3.1 Pro basic and 1M examples count 预填充 and 解码 instances on 950DT Products. The eight-node example is 1P1D. P0–P3 form one PP4 预填充 instance, and D0–D3 form one DP4 解码 instance. Each 解码 node runs one
 - [PR #21675](https://github.com/vllm-project/vllm-ascend/pull/21675) 已合并
   - 中文：[Feature] 支持 Kimi-K3.1 DFlash2 草稿模型的 MLA 注意力模式
   - 原文：[Feature] support MLA attention mode for Kimi-K3.1 DFlash2 draft models
@@ -4049,10 +4114,6 @@
   - 中文：[Feature][A3] 将 K3.1 DSpark MLA 与设备端平铺集成
   - 原文：[Feature][A3] Integrate K3.1 DSpark MLA with device-side tiling
   - 说明：Integrate the community A3 MLA provider for eligible Kimi K3.1 DSpark draft 解码. The draft prepares a schedule from device lengths with get 调度器 元数据 and passes it to flash attn with kvcache . If the provider or a 必填 entry
-- [PR #23511](https://github.com/vllm-project/vllm-ascend/pull/23511) 进行中
-  - 中文：[Doc] 在 Kimi K3.1 Pro 指南中说明预填充和解码实例数
-  - 原文：[Doc] Clarify Prefill and Decode instance counts in the Kimi K3.1 Pro guide
-  - 说明：The previous 4P4D shorthand could be read as four 预填充 instances and four 解码 instances. The basic, 1M, and pooled Kimi K3.1 Pro examples on Atlas 800I A3 and 950DT Products use one 预填充 instance across P0–P3 and one 解码 instanc
 - [PR #23424](https://github.com/vllm-project/vllm-ascend/pull/23424) 已合并
   - 中文：[Doc] MiniMax-M3 和 Kimi-K3 的文档层级 MMRS 资格矩阵
   - 原文：[Doc] Document layer-level MMRS eligibility matrix for MiniMax-M3 and Kimi-K3
@@ -4104,10 +4165,6 @@
 - [PR #23173](https://github.com/vllm-project/vllm-ascend/pull/23173) 进行中
   - 中文：[Refactor][Attention] Share GLM and Kimi KDA PCP execution
   - 说明：Share KDA PCP execution between GLM-5.3-Flash and Kimi K3.1 after the K3.1 integration ( 20878) and the GLM TP × PCP enablement ( 21510). - Share TP-major head sharding, replicated 检查点 loaders, and row-parallel output reduction. GLM'
-- [PR #23164](https://github.com/vllm-project/vllm-ascend/pull/23164) 草稿
-  - 中文：[Doc][Recipe] 新增 Kimi-K3.1-Pro 950DT PD presets
-  - 原文：[Doc][Recipe] Add Kimi-K3.1-Pro 950DT PD presets
-  - 说明：Adds a 950DT Recipes overlay for Kimi-K3.1-Pro with the ModelSlim W4A8 MXFP 检查点 and the kimi-k3.1-pro-a5 Ubuntu image. The 运行时 settings and context limit come from section 5.1 of the Kimi-K3.1-Pro tutorial. The eight-host externa
 - [Issue #23148](https://github.com/vllm-project/vllm-ascend/issues/23148) 进行中
   - 中文：[Bug]: A3上Kimi-K3 PD分离投机解码采信率低
 - [PR #21838](https://github.com/vllm-project/vllm-ascend/pull/21838) 已关闭
@@ -4212,10 +4269,6 @@
   - 中文：[Doc][Misc] 修复过时的文档链接
   - 原文：[Doc][Misc] Fix stale documentation links
   - 说明：This PR fixes five stale documentation links in the vllm-ascend repository: - benchmarks/README.md - docs/source/tutorials/models/Kimi-K3.1-Pro.md - docs/source/tutorials/models/Qwen3.5-397B-A17B.md - vllm ascend/ops/triton/docs/entropy ver
-- [PR #22444](https://github.com/vllm-project/vllm-ascend/pull/22444) 进行中
-  - 中文：[Doc] Refresh Kimi and Qwen 上下文并行 支持 tables
-  - 原文：[Doc] Refresh Kimi and Qwen context parallel support tables
-  - 说明：The CP tables omit Kimi-K3 PCP/DCP, Kimi-K3.1-Pro DCP and Qwen3.8-Flash-Next PCP. The model matrix also incorrectly marks Kimi-K3 PCP as unimplemented. - 新增 explicit KDA + MLA (Kimi-K3) PCP and A3/950DT DCP rows, alongside KDA + SFA (Kimi-
 
 #### 2026-11-18
 
@@ -4372,20 +4425,6 @@
   - 中文：[Bug] Kimi-K3 with DSpark on Ascend: seeded output changes with concurrency on the same DP rank
   - 原文：[Bug]: Kimi-K3 with DSpark on Ascend: seeded output changes with concurrency on the same DP rank
 
-#### 2026-11-09
-
-- [PR #21117](https://github.com/vllm-project/vllm-ascend/pull/21117) 已关闭
-  - 中文：[Test] 新增 native YAML 精度 case for pruned Kimi-K3 on A5
-  - 原文：[Test] Add native YAML accuracy case for pruned Kimi-K3 on A5
-  - 说明：Superseded by 21284, submitted from Task2 2 tcase main Kimi-K3 Experts256 A5 TCase with current main integrated. Historical discussion and 夜间 records are retained here. 新增 a native YAML-driven 精度 case for Kimi-K3 W4A8 MXFP/QuaRo
-
-#### 2026-11-06
-
-- [PR #21197](https://github.com/vllm-project/vllm-ascend/pull/21197) 已合并
-  - 中文：[Test][Feature] 新增 夜间 test 配置 for Kimi-K3-W4A8-A3-1M-PD model
-  - 原文：[Test][Feature] Add nightly test configuration for Kimi-K3-W4A8-A3-1M-PD model
-  - 说明：This pull request adds a new end-to-end test 配置 file for the Kimi-K3-W4A8-A3-1M-PD model, setting up an 8-node 分离式预填充 路由 environment. No. This is a test configura
-
 ### Kimi K2
 
 #### 2026-12-02
@@ -4393,7 +4432,7 @@
 - [PR #24210](https://github.com/vllm-project/vllm-ascend/pull/24210) 进行中
   - 中文：[Feature] Use MLA PrologV3 for sharded PCP 解码 and keep 预填充 native
   - 原文：[Feature] Use MLA PrologV3 for sharded PCP decode and keep prefill native
-  - 说明：On Ascend 950, the MLA 预填充 注意力 内核 consumes a 128-dimensional unabsorbed query for Kimi-K2.6, while PrologV3 returns a 512-dimensional absorbed query. The 解码 注意力 内核 can consume the latter directly. This change kee
+  - 说明：Kimi-K2.6's native MLA 预填充 path consumes a 128-dimensional unabsorbed query, while PrologV3 returns a 512-dimensional absorbed query. The 解码 注意力 内核 can consume the latter directly. This change keeps pure 预填充 on the exi
 
 #### 2026-12-01
 
@@ -4512,20 +4551,6 @@
   - 原文：Nightly Daily test failure on 2026-10-15 12:00 - please check
   - 说明：The 夜间 Daily test for vllm-ascend reported failures at 12:00 on 2026-10-15. Failed on: a3-2 card-(part 5-5), Kimi-K2.6-w4a8-A3, MiniMax-M3-BF16-A3 Failed 测试用例: - test hccl 权重 transfer transaction — AssertionError: qwen3.5-35b
 
-#### 2026-11-09
-
-- [PR #20649](https://github.com/vllm-project/vllm-ascend/pull/20649) 已合并
-  - 中文：[releases/v0.30.0][Doc][Misc] Backport Kimi-K2.6 deployment and 精度 更新
-  - 原文：[releases/v0.30.0][Doc][Misc] Backport Kimi-K2.6 deployment and accuracy updates
-  - 说明：Backport 20464 to releases/v0.30.0 (the main PR is currently open). Cherry-picked commits: 6e75827c5 , 13a5d9361 , b7f7e9c1a , and 387f47373 with source references retained. All four documentation commits cherry-picked cleanly; the existing
-
-#### 2026-11-08
-
-- [PR #20795](https://github.com/vllm-project/vllm-ascend/pull/20795) 已关闭
-  - 中文：[Docs] 新增 Kimi-K2.6 Ascend W4A8 deployment recipe
-  - 原文：[Docs] Add Kimi-K2.6 Ascend W4A8 deployment recipe
-  - 说明：Superseded by 21280, submitted from Task1 1 doc Kimi-K2.6 recipe 更新 with the same recipe contents and current main integrated. 迁移 and 更新 the Kimi-K2.6 Ascend recipe in recipes/overlays/moonshotai/Kimi-K2.6.yaml , following the
-
 ## MiniMax
 
 ### MiniMax-M2.7
@@ -4615,13 +4640,6 @@
   - 原文：[Feature][Attention][Kernel] Support Gemma4 inference on Ascend
   - 说明：[Feature][Attention][Kernel] 支持 Gemma4 large-head and KV-sharing inference on Ascend What This PR Does This PR fixes Gemma4 inference failures on vLLM-Ascend without changing vLLM core. Main changes: - 新增 Ascend 注意力 fallback for
 
-#### 2026-11-06
-
-- [PR #21169](https://github.com/vllm-project/vllm-ascend/pull/21169) 草稿
-  - 中文：[Attention][Feature] Gemma4 512-dim 注意力: B1 paged verify, FULL cudagraph and FIA TND
-  - 原文：[Attention][Feature] Gemma4 512-dim attention: B1 paged verify,    FULL cudagraph and FIA TND
-  - 说明：ops transformer fia tnd hdim512 d3235e3.patch ops-transformer FIA TND + headDim=512 补丁使用说明 （2026-11-06，适用 CANN 9.2.0 / ascend910b） 目标读者：需要在另一套环境里复现「FusedInferAttentionScore（FIA）支持 TND 布局 + head dim=512」的 agent 或工程师。 本文是自包含操作手册：取源码 → 打补丁 → 编
-
 ## Step
 
 ### Step3
@@ -4669,6 +4687,12 @@
 
 ### InternVL
 
+#### 2026-12-03
+
+- [Issue #2064](https://github.com/vllm-project/vllm-ascend/issues/2064) 已关闭
+  - 中文：[Bug] OpenGVLab/InternVL3-9B failed to start in graph and eager 模式
+  - 原文：[Bug]: OpenGVLab/InternVL3-9B failed to start in graph and eager mode
+
 #### 2026-12-02
 
 - [PR #22803](https://github.com/vllm-project/vllm-ascend/pull/22803) 已合并
@@ -4691,14 +4715,78 @@
 
 #### 2026-12-03
 
-- [Issue #24376](https://github.com/vllm-project/vllm-ascend/issues/24376) 进行中
-  - 中文：[Bug] 运行时 Guard bypasses fault recovery for asynchronous sampling output
-  - 原文：[Bug]: Runtime Guard bypasses fault recovery for asynchronous sampling output
-  - 说明：With Model Runner V2, async scheduling, and --启用-fault-tolerance , a device error surfaced by the async copy event should mark the worker faulted and reset its device. When 运行时 Guard's sample hooks wrap the result on the output rank
-- [PR #16145](https://github.com/vllm-project/vllm-ascend/pull/16145) 已合并
-  - 中文：[Feature] 新增 fault tolerance with retry and MC2 scale-down on Ascend NPU
-  - 原文：[Feature] Add fault tolerance with retry and MC2 scale-down on Ascend NPU
-  - 说明：In DP+EP (Data Parallelism + Expert Parallelism) MoE deployments, a dead DP rank makes the EP all2all on surviving ranks block indefinitely, hanging the whole cluster. Upstream vLLM introduced a fault-tolerance framework (vllm-project/vllm
+- [PR #23401](https://github.com/vllm-project/vllm-ascend/pull/23401) 已合并
+  - 中文：[Performance] Unify GDN preparation with adaptive row tiling
+  - 说明：Warmup descriptor registration cleanup The layout eligibility check and final projection descriptor construction now live directly in AscendGDNAttentionMetadataBuilder. init , beside register gdn prepare warmup . The standalone gdn prepare
+- [PR #24311](https://github.com/vllm-project/vllm-ascend/pull/24311) 已合并
+  - 中文：[BugFix][RFork] 修复 MLA 权重 transfer with strided projections
+  - 原文：[BugFix][RFork] Fix MLA weight transfer with strided projections
+  - 说明：MLA post-load processing can leave the layer's W UV and W UK T as strided views into kv b proj . For example, RFork rejected a W UV of shape (4, 512, 128) and stride (131072, 1, 512) , then fell back to the default loader. The RFork loader
+- [PR #24445](https://github.com/vllm-project/vllm-ascend/pull/24445) 已合并
+  - 中文：[BugFix][xlite] Stop using kv_cache_compat LegacyMambaSpec
+  - 说明：After the main2main 更新 ( 23156), vLLM exposes native KVCacheGroup and MambaSpec APIs ( distinct specs , manager 配置.params ) instead of the legacy single KV 缓存 spec . The xlite hybrid path still used KV 缓存 compat.LegacyMambaSpe
+- [Issue #24489](https://github.com/vllm-project/vllm-ascend/issues/24489) 进行中
+  - 中文：[Bug] Step-3.7-Flash W8A8 MXFP8 MTP startup failure on A5 (v0.34.0rc1)
+  - 原文：[Bug]: Step-3.7-Flash W8A8 MXFP8 MTP startup failure on A5 (v0.34.0rc1)
+  - 说明：Step-3.7-Flash W8A8 MXFP8 + MTP ( Eco-Tech/Step-3.7-Flash-w8a8-mxfp8 ) still has startup problems when directly running on v0.34.0rc1 on Ascend A5. The supporting 夜间-A5 job fails during engine initialization and never reaches a healthy
+- [Issue #24487](https://github.com/vllm-project/vllm-ascend/issues/24487) 进行中
+  - 中文：[Bug] QLI candidate source emits invalid block IDs on 36-core Ascend 950DT, causing QSLI VEC UB 341 (507015)
+  - 原文：[Bug]: QLI candidate source emits invalid block IDs on 36-core Ascend 950DT, causing QSLI VEC UB 341 (507015)
+  - 说明：QLI leaves candidate rows unwritten on 36-core Ascend 950DT because four scratch tensor views are hard-coded to 64 slots , while allocation and scheduling 支持 72 slots. This reproduces in eager 模式. Stale positive candidate IDs can sub
+- [Issue #24476](https://github.com/vllm-project/vllm-ascend/issues/24476) 进行中
+  - 中文：[RFC] KV 缓存 Pool Roadmap — Layerwise PD and 共享 D2RH Pool
+  - 原文：[RFC]: KV Cache Pool Roadmap — Layerwise PD and Shared D2RH Pool
+  - 说明：Motivation. KV 缓存 池化 and PD disaggregation already have layerwise paths in vLLM Ascend, but they still use separate KV handoff and 缓存 lifecycles. The current D2RH connector stages KV in a selected 解码 instance's local Host mem
+- [Issue #15052](https://github.com/vllm-project/vllm-ascend/issues/15052) 已关闭
+  - 中文：[Feature] model-支持 GLM-5.3-Flash
+  - 原文：[Feature]: model-support GLM-5.3-Flash
+  - 说明：支持 Alternatives No response Additional context No response
+- [Issue #24463](https://github.com/vllm-project/vllm-ascend/issues/24463) 进行中
+  - 中文：[RFC] Batch static 内核 compilation across capture shapes and local workers
+  - 原文：[RFC]: Batch static kernel compilation across capture shapes and local workers
+  - 说明：Motivation. Static 内核 preparation can contribute substantially to startup latency when a model captures many shapes. Preparing 内核 separately for each shape divides compilation work into small rounds and can repeat compiler startup,
+- [PR #23661](https://github.com/vllm-project/vllm-ascend/pull/23661) 已合并
+  - 中文：[Refactor][BugFix] Use upstream hook for routed-experts capture
+  - 说明：Supersedes closed 20765 now that vllm-project/vllm 64689 has merged. AscendMoERunner provides the upstream 恢复 routed experts rows(topk ids, ctx) hook. Upstream continues to own capture() , buffer writes, microbatch offsets, snapshots a
+- [PR #24369](https://github.com/vllm-project/vllm-ascend/pull/24369) 已合并
+  - 中文：[v0.34.0][Doc][Misc] Prepare v0.34.0rc1 release
+  - 说明：Prepare v0.34.0rc1 release information on releases/v0.34.0 (synced from 23583), aligned with upstream vLLM v0.34.0. - 新增 v0.34.0rc1 release notes for DeepSeek-V4.1-Flash and Kimi-K3.1-Pro in docs/source/user guide/release notes.md , coveri
+- [PR #23836](https://github.com/vllm-project/vllm-ascend/pull/23836) 已合并
+  - 中文：[BugFix] 重命名 sparse_flash_mla to sparse_flash_mla_vllm
+  - 原文：[BugFix] Rename sparse_flash_mla to sparse_flash_mla_vllm
+  - 说明：重命名 the bundled 稀疏 Flash MLA CANN operator to 稀疏 flash mla vllm / SparseFlashMlaVllm on main so its ACLNN symbols do not collide with CANN's implementation. 更新 the host and 内核 registrations, package selection, adapter dis
+- [PR #24388](https://github.com/vllm-project/vllm-ascend/pull/24388) 已合并
+  - 中文：[Revert][BugFix][SpecDecode] Revert " Fail fast on defective QuaRot target 权重 missing the rotation map" (#24023)
+  - 原文：[Revert] Revert "[BugFix][SpecDecode] Fail fast on defective QuaRot target weights missing the rotation map" (#24023)
+  - 说明：Revert of PR 24023 (merged onto main ). Original PR: 24023 Original author: @lcz479 合并 commit: 43fd43d18185e4b503c0081f83a33b02e80874af --- This PR has two commits: the first reverts 23439; the second re-applies a gated fail-fast on the
+- [PR #24094](https://github.com/vllm-project/vllm-ascend/pull/24094) 已合并
+  - 中文：feat: squash frozen 0.32 release with minimal replay compatibility
+  - 说明：Integrate the 62 release commits after content base 21609b11e through 59ac83a4ba1b483dc8b3db2d10ec7ba3141cded4 (2026-11-30 19:18:53 +0800). Keep one commit directly above rfc/vllm cann 75a4bb73e. Preserve the RFC's MXFP compatibility module
+- [PR #24131](https://github.com/vllm-project/vllm-ascend/pull/24131) 已合并
+  - 中文：[BugFix][v0.34.0] Use MAPPED-only host UVA registration for Engram and PLE
+  - 说明：Port the host-UVA registration 修复 from 23529 to releases/v0.34.0 . The main-branch PR is still open; this is its release-branch counterpart. Engram and PLE CPU 卸载 can fail at startup with aclrtHostRegisterV2 error 107000 on affected n
+- [PR #22054](https://github.com/vllm-project/vllm-ascend/pull/22054) 已合并
+  - 中文：[Feature][Observability] 新增 序列 parallel padding and MoE comm selection metrics
+  - 原文：[Feature][Observability] Add sequence parallel padding and MoE comm selection metrics
+  - 说明：Adds two detail metrics that explain MoE forward cost on ModelRunner V2: - parallel:sp padding ratio - allocated tokens over real tokens in sp padding mask , i.e. how much 序列-parallel padding each model forward pays for. - parallel:mo
+- [Issue #24386](https://github.com/vllm-project/vllm-ascend/issues/24386) 进行中
+  - 中文：[RFC] 对齐 MRV2 initialization and ReplaySSM page trackers with vLLM #65510
+  - 原文：[RFC]: Align MRV2 initialization and ReplaySSM page trackers with vLLM #65510
+  - 说明：Motivation. Track the Ascend main-to-main compatibility changes 必填 by vLLM 65510, which moves ReplaySSM ring trackers into each Mamba page and reorders the Mamba2 rings. Parent tracking RFC is 19120. Broader Mamba2 ReplaySSM feature w
+- [Issue #24382](https://github.com/vllm-project/vllm-ascend/issues/24382) 已关闭
+  - 中文：.
+- [Issue #24383](https://github.com/vllm-project/vllm-ascend/issues/24383) 进行中
+  - 中文：[RFC] Preserve target-only tokens in Ascend narrow-draft rejection sampling
+  - 原文：[RFC]: Preserve target-only tokens in Ascend narrow-draft rejection sampling
+  - 说明：Motivation. Adapt upstream vLLM 61152 so Ascend verification and resampling preserve target-only tokens when draft logits have a narrower vocabulary. Parent tracking RFC is 19120. At Ascend main 18a3175db5d543ae4a9095ecbc8c8dde4e49d64b with
+- [PR #23541](https://github.com/vllm-project/vllm-ascend/pull/23541) 已合并
+  - 中文：[Refactor]：移除多余的DCP等级映射和月饼V2版本检查
+  - 原文：[Refactor]: Remove redundant DCP rank maps and the Mooncake V2 version check
+  - 说明：This PR depends on 23156 . Both vLLM v0.34.0 and the 更新 main pin order each DCP group by ascending global rank, matching the order of HCCL AllGather output. MLA and SFA can therefore use the DCP rank directly to locate gathered KV bloc
+- [PR #24337](https://github.com/vllm-project/vllm-ascend/pull/24337) 已合并
+  - 中文：[BugFix][KVTransfer] 恢复 共享 registration and prepare staging within SFA
+  - 原文：[BugFix][KVTransfer] Restore shared registration and prepare staging within SFA
+  - 说明：修复 the ordinary MooncakeConnectorV2/AscendStore startup 回退 from 19212 while preserving SFA KV 卸载 and its initialization-time staging registration. The 共享 GlobalTE.register buffer() method is 恢复 to its pre- 19212 firs
 
 #### 2026-12-02
 
@@ -4723,6 +4811,10 @@
   - 中文：[BugFix][MoE] Guard W8A8/W4A8 共享-expert SwiGLU fusion on unaligned TP widths
   - 原文：[BugFix][MoE] Guard W8A8/W4A8 shared-expert SwiGLU fusion on unaligned TP widths
   - 说明：服务 W8A8/W4A8 MoE models on Ascend A2/A3 crashes during warmup when the TP-sharded 共享-expert gate up width ( 2 moe intermediate size / tp ) is not a multiple of 64 (or < 128 ). For example, GLM-4.6V W8A8 ( moe intermediate size = 14
+- [PR #24226](https://github.com/vllm-project/vllm-ascend/pull/24226) 已合并
+  - 中文：[BugFix] 恢复 AISBench benchmark summaries in 夜间 console logs
+  - 原文：[BugFix] Restore AISBench benchmark summaries in nightly console logs
+  - 说明：After 22904, AisbenchRunner. wait for task() reads the complete per-run log but prints only the result-path marker. 夜间 console output therefore omits AISBench progress messages and 精度/performance summaries even though they remain
 - [PR #24023](https://github.com/vllm-project/vllm-ascend/pull/24023) 已合并
   - 中文：[BugFix][SpecDecode] Fail fast on defective QuaRot target 权重 missing the rotation map
   - 原文：[BugFix][SpecDecode] Fail fast on defective QuaRot target weights missing the rotation map
@@ -4773,10 +4865,6 @@
   - 中文：[Feature] 新增 dskv4 索引器 mxfp4
   - 原文：[Feature] add dskv4 indexer mxfp4
   - 说明：[] 清单 Testing - Boundary / edge-case coverage : I reviewed whether this change involves boundary conditions (e.g. empty input, single/zero element, min/max values, off-by-one, seque
-- [Issue #24277](https://github.com/vllm-project/vllm-ascend/issues/24277) 进行中
-  - 中文：[RFC] Refactor MRV2 投机解码 around device-side tiling
-  - 原文：[RFC]: Refactor MRV2 speculative decoding around device-side tiling
-  - 说明：Motivation. Device-side tiling is already available for selected GQA and MLA draft paths. MRV2 still carries Ascend-specific multi-step 解码 control flow, 每步 CPU 元数据, and graph replay 更新 that were 新增 for host-side tilin
 
 #### 2026-12-01
 
@@ -5079,10 +5167,6 @@
   - 中文：[BugFix][SpecDecode][v0.32.0rc] 处理宽 GDN 验证窗口
   - 原文：[BugFix][SpecDecode][v0.32.0rc] Handle wide GDN verification windows
   - 说明：Fixes garbled output and 0% 投机 acceptance on releases/v0.32.0rc when Gated Delta Net (GDN) 投机 verification uses wide verification windows ( 8 slots, e.g., num 投机 tokens = 7 or 8 on Qwen3.6-35B-A3B + DSpark): - vll
-- [PR #23541](https://github.com/vllm-project/vllm-ascend/pull/23541) 进行中
-  - 中文：[Refactor]：移除多余的DCP等级映射和月饼V2版本检查
-  - 原文：[Refactor]: Remove redundant DCP rank maps and the Mooncake V2 version check
-  - 说明：This PR depends on 22176. Both vLLM v0.34.0 and the 更新 main pin order each DCP group by ascending global rank, matching the order of HCCL AllGather output. MLA and SFA can therefore use the DCP rank directly to locate gathered KV block
 - [Issue #23532](https://github.com/vllm-project/vllm-ascend/issues/23532) 进行中
   - 中文：[Bug]：当设置 ACL_HOST_REG_PINNED 时，Engram cpu_offload 在 A2 (910B3) 上失败，aclrtHostRegisterV2 rc=107000
   - 原文：[Bug]: Engram cpu_offload fails on A2 (910B3) with aclrtHostRegisterV2 rc=107000 when ACL_HOST_REG_PINNED is set
@@ -5120,6 +5204,9 @@
   - 说明：What changes Extend 20926 with direct P/D Pull from ordinary 预填充 KV into HiSparse on 解码. Set transfer backend=memfabric in MooncakeConnectorV2 to select the native MemFabric TransferEngine. 解码 pulls MLA main KV directly into its
 - [Issue #23512](https://github.com/vllm-project/vllm-ascend/issues/23512) 进行中
   - 中文：[Bug]: OS兼容性问题汇总
+- [Issue #15983](https://github.com/vllm-project/vllm-ascend/issues/15983) 已关闭
+  - 中文：[Bug]：vLLM-Ascend v0.26.0 版本下采集性能分析时出现服务崩溃的问题
+  - 原文：[Bug]: vLLM-Ascend v0.26.0版本下采集profile出现服务崩溃的问题
 
 #### 2026-11-26
 
@@ -6178,102 +6265,3 @@
   - 中文：[Ops][BugFix] Derive rotary_mode from is_neox_style in AscendMRotaryEmbedding
   - 原文：[Ops][BugFix]Derive rotary_mode from is_neox_style in AscendMRotaryEmbedding
   - 说明：Fixes silently-wrong output for GPT-J style mRoPE models (e.g. GLM-OCR) on Ascend. AscendMRotaryEmbedding.forward oot hardcodes rotary mode="half". npu mrope interprets rotary mode as the Q/K pairing scheme: - "half" → GPT-NeoX chunk-half p
-
-#### 2026-11-06
-
-- [PR #21221](https://github.com/vllm-project/vllm-ascend/pull/21221) 已合并
-  - 中文：[releases/v0.32.0rc][BugFix] 更新 FLA NPU wheel download to v26.9.1-release
-  - 原文：[releases/v0.32.0rc][BugFix]: Update FLA NPU wheel download to v26.9.1-release
-  - 说明：The v26.9.1-beta2 GitHub release no longer publishes the FLA NPU wheels, so jobs downloading them now fail with 'curl: (22) ... 404' and exit before tests start. The wheels were re-uploaded under v26.9.1-release with new file names (26.9.1,
-- [PR #18359](https://github.com/vllm-project/vllm-ascend/pull/18359) 已合并
-  - 中文：[Refactor][KV Cache] Adapt Ascend KV 缓存 planning to upstream KVCacheConfigBuilder
-  - 原文：[Refactor][KV Cache] Adapt Ascend KV cache planning to upstream KVCacheConfigBuilder
-  - 说明：Upstream vLLM 53558 introduced a pluggable KVCacheConfigBuilder and moved the KV-缓存 planning helpers into vllm.v1.core.KV 缓存 planning (moved again by 61183). Ascend's KV-缓存 planning was implemented as a module-level monkey patch th
-- [PR #21098](https://github.com/vllm-project/vllm-ascend/pull/21098) 已合并
-  - 中文：[BugFix][v0.32.0rc] Bound SHM notification mailbox growth
-  - 说明：Backport 19140 to releases/v0.32.0rc without functional changes. During sustained SHM fast-path reads, SpinCondition.record read() 更新 the busy-loop timestamp but does not service the notification socket. Workers continue sending notifi
-- [PR #20248](https://github.com/vllm-project/vllm-ascend/pull/20248) 已合并
-  - 中文：[Performance] Inherit native MoE 共享专家 addition
-  - 原文：[Performance] Inherit native MoE shared expert addition
-  - 说明：移除 the Ascend copy of MoERunner.forward so 共享/routed expert outputs use upstream's native tensor addition. The current override duplicates the upstream control flow to replace one tensor-pair addition with torch. foreach 新增 ; setti
-- [PR #21123](https://github.com/vllm-project/vllm-ascend/pull/21123) 已合并
-  - 中文：[BugFix][MRV2][PCP] Preserve draft request capacity in startup profiling
-  - 说明：Follow the small profile-control approach of 18311/ 18270 after 19801: compute a PCP profile budget in profile run() , temporarily expose that budget to the upstream profile run() , and 恢复 the original max num tokens in finally . For n
-- [PR #20312](https://github.com/vllm-project/vllm-ascend/pull/20312) 已合并
-  - 中文：[Performance][MRV2] 优化 Ascend grammar bitmask scheduling
-  - 原文：[Performance][MRV2] Optimize Ascend grammar bitmask scheduling
-  - 说明：B Candidate Duration (s) Output 吞吐 (tok/s) TPOT Mean (ms) E2EL Mean (ms) ---: --- ---: ---: ---: ---: 32 Original 57.55 → 50.96 (-11.46%) 397.40 → 448.80 (+12.94%) 73.47 → 64.19 (-12.63%) 7180.36 → 6358.34 (-11.45%) 64 Original 66.3
-- [PR #20645](https://github.com/vllm-project/vllm-ascend/pull/20645) 已合并
-  - 中文：[BugFix][KVOffload] 卸载 only 前缀-cacheable KV 缓存 groups
-  - 原文：[BugFix][KVOffload] Offload only prefix-cacheable KV cache groups
-  - 说明：AscendOffloadingConnectorWorker.register kv caches() builds CanonicalKVCaches.group data refs by iterating over every entry of KV 缓存 配置.KV 缓存 groups , while the 调度器 only emits GPULoadStoreSpec.group sizes / block indices for
-- [PR #21133](https://github.com/vllm-project/vllm-ascend/pull/21133) 已合并
-  - 中文：[BugFix][Model] 修复 A5 BF16 GBSA softmax 精度
-  - 原文：[BugFix][Model] Fix A5 BF16 GBSA softmax precision
-  - 说明：After 18426, MiniMax-M3 BF16 GBSA requests softmax 精度=0 . The A5 CANN 9.2.1 GBSA 元数据 operator rejects this with softmax 精度 only supports 1 , so BF16 预填充/解码 cannot run through GBSA in that environment. Select BF16
-- [PR #21068](https://github.com/vllm-project/vllm-ascend/pull/21068) 已合并
-  - 中文：[Refactor] Separate AscendStore worker modes
-  - 说明：Extract 共享 AscendStore worker setup, 缓存 registration, lookup, and lifecycle handling into BaseKVPoolWorker . Keep blockwise transfer and TP-mismatch operations in KVPoolWorker , and layerwise transfer and DSpark draft-缓存 registrat
-- [PR #19871](https://github.com/vllm-project/vllm-ascend/pull/19871) 已合并
-  - 中文：[BugFix] Integrate KDA state-copy with 共享 Triton warmup
-  - 原文：[BugFix] Integrate KDA state-copy with shared Triton warmup
-  - 说明：Integrate prepared KDA state-copy launchers with the current Ascend Triton JIT warmup framework. Both model runners register 元数据-only compile keys after 缓存 binding, and the worker invokes 共享 内核 warmup before model dummy runs
-- [Issue #21171](https://github.com/vllm-project/vllm-ascend/issues/21171) 进行中
-  - 中文：[Feature] 支持 池化 Model Full Graph Capture
-  - 原文：[Feature]: Support Pooling Model Full Graph Capture
-  - 说明：Feature Proposal 启用 full graph (CUDAGraph/TorchGraph) capture for models with 池化 layers on Ascend NPU. Previously, forcing full 图模式 on 池化 models resulted in error 507011 during replay. This PR resolves the underlying is
-- [PR #20910](https://github.com/vllm-project/vllm-ascend/pull/20910) 已合并
-  - 中文：[BugFix] Reuse upstream MLA context packing and workspace sizing
-  - 说明：MLA chunked 预填充 currently divides workspace equally among requests with cached context. When the per-request share is smaller than one 缓存 block, rounding it down produces a zero-sized chunk. Requiring workspace to scale with max num
-- [PR #21048](https://github.com/vllm-project/vllm-ascend/pull/21048) 已合并
-  - 中文：[BugFix] Rebind MiniMax vision aliases to the 16-token mRoPE wrapper
-  - 说明：Follow up 20445 on releases/v0.32.0rc. A preloaded Ascend MiniMax-M3 shadow vision module can retain the upstream 32-token vit mrope setup wrapper after worker patch initialization. Rebind both known vision module aliases to the existing As
-- [PR #21147](https://github.com/vllm-project/vllm-ascend/pull/21147) 已合并
-  - 中文：[Cherry-pick][releases/v0.32.0rc][Doc] 新增 MiniMax-M3.1-Flash MMMU PRO 精度 results (from #21132)
-  - 原文：[Cherry-pick][releases/v0.32.0rc][Doc] Add MiniMax-M3.1-Flash MMMU PRO accuracy results (from #21132)
-  - 说明：Cherry-pick of PR 21132 onto releases/v0.32.0rc . Original PR: 21132 Original author: @U1stRsouland --- 新增 the supplied MMMU PRO 精度 results to the MiniMax-M3.1-Flash evaluation table so users can reproduce the corresponding evaluatio
-- [Issue #21157](https://github.com/vllm-project/vllm-ascend/issues/21157) 进行中
-  - 中文：[Bug] Native FP8 检查点 silently run as BF16 on A2/A3, which have no FP8 matmul
-  - 原文：[Bug]: Native FP8 checkpoints silently run as BF16 on A2/A3, which have no FP8 matmul
-  - 说明：Your current environment 🐛 Describe the bug vllm ascend/量化/methods/w8a8/fp8 block.py serves native block-wise FP8 检查点 ( "quant method": "fp8" plus a 权重 block size ). Only Ascend 950 has an FP8 execution path for them,
-- [Issue #21156](https://github.com/vllm-project/vllm-ascend/issues/21156) 进行中
-  - 中文：夜间 Daily test failure on 2026-11-06 08:00 - please check
-  - 原文：Nightly Daily test failure on 2026-11-06 08:00 - please check
-  - 说明：The 夜间 Daily test for vllm-ascend reported failures at 08:00 on 2026-11-06. Failed on: a3-2 card-(part 1-5), a2-1 card-(part 6-7), a3-2 card-(part 4-5) Failed 测试用例: - test qwen36 dspark adaptive gdn full to zero graph replay — Fa
-- [PR #21125](https://github.com/vllm-project/vllm-ascend/pull/21125) 已合并
-  - 中文：[v0.30.0][Doc] Translated Doc files 2026-11-06
-  - 说明：Auto-Translation Summary Translated 2 file(s): - <code /home/runner/ work/vllm-ascend/vllm-ascend/docs/source/locale/zh CN/LC MESSAGES/developer guide/evaluation/index.po</code - <code /home/runner/ work/vllm-ascend/vllm-ascend/docs/source/
-- [PR #20771](https://github.com/vllm-project/vllm-ascend/pull/20771) 已合并
-  - 中文：[Cherry-pick][releases/v0.32.0rc][Doc] 移除 obsolete mooncake LD_LIBRARY_PATH in AscendStore KV 缓存 pool guide (from #20647)
-  - 原文：[Cherry-pick][releases/v0.32.0rc][Doc] Remove obsolete mooncake LD_LIBRARY_PATH in AscendStore KV cache pool guide (from #20647)
-  - 说明：Cherry-pick of PR 20647 onto releases/v0.32.0rc . Original PR: 20647 Original author: @LeiW777 --- The AscendStore KV 缓存 pool guide asks users to export LD LIBRARY PATH pointing to the mooncake package directory (e.g. /usr/local/Ascend/a
-- [PR #20991](https://github.com/vllm-project/vllm-ascend/pull/20991) 已合并
-  - 中文：[BugFix][AscendStore] Skip empty PP-local 缓存 groups
-  - 原文：[BugFix][AscendStore] Skip empty PP-local cache groups
-  - 说明：Summary 修复 AscendStore producer writes for pipeline-parallel hybrid-缓存 models when a 缓存 group has no local descriptor on the current PP rank. Problem With PP 启用 together with the AscendStore memcache backend, hybrid-缓存 groups
-- [Issue #21134](https://github.com/vllm-project/vllm-ascend/issues/21134) 进行中
-  - 中文：[Bug] vllm 0.26.0+vllm_ascend 0.19.1rc2.dev 跑 MinerU2.5-Pro-2605-1.2B，结果一直输出不对？
-  - 原文：[Bug]: vllm 0.26.0+vllm_ascend 0.19.1rc2.dev 跑 MinerU2.5-Pro-2605-1.2B ，结果一直输出不对？
-
-#### 2026-11-05
-
-- [Issue #21118](https://github.com/vllm-project/vllm-ascend/issues/21118) 进行中
-  - 中文：[RFC] Expand Breakable ACLGraph coverage on Ascend
-  - 原文：[RFC]: Expand Breakable ACLGraph coverage on Ascend
-  - 说明：Start with the parent RFC's model combinations and check how each feature 更新 state and passes buffers between segments. Area Coverage and adaptation --- --- MTP and DSpark Exercise graph and eager drafts, multiple draft steps, accepted
-- [PR #21059](https://github.com/vllm-project/vllm-ascend/pull/21059) 已合并
-  - 中文：[Feature][KV Pool][v0.32.0rc] 支持 GLM RecoverSSM 前缀 reuse with PCP
-  - 原文：[Feature][KV Pool][v0.32.0rc] Support GLM RecoverSSM prefix reuse with PCP
-  - 说明：Backport 20835 to releases/v0.32.0rc , based on 0bd823c53 . 启用 GLM-5.3-Flash RecoverSSM to reuse aligned 预填充 检查点 through AscendStore and make KDA 池化 follow the model's actual state partitions under PCP. - Export persist
-- [PR #21061](https://github.com/vllm-project/vllm-ascend/pull/21061) 已合并
-  - 中文：[BugFix][v0.32.0] 修复 注意力 selection for Minimax-M3 with eagle3 in A3
-  - 原文：[BugFix][v0.32.0] Fix attention selection for Minimax-M3 with eagle3 in A3
-  - 说明：[] 修复 注意力 selection for Minimax-M3 with eagle3 in A3, which shouldn't be fa3. No --- 清单 Testing - Boundary / edge-case coverage : I reviewed whether this change involves boundary
-- [PR #21104](https://github.com/vllm-project/vllm-ascend/pull/21104) 已合并
-  - 中文：[Refactor][Cherry-pick][releases/v0.32.0rc][Ops] 优化 Ascend PLE short conv with SD layout and spec 内核 (from #21058)
-  - 原文：[Refactor][Cherry-pick][releases/v0.32.0rc][Ops] Optimize Ascend PLE short conv with SD layout and spec kernel (from #21058)
-  - 说明：Cherry-pick of 21058 to releases/v0.32.0rc . Sync the Ascend PLE short-convolution 优化 (SD layout end-to-end + 投机/MTP Triton 内核) to the v0.32.0 release branch. The upstream vLLM repository is not modified; numerical re
-- [Issue #21115](https://github.com/vllm-project/vllm-ascend/issues/21115) 进行中
-  - 中文：[RFC] 迁移 compiler fusions to explicit model calls on Ascend
-  - 原文：[RFC]: Migrate compiler fusions to explicit model calls on Ascend
-  - 说明：Motivation. Ascend uses compiler passes to recognize operator patterns and replace them with 融合 内核. As model-level compilation is 移除, model code must call those 内核 explicitly. Upstream RFC 43224 proposes this migration wit
