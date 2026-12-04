@@ -1,0 +1,327 @@
+{
+  "day": "2026-12-05",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "glm-5",
+      "name": "GLM-5",
+      "family": "GLM",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 24703,
+          "title": "[Bug]: GLM-5.3 outputs gibberish (\"eeee...\") during single-token decode (T=1, MTP=0) when enable_flashcomm1=true",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/24703",
+          "author": "lumen183",
+          "labels": [
+            "bug",
+            "glm5",
+            "advanced-features",
+            "mtp/speculative-decode",
+            "llm-model",
+            "architecture-features",
+            "flashcomm"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-04T17:57:10Z",
+          "updatedAt": "2026-12-04T17:57:28Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "",
+          "modelIds": [
+            "glm-5"
+          ],
+          "action": "opened",
+          "score": 8,
+          "titleZh": "[Bug] GLM-5.3 outputs gibberish (\"eeee...\") during single-token 解码 (T=1, MTP=0) when enable_flashcomm1=true",
+          "excerptZh": ""
+        },
+        {
+          "kind": "pr",
+          "number": 24704,
+          "title": "[BugFix] Track sequence-parallel layout explicitly in GLM5.3(DeepSeekV2Model) forward to fix T=1 decode corruption",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24704",
+          "author": "lumen183",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-04T18:13:01Z",
+          "updatedAt": "2026-12-04T18:16:56Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Problem. With FlashComm1 / MoE sequence parallelism enabled ( TP 1, PP == 1 ) on DeepseekV2Model (affecting GLM-5.x, DeepSeek-V3/R1, and DeepSeek-V2), both upstream DeepseekV2DecoderLayer.forward and vllm ascend/patch/worker/patch deepseek ",
+          "modelIds": [
+            "ds-v3",
+            "glm-5"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[BugFix] Track 序列-parallel layout explicitly in GLM5.3(DeepSeekV2Model) forward to 修复 T=1 解码 corruption",
+          "excerptZh": "Problem. With FlashComm1 / MoE 序列 parallelism 启用 ( TP 1, PP == 1 ) on DeepseekV2Model (affecting GLM-5.x, DeepSeek-V3/R1, and DeepSeek-V2), both upstream DeepseekV2DecoderLayer.forward and vllm ascend/patch/worker/patch deepseek"
+        },
+        {
+          "kind": "pr",
+          "number": 22691,
+          "title": "[Refactor][Model] Share GLM5Next last-stage target embedding with MTP",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22691",
+          "author": "Liuchenbing-2026",
+          "labels": [
+            "module:tests",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-20T16:21:31Z",
+          "updatedAt": "2026-12-04T17:19:51Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Glm5NextModel already provisions embed tokens on non-first PP stages when spec decode needs target embed(vllm config) holds, yet Glm5NextMTP.load weights() still reloaded global model.embed tokens.weight into the draft model as a fallback. ",
+          "modelIds": [
+            "glm-5"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Refactor][模型] 将 GLM5Next 最后阶段的目标嵌入与 MTP 共享",
+          "excerptZh": "Glm5NextModel already provisions embed tokens on non-first PP stages when spec 解码 needs target embed(vllm 配置) holds, yet Glm5NextMTP.load 权重() still reloaded global model.embed tokens.权重 into the draft model as a fallback."
+        }
+      ]
+    },
+    {
+      "id": "ds-v3",
+      "name": "DeepSeek V3",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24704,
+          "title": "[BugFix] Track sequence-parallel layout explicitly in GLM5.3(DeepSeekV2Model) forward to fix T=1 decode corruption",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24704",
+          "author": "lumen183",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-04T18:13:01Z",
+          "updatedAt": "2026-12-04T18:16:56Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Problem. With FlashComm1 / MoE sequence parallelism enabled ( TP 1, PP == 1 ) on DeepseekV2Model (affecting GLM-5.x, DeepSeek-V3/R1, and DeepSeek-V2), both upstream DeepseekV2DecoderLayer.forward and vllm ascend/patch/worker/patch deepseek ",
+          "modelIds": [
+            "ds-v3",
+            "glm-5"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[BugFix] Track 序列-parallel layout explicitly in GLM5.3(DeepSeekV2Model) forward to 修复 T=1 解码 corruption",
+          "excerptZh": "Problem. With FlashComm1 / MoE 序列 parallelism 启用 ( TP 1, PP == 1 ) on DeepseekV2Model (affecting GLM-5.x, DeepSeek-V3/R1, and DeepSeek-V2), both upstream DeepseekV2DecoderLayer.forward and vllm ascend/patch/worker/patch deepseek"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5",
+      "name": "Qwen3.5",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 24699,
+          "title": "[Bug]: DFlash2 (external drafter) + --enable-prefix-caching: draft-token acceptance collapses to exactly 0% on warm (prefix-cache-hit) requests with prompts >= ~3.5k tokens (v0.32.0rc1)",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/24699",
+          "author": "Line290",
+          "labels": [],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-04T16:28:12Z",
+          "updatedAt": "2026-12-04T16:30:15Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Your current environment Key facts: - vllm-ascend 0.32.0rc1 ( quay.io/ascend/vllm-ascend:v0.32.0rc1-openeuler ) - Target: Qwen3.5-hybrid 27B (full + sliding attention layers); speculative config {\"num speculative tokens\": 7, \"method\": \"dfla",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Bug] DFlash2 (external drafter) + --启用-前缀-缓存: draft-token acceptance collapses to exactly 0% on warm (前缀-缓存-hit) requests with prompts >= ~3.5k tokens (v0.32.0rc1)",
+          "excerptZh": "Your current environment Key facts: - vllm-ascend 0.32.0rc1 ( quay.io/ascend/vllm-ascend:v0.32.0rc1-openeuler ) - Target: Qwen3.5-hybrid 27B (full + sliding 注意力 layers); 投机 配置 {\"num 投机 tokens\": 7, \"method\": \"dfla"
+        },
+        {
+          "kind": "issue",
+          "number": 15008,
+          "title": "[Doc]: Feedback for `/zh-cn/latest/tutorials/models/Qwen3.5-Dense.html`",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/15008",
+          "author": "Oven2002",
+          "labels": [
+            "documentation",
+            "qwen-3.5",
+            "multimodal-understanding"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-08-26T08:30:41Z",
+          "updatedAt": "2026-12-04T18:53:42Z",
+          "closedAt": "2026-12-04T18:53:42Z",
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "📚 The doc issue 没有A2的配置 Suggest a potential alternative/fix No response",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "closed",
+          "score": 1,
+          "titleZh": "[Doc] Feedback for `/zh-cn/latest/tutorials/models/Qwen3.5-Dense.html`",
+          "excerptZh": "📚 The doc issue 没有A2的配置 Suggest a potential alternative/修复 No response"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4.1",
+      "name": "DeepSeek V4.1",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23117,
+          "title": "[Feature][Engram]engram offload via memfabric",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23117",
+          "author": "jamesjxliu",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "ready-precise",
+            "ci-run",
+            "ai-review"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-24T14:00:00Z",
+          "updatedAt": "2026-12-04T22:49:09Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Adds MemFabric worker-contributed Engram pools for DeepSeek-V4.1 and unifies storage and pool deployment under --additional-config.engram config . Serving workers can contribute Host DRAM directly, including D-only storage with zero-capacit",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][记忆痕迹]通过记忆织网卸载记忆痕迹",
+          "excerptZh": "Adds MemFabric worker-contributed Engram pools for DeepSeek-V4.1 and unifies storage and pool deployment under --additional-配置.engram 配置 . 服务 workers can contribute Host DRAM directly, including D-only storage with zero-capacit"
+        }
+      ]
+    },
+    {
+      "id": "bailing",
+      "name": "Bailing",
+      "family": "Bailing",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23552,
+          "title": "[Feature][Model] Support Ling BailingMoE V3 hybrid KDA and MLA on A3",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23552",
+          "author": "zzt93",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "merge-conflicts",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-27T09:06:22Z",
+          "updatedAt": "2026-12-04T18:57:50Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Enable the BailingMoeV3ForCausalLM (Ling) hybrid KDA and MLA inference path on Ascend A3. The upstream model supplies projections, checkpoint loading, output gating and an attention custom op. The Ascend layer implements that op's worker ca",
+          "modelIds": [
+            "bailing"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][型号] A3 支持凌拜灵 MoE V3 混合 KDA 和 MLA",
+          "excerptZh": "启用 the BailingMoeV3ForCausalLM (Ling) hybrid KDA and MLA inference path on Ascend A3. The upstream model supplies projections, 检查点 加载, output gating and an 注意力 自定义算子. The Ascend layer implements that op's worker ca"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4",
+      "name": "DeepSeek V4",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 22678,
+          "title": "[Refactor][KV Cache] Move DeepSeek V4 grouping to the model hook",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22678",
+          "author": "do420",
+          "labels": [
+            "module:tests",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-20T13:35:40Z",
+          "updatedAt": "2026-12-04T17:19:50Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Follow-up to 21572 and the model-owned grouping discussion. DeepSeek V4 text and vision models implement SupportsKVCacheGrouping and reuse the existing C4/C128/SWA grouping helper. The Ascend builder delegates dispatch through vLLM's defaul",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Refactor][KV Cache] Move DeepSeek V4 grouping to the model hook",
+          "excerptZh": "Follow-up to 21572 and the model-owned grouping discussion. DeepSeek V4 text and vision models implement SupportsKVCacheGrouping and reuse the existing C4/C128/SWA grouping helper. The Ascend builder delegates dispatch through vLLM's defaul"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8",
+      "name": "Qwen3.8",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23115,
+          "title": "[Refactor][MRV2] Use unified KV cache allocation for Qwen4Exp",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23115",
+          "author": "lilillian",
+          "labels": [
+            "module:tests",
+            "merge-conflicts"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-24T13:56:36Z",
+          "updatedAt": "2026-12-04T17:04:07Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Use the existing MRV2 descriptor allocator for Qwen3.8-Flash-Next (Qwen4Exp), including pipeline ranks with GDN only. The model planner budgets and places QSA, GDN, PLE, and hidden-state caches in one backing allocation. Compatible QSA and ",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Refactor][MRV2] 对 Qwen4Exp 使用统一的 KV 缓存分配",
+          "excerptZh": "Use the existing MRV2 descriptor allocator for Qwen3.8-Flash-Next (Qwen4Exp), including pipeline ranks with GDN only. The model planner budgets and places QSA, GDN, PLE, and hidden-state caches in one backing allocation. Compatible QSA and"
+        }
+      ]
+    }
+  ]
+}
