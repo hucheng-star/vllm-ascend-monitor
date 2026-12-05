@@ -1,0 +1,379 @@
+{
+  "day": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "qwen3.6",
+      "name": "Qwen3.6",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24779,
+          "title": "[BugFix][Attention] Neutralize floating SWA null pages before FIA reads",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24779",
+          "author": "Jingluo-nan",
+          "labels": [
+            "module:tests",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-05T16:35:12Z",
+          "updatedAt": "2026-12-05T18:58:18Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "A floating-point sliding-window draft can read NaNs from reserved KV page zero through FIA's masked boundary tiles. In Qwen3.6 C8 P/D serving, the first draft layer had finite queries and NaN attention outputs; the final draft logits became",
+          "modelIds": [
+            "qwen3.6"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[BugFix][Attention] Neutralize floating SWA null pages before FIA reads",
+          "excerptZh": "A floating-point sliding-window draft can read NaNs from reserved KV page zero through FIA's masked boundary tiles. In Qwen3.6 C8 P/D 服务, the first draft layer had finite queries and NaN 注意力 outputs; the final draft logits became"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8",
+      "name": "Qwen3.8",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24778,
+          "title": "[Feature] Warm up the Qwen4Exp HyperConnection Triton kernels",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24778",
+          "author": "alex7092",
+          "labels": [
+            "module:tests",
+            "module:ops"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-05T16:33:08Z",
+          "updatedAt": "2026-12-05T17:04:21Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Registers the Qwen4Exp (Qwen3.8-Flash-Next) HyperConnection Triton kernels with the JIT warmup registry, so they are compiled during engine startup instead of on the first request. The Qwen4Exp HyperConnection kernels only run with real req",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Feature] Warm up the Qwen4Exp HyperConnection Triton 内核",
+          "excerptZh": "Registers the Qwen4Exp (Qwen3.8-Flash-Next) HyperConnection Triton 内核 with the JIT warmup registry, so they are compiled during engine startup instead of on the first request. The Qwen4Exp HyperConnection 内核 only run with real req"
+        },
+        {
+          "kind": "pr",
+          "number": 24687,
+          "title": "[Feature] Support PCP-axis DCP for Qwen3.8-Flash-Next QSA",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24687",
+          "author": "wzx0726",
+          "labels": [
+            "module:tests",
+            "module:core",
+            "merge-conflicts"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-04T11:42:32Z",
+          "updatedAt": "2026-12-05T16:29:40Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Qwen3.8-Flash-Next prefill workers in a disaggregated deployment can use PCP to partition queries and DCP to shard the QSA cache across those same ranks. Prefill, mixed batches and decode use the same read path. - The existing compressor pr",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature] 支持 PCP-axis DCP for Qwen3.8-Flash-Next QSA",
+          "excerptZh": "Qwen3.8-Flash-Next 预填充 workers in a disaggregated deployment can use PCP to partition queries and DCP to shard the QSA 缓存 across those same ranks. 预填充, mixed batches and 解码 use the same read path. - The existing 压缩器 pr"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4",
+      "name": "DeepSeek V4",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24776,
+          "title": "fix(runtime_guard): make dump_kv zero pages self-explaining via write_plan + content_check",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24776",
+          "author": "djh95",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-05T16:12:56Z",
+          "updatedAt": "2026-12-05T16:15:21Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Problem Issue 24607: Runtime Guard dump kv produced all-zero pages for the DeepSeek-V4 C128 …self attn.attn pool (bf16 compressed KV, group-1) in every V1 verification round, and the pool was suspected of being a vestigial allocation that t",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "修复(runtime_guard): make dump_kv zero pages self-explaining via write_plan + content_check",
+          "excerptZh": "Problem Issue 24607: 运行时 Guard dump kv produced all-zero pages for the DeepSeek-V4 C128 …self attn.attn pool (bf16 compressed KV, group-1) in every V1 verification round, and the pool was suspected of being a vestigial allocation that t"
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "name": "平台与通用",
+      "family": "平台与通用",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24736,
+          "title": "[Cherry-pick][releases/v0.34.0][BugFix][GDN] Preserve native recurrent checkpoints for short speculative queries (from #24605)",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24736",
+          "author": "Jingluo-nan",
+          "labels": [
+            "module:tests",
+            "ready-precise"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-12-05T07:53:33Z",
+          "updatedAt": "2026-12-05T19:13:37Z",
+          "closedAt": "2026-12-05T19:13:37Z",
+          "mergedAt": "2026-12-05T19:13:37Z",
+          "comments": 0,
+          "excerpt": "Backport 24605 to releases/v0.34.0 . Near max model len , a GDN speculative query can be shorter than the previous accepted count. For example, with K=3, the final query in a 19-request batch can have length 2 while its previous accepted co",
+          "modelIds": [],
+          "action": "merged",
+          "score": 5,
+          "titleZh": "[Cherry-pick][releases/v0.34.0][BugFix][GDN] Preserve native recurrent 检查点 for short 投机 queries (from #24605)",
+          "excerptZh": "Backport 24605 to releases/v0.34.0 . Near max model len , a GDN 投机 query can be shorter than the previous accepted count. For example, with K=3, the final query in a 19-request batch can have length 2 while its previous accepted co"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4-flash",
+      "name": "DeepSeek V4 Flash",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 24607,
+          "title": "[Bug][Runtime Guard] turboquant_4bit_nc: one bf16 attn kv-cache group is allocated per request but never written — dumps read zero pages or stale startup-profile residue",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/24607",
+          "author": "djh95",
+          "labels": [],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-04T04:16:00Z",
+          "updatedAt": "2026-12-05T17:44:03Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 2,
+          "excerpt": "Environment - vllm-ascend main @ 323a871 (2026-12-03), plus 24029/ 24115/ 24116 stack - Hardware: Atlas A3, CANN 9.3.0 - Model: DeepSeek-V4-Flash-0731-w8a8, TP8, --kv-cache-dtype turboquant 4bit nc , --attention-config '{\"indexer kv dtype\":",
+          "modelIds": [
+            "ds-v4-flash"
+          ],
+          "action": "updated",
+          "score": 4,
+          "titleZh": "[Bug][Runtime Guard] turboquant_4bit_nc: one bf16 attn kv-缓存 group is allocated per request but never written — dumps read zero pages or stale startup-profile residue",
+          "excerptZh": "Environment - vllm-ascend main @ 323a871 (2026-12-03), plus 24029/ 24115/ 24116 stack - Hardware: Atlas A3, CANN 9.3.0 - Model: DeepSeek-V4-Flash-0731-w8a8, TP8, --kv-缓存-dtype turboquant 4bit nc , --注意力-配置 '{\"索引器 kv dtype\":"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4.1",
+      "name": "DeepSeek V4.1",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23878,
+          "title": "[Feature] Support DeepSeek-V4.1 W4A4 checkpoints with FP4 packed KV cache",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23878",
+          "author": "lsy0214",
+          "labels": [
+            "module:tests",
+            "module:core",
+            "module:quantization"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-30T08:26:28Z",
+          "updatedAt": "2026-12-05T21:02:22Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "DeepSeek-V4.1 W4A4 checkpoints (for example the released DeepSeek-V4.1-Flash-1017-w4a4-mxfp4-a5 checkpoint) do not load and run on main's A5 packed-cache path: - The checkpoint text config reports model type: deepseek v41 text , so its W8A8",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature] 支持 DeepSeek-V4.1 W4A4 检查点 with FP4 packed KV 缓存",
+          "excerptZh": "DeepSeek-V4.1 W4A4 检查点 (for example the released DeepSeek-V4.1-Flash-1017-w4a4-mxfp4-a5 检查点) do not load and run on main's A5 packed-缓存 path: - The 检查点 text 配置 reports model type: deepseek v41 text , so its W8A8"
+        },
+        {
+          "kind": "pr",
+          "number": 24351,
+          "title": "[Performance] Optimize DeepSeek V4.1 Flash prefill on A2",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24351",
+          "author": "QwertyJack",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-02T12:40:45Z",
+          "updatedAt": "2026-12-05T19:20:26Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Summary Improve DeepSeek V4.1 Flash prefill on Ascend A2 with Model Runner V2 by: - Flattening eligible DP/PCP EP AllGather and ReduceScatter collectives into single EP collectives. - Routing W4A8 tokens on their owner rank and pre-quantizi",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance] 优化 DeepSeek V4.1 Flash 预填充 on A2",
+          "excerptZh": "Summary 改进 DeepSeek V4.1 Flash 预填充 on Ascend A2 with Model Runner V2 by: - Flattening eligible DP/PCP EP AllGather and ReduceScatter collectives into single EP collectives. - 路由 W4A8 tokens on their owner rank and pre-quantizi"
+        },
+        {
+          "kind": "pr",
+          "number": 24599,
+          "title": "[Feature] Add DeepSeek V4.1 FlashMLA on Ascend 950",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24599",
+          "author": "GDzhu01",
+          "labels": [
+            "documentation",
+            "ci/build",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:tools",
+            "merge-conflicts",
+            "ready-a5",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-04T03:36:12Z",
+          "updatedAt": "2026-12-05T16:03:30Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Implements the Ascend 950 DeepSeek V4.1 FlashMLA attention backend, from hidden states through WoB, for the roadmap in 24571. It folds in the input projection work from 24598 and the attention-side WoA/WoB work from 24480. LMHead and the QL",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature] 新增 DeepSeek V4.1 FlashMLA on Ascend 950",
+          "excerptZh": "Implements the Ascend 950 DeepSeek V4.1 FlashMLA 注意力 backend, from hidden states through WoB, for the roadmap in 24571. It folds in the input projection work from 24598 and the 注意力-side WoA/WoB work from 24480. LMHead and the QL"
+        },
+        {
+          "kind": "pr",
+          "number": 24272,
+          "title": "[Misc][Community] Add CODEOWNERS for Engram, Qwen PLE, and device ops",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24272",
+          "author": "QwertyJack",
+          "labels": [
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-02T07:08:32Z",
+          "updatedAt": "2026-12-05T16:11:52Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Adds @QwertyJack as an additional code owner for DeepSeek-V4.1 Engram, vllm ascend/patch/platform , and the focused vllm ascend/device/device op.py module, based on sustained contributions in these areas. It also adds focused ownership for ",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Misc][Community] 新增 CODEOWNERS for Engram, Qwen PLE, and device ops",
+          "excerptZh": "Adds @QwertyJack as an additional code owner for DeepSeek-V4.1 Engram, vllm ascend/patch/platform , and the focused vllm ascend/device/device op.py module, based on sustained contributions in these areas. It also adds focused ownership for"
+        }
+      ]
+    },
+    {
+      "id": "qwen3",
+      "name": "Qwen3",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24693,
+          "title": "[BugFix][Upstream] Align the DFlash2 Ascend patches with vLLM unit tests",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24693",
+          "author": "JinGuoju001",
+          "labels": [
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-04T14:23:52Z",
+          "updatedAt": "2026-12-05T16:28:45Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "The DFlash2 Ascend patches break the paired vLLM DFlash2/LiLiCorr unit tests (issue 21613): 1. patch qwen3 dflash.py overrode DFlashQwen3Model. project context kv with a copy that calls self.hidden norm(context states) . Upstream's test con",
+          "modelIds": [
+            "qwen3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][Upstream] 对齐 the DFlash2 Ascend patches with vLLM unit tests",
+          "excerptZh": "The DFlash2 Ascend patches break the paired vLLM DFlash2/LiLiCorr unit tests (issue 21613): 1. patch qwen3 dflash.py overrode DFlashQwen3Model. project context kv with a copy that calls self.hidden norm(context states) . Upstream's test con"
+        }
+      ]
+    },
+    {
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "family": "Kimi",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24716,
+          "title": "[Performance][Kimi] Add an A5 single-kernel O projection ReduceScatter",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24716",
+          "author": "Dawn952",
+          "labels": [
+            "module:tests",
+            "module:ops"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-05T03:18:12Z",
+          "updatedAt": "2026-12-05T16:54:53Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "This adds a single Ascend 950 AIC/AIV MIX kernel for the BF16 output projection and ReduceScatter used by Kimi K3 decode and pure sequence-parallel prefill. The native operator accepts [M, K] activations and the entire rank-local O weight [",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Performance][Kimi] 新增 an A5 single-内核 O projection ReduceScatter",
+          "excerptZh": "[M, K] This adds a single Ascend 950 AIC/AIV MIX 内核 for the BF16 output projection and ReduceScatter used by Kimi K3 解码 and pure 序列-parallel 预填充. The native operator accepts activations and the entire rank-local O 权重 ["
+        }
+      ]
+    }
+  ]
+}
