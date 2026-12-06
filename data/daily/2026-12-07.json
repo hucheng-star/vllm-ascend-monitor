@@ -1,0 +1,169 @@
+{
+  "day": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "platform",
+      "name": "平台与通用",
+      "family": "平台与通用",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24365,
+          "title": "[BugFix][MoE] Preserve A5 fallback for unquantized MTP experts",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24365",
+          "author": "kitaikuyo421esfj-hub",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:quantization",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-12-02T14:50:28Z",
+          "updatedAt": "2026-12-06T17:44:02Z",
+          "closedAt": "2026-12-06T17:44:02Z",
+          "mergedAt": "2026-12-06T17:44:02Z",
+          "comments": 0,
+          "excerpt": "On A5, Model Runner V2 selects MTP draft MoE communication when building the forward context, using the maximum token count across DP ranks and each expert layer's loaded quantization type. In a mixed draft, MegaMoE-compatible MXFP8 layers ",
+          "modelIds": [],
+          "action": "merged",
+          "score": 5,
+          "titleZh": "[BugFix][MoE] Preserve A5 fallback for unquantized MTP experts",
+          "excerptZh": "On A5, Model Runner V2 selects MTP draft MoE 通信 when building the forward context, using the maximum token count across DP ranks and each expert layer's loaded 量化 type. In a mixed draft, MegaMoE-compatible MXFP8 layers"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4.1",
+      "name": "DeepSeek V4.1",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24151,
+          "title": "[Feature] Bundle November DeepGEMM-Ascend and add BF16 MegaMHC",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24151",
+          "author": "linfeng-yuan",
+          "labels": [
+            "documentation",
+            "ci/build",
+            "module:tests",
+            "module:tools",
+            "merge-conflicts",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-01T14:13:46Z",
+          "updatedAt": "2026-12-06T22:04:27Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Part 1 of the DeepGEMM-Ascend integration bundles v0.1.6 (deepseek-ai/DeepGEMM-Ascend 35) for Ascend 950 and integrates BF16 MegaMHC in DeepSeek V4.1. The native extension and JIT headers ship together in the A5 wheel and csrc cache. The de",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature] Bundle November DeepGEMM-Ascend and 新增 BF16 MegaMHC",
+          "excerptZh": "Part 1 of the DeepGEMM-Ascend integration bundles v0.1.6 (deepseek-ai/DeepGEMM-Ascend 35) for Ascend 950 and integrates BF16 MegaMHC in DeepSeek V4.1. The native extension and JIT headers ship together in the A5 wheel and csrc 缓存. The de"
+        },
+        {
+          "kind": "pr",
+          "number": 24129,
+          "title": "[BugFix][Model] Honor explicit Engram table sharing on Model Runner V2",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24129",
+          "author": "brandonRong",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-01T12:29:19Z",
+          "updatedAt": "2026-12-06T19:27:55Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Fixes 24082. DeepSeek V4.1 on Model Runner V2 could log dp shared memory=false at startup, then silently re-enable Engram table sharing in the worker. Once private tables were enabled, decode startup profiling could also fail with Engram to",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][Model] 遵循 explicit Engram table sharing on Model Runner V2",
+          "excerptZh": "Fixes 24082. DeepSeek V4.1 on Model Runner V2 could log dp 共享 显存=false at startup, then silently re-启用 Engram table sharing in the worker. Once private tables were 启用, 解码 startup profiling could also fail with Engram to"
+        },
+        {
+          "kind": "pr",
+          "number": 24690,
+          "title": "[Feature] Reduce DeepSeek V4.1 DSpark memory usage on PD prefill workers",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24690",
+          "author": "ropZzz",
+          "labels": [
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-04T12:11:17Z",
+          "updatedAt": "2026-12-06T16:09:29Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "In disaggregated DeepSeek V4.1 serving with DSpark, prefill workers load the full draft model even though they only need the modules required to construct and transfer context KV cache. This consumes NPU memory that could otherwise be used ",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature] 减少 DeepSeek V4.1 DSpark 显存 usage on PD 预填充 workers",
+          "excerptZh": "In disaggregated DeepSeek V4.1 服务 with DSpark, 预填充 workers load the full draft model even though they only need the modules 必填 to construct and transfer context KV 缓存. This consumes NPU 显存 that could otherwise be used"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5",
+      "name": "Qwen3.5",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 19698,
+          "title": "[Ops][Feature] Enable EVS video pruning for Qwen3.5 on Ascend NPU",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/19698",
+          "author": "Suixing5208",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-10-24T07:27:05Z",
+          "updatedAt": "2026-12-06T20:59:05Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Closes 10648 Refs 9079 在 Ascend NPU 上启用 Qwen3.5 的上游 EVS 视频 token 剪枝路径。补齐模型缺失的 video pruning method 初始化，并在启用视频剪枝时替换完整视频 placeholder，避免 EVS 的逐帧 vision wrapper 与外层 wrapper 嵌套。新增针对 placeholder、剪枝分支和初始化结果的单测，以及使用 Qwen3.5-2B 的视频 E2E。 Does this PR",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Ops][Feature] 启用 EVS video pruning for Qwen3.5 on Ascend NPU",
+          "excerptZh": "Closes 10648 Refs 9079 在 Ascend NPU 上启用 Qwen3.5 的上游 EVS 视频 token 剪枝路径。补齐模型缺失的 video pruning method 初始化，并在启用视频剪枝时替换完整视频 placeholder，避免 EVS 的逐帧 vision wrapper 与外层 wrapper 嵌套。新增针对 placeholder、剪枝分支和初始化结果的单测，以及使用 Qwen3.5-2B 的视频 E2E。 Does this PR"
+        }
+      ]
+    }
+  ]
+}
