@@ -3,37 +3,315 @@
   "timezone": "Asia/Shanghai",
   "groups": [
     {
+      "id": "qwen3",
+      "name": "Qwen3",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 24936,
+          "title": "[Bug][Upstream]: unwatermarked sampling drops the tool call in the watermarked Qwen3 case case failed: tests/entrypoints/openai/chat_completion/test_completion_with_function_calling.py",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/24936",
+          "author": "meiling6226",
+          "labels": [],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-07T09:50:10Z",
+          "updatedAt": "2026-12-07T10:47:32Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "",
+          "modelIds": [
+            "qwen3"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Bug][Upstream] unwatermarked sampling drops the 工具调用 in the watermarked Qwen3 case case failed: tests/entrypoints/openai/chat_completion/test_completion_with_function_calling.py",
+          "excerptZh": ""
+        }
+      ]
+    },
+    {
       "id": "platform",
       "name": "平台与通用",
       "family": "平台与通用",
       "items": [
         {
+          "kind": "issue",
+          "number": 24945,
+          "title": "[Bug]: qwen4 35b 13b 910b4 上去掉 --mamba-cache-mode align 后，图片理解输出不正确",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/24945",
+          "author": "zhongzhouTan-coder",
+          "labels": [
+            "bug"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-07T10:41:46Z",
+          "updatedAt": "2026-12-07T10:45:09Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "",
+          "modelIds": [],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Bug] qwen4 35b 13b 910b4 上去掉 --mamba-缓存-mode 对齐 后，图片理解输出不正确",
+          "excerptZh": ""
+        },
+        {
           "kind": "pr",
-          "number": 24365,
-          "title": "[BugFix][MoE] Preserve A5 fallback for unquantized MTP experts",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/24365",
-          "author": "kitaikuyo421esfj-hub",
+          "number": 23875,
+          "title": "[BugFix][KV Pool] Check all replica GVAs in MemcacheBackend.batch_is_readable()",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23875",
+          "author": "DHX98",
           "labels": [
             "module:tests",
-            "module:ops",
-            "module:core",
-            "module:quantization",
             "ready-precise",
             "ci-run"
           ],
           "state": "closed",
           "draft": false,
-          "createdAt": "2026-12-02T14:50:28Z",
-          "updatedAt": "2026-12-06T17:44:02Z",
-          "closedAt": "2026-12-06T17:44:02Z",
-          "mergedAt": "2026-12-06T17:44:02Z",
+          "createdAt": "2026-11-30T08:15:03Z",
+          "updatedAt": "2026-12-07T10:10:57Z",
+          "closedAt": "2026-12-07T10:10:39Z",
+          "mergedAt": "2026-12-07T10:10:39Z",
           "comments": 0,
-          "excerpt": "On A5, Model Runner V2 selects MTP draft MoE communication when building the forward context, using the maximum token count across DP ranks and each expert layer's loaded quantization type. In a mixed draft, MegaMoE-compatible MXFP8 layers ",
+          "excerpt": "MemcacheBackend.batch is readable() currently checks only int(gvas[0]) 0 ( memcache backend.py:572 ). On multi-replica SSD and DRAM entries, memcache hybrid returns type list=[2, 1] and gva list=[0, <dram gva ] . Because index 0 is 0 , batc",
           "modelIds": [],
           "action": "merged",
           "score": 5,
-          "titleZh": "[BugFix][MoE] Preserve A5 fallback for unquantized MTP experts",
-          "excerptZh": "On A5, Model Runner V2 selects MTP draft MoE 通信 when building the forward context, using the maximum token count across DP ranks and each expert layer's loaded 量化 type. In a mixed draft, MegaMoE-compatible MXFP8 layers"
+          "titleZh": "[BugFix][KV Pool] Check all replica GVAs in MemcacheBackend.batch_is_readable()",
+          "excerptZh": "[0][2, 1][0, <dram gva] MemcacheBackend.batch is readable() currently checks only int(gvas ) 0 ( memcache backend.py:572 ). On multi-replica SSD and DRAM entries, memcache hybrid returns type list= and gva list= . Because index 0 is 0 , batc"
+        }
+      ]
+    },
+    {
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "family": "Kimi",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24943,
+          "title": "[Performance][SpecDecode] Reuse DSpark device lengths for Kimi DFlash2 target DCP",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24943",
+          "author": "sunny-rain-63",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-07T10:33:51Z",
+          "updatedAt": "2026-12-07T10:35:51Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Kimi K3.1 DFlash2 previously retained the speculative CPU length snapshot whenever the target used DCP, although the target SFA DCP path can consume exact device lengths just like DSpark. This PR: - Shares DSpark's target length-consumer va",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Performance][SpecDecode] Reuse DSpark device lengths for Kimi DFlash2 target DCP",
+          "excerptZh": "Kimi K3.1 DFlash2 previously retained the 投机 CPU length snapshot whenever the target used DCP, although the target SFA DCP path can consume exact device lengths just like DSpark. This PR: - Shares DSpark's target length-consumer va"
+        },
+        {
+          "kind": "pr",
+          "number": 24892,
+          "title": "[BugFix][Kimi] Size GQA sliding draft blocks against paired cache pages",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24892",
+          "author": "MAyang38",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-07T07:53:32Z",
+          "updatedAt": "2026-12-07T10:22:26Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Kimi K3.1 paired SFA/KDA targets can use much larger logical blocks than a GQA sliding-window draft. Giving each 128-token draft page a shared allocator ID can exhaust the shared pool while the corresponding target regions remain unused. Dr",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[BugFix][Kimi] Size GQA sliding draft blocks against paired 缓存 pages",
+          "excerptZh": "Kimi K3.1 paired SFA/KDA targets can use much larger logical blocks than a GQA sliding-window draft. Giving each 128-token draft page a 共享 allocator ID can exhaust the 共享 pool while the corresponding target regions remain unused. Dr"
+        },
+        {
+          "kind": "pr",
+          "number": 21903,
+          "title": "[Refactor][MRV2] Reuse unified KV cache allocation for Kimi K3 and K3.1Pro",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21903",
+          "author": "yxk-fdu",
+          "labels": [
+            "module:tests",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-15T03:05:21Z",
+          "updatedAt": "2026-12-07T10:30:52Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Port the Kimi K3 MRV2 changes onto the merged 21083 allocator ( e0ea2e623 ). MRV2 models whose text config reports kimi linear now use descriptor offsets and strides to build their cache views from the shared backing. - KDA uses the state s",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Refactor][MRV2] 为 Kimi K3 和 K3.1Pro 复用统一的 KV 缓存分配",
+          "excerptZh": "Port the Kimi K3 MRV2 changes onto the merged 21083 allocator ( e0ea2e623 ). MRV2 models whose text 配置 reports kimi linear now use descriptor offsets and strides to build their 缓存 views from the 共享 backing. - KDA uses the state s"
+        },
+        {
+          "kind": "pr",
+          "number": 24716,
+          "title": "[Performance][Kimi] Add an A5 single-kernel O projection ReduceScatter",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24716",
+          "author": "Dawn952",
+          "labels": [
+            "module:tests",
+            "module:ops"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-05T03:18:12Z",
+          "updatedAt": "2026-12-07T10:21:21Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Fuse Kimi K3's BF16 attention output projection and ReduceScatter into one kimi mm reducescatter MIX launch on Ascend 950 (A5). The AIC performs the rank-local GEMM. The AIV performs the Direct-UB peer reduction, accumulates in FP32, and wr",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Performance][Kimi] 新增 an A5 single-内核 O projection ReduceScatter",
+          "excerptZh": "融合 Kimi K3's BF16 注意力 output projection and ReduceScatter into one kimi mm reducescatter MIX launch on Ascend 950 (A5). The AIC performs the rank-local GEMM. The AIV performs the Direct-UB peer reduction, accumulates in FP32, and wr"
+        },
+        {
+          "kind": "issue",
+          "number": 24677,
+          "title": "[Doc]: HCCL_EXEC_TIMEOUT inconsistencies: 204/2040 values re-introduced after #23163 (PD tutorials, Kimi K3.1 Pro, recipes, SIT configs, zh_CN)",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/24677",
+          "author": "Mitchellax",
+          "labels": [
+            "documentation"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-04T09:44:52Z",
+          "updatedAt": "2026-12-07T10:04:00Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 1,
+          "excerpt": "PR 23163 (merged 2026-11-25) standardized all explicit export HCCL EXEC TIMEOUT assignments in model tutorials to 3600 (84 substitutions across 9 model docs). I verified that at the merge commit (a6c56dac63) Kimi-K3.1-Pro.md was fully stand",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Doc] HCCL_EXEC_TIMEOUT inconsistencies: 204/2040 values re-introduced after #23163 (PD tutorials, Kimi K3.1 Pro, recipes, SIT configs, zh_CN)",
+          "excerptZh": "PR 23163 (merged 2026-11-25) standardized all explicit export HCCL EXEC TIMEOUT assignments in model tutorials to 3600 (84 substitutions across 9 model docs). I verified that at the 合并 commit (a6c56dac63) Kimi-K3.1-Pro.md was fully stand"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.6",
+      "name": "Qwen3.6",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24884,
+          "title": "[Cherry-pick][releases/v0.34.0][Doc] Add Qwen3.6-35B A3 PD deployment example (from #23959)",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24884",
+          "author": "Jingluo-nan",
+          "labels": [
+            "documentation",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-07T07:18:47Z",
+          "updatedAt": "2026-12-07T10:21:24Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Standalone cherry-pick of 23959 ( ace95fe4f9e081b33fd92323511f36f75b539aed ) to releases/v0.34.0 , based on release commit 11d74e46d . Adds the Qwen3.6-35B-A3B W8A8 A3 Prefill-Decode deployment example: a single-host 1P1D setup using four A",
+          "modelIds": [
+            "qwen3.6"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Cherry-pick][releases/v0.34.0][Doc] 新增 Qwen3.6-35B A3 PD deployment example (from #23959)",
+          "excerptZh": "Standalone cherry-pick of 23959 ( ace95fe4f9e081b33fd92323511f36f75b539aed ) to releases/v0.34.0 , based on release commit 11d74e46d . Adds the Qwen3.6-35B-A3B W8A8 A3 预填充-解码 deployment example: a single-host 1P1D setup using four A"
+        },
+        {
+          "kind": "pr",
+          "number": 24869,
+          "title": "[Doc][Qwen3.6-35B-A3B] Document hybrid block-size derivation and prefix-cache hit-rate impact",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24869",
+          "author": "zhuzhiyu2026",
+          "labels": [
+            "documentation",
+            "ci-run",
+            "ai-review",
+            "ai-review-passed"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-12-07T06:55:52Z",
+          "updatedAt": "2026-12-07T09:59:03Z",
+          "closedAt": "2026-12-07T09:59:03Z",
+          "mergedAt": "2026-12-07T09:59:03Z",
+          "comments": 0,
+          "excerpt": "Same documentation gap as 24714, for the Qwen3.6-35B-A3B tutorial: the model uses the same hybrid attention architecture, so the effective block size is derived at startup (the --block-size CLI value acts only as a lower bound) and the deri",
+          "modelIds": [
+            "qwen3.6"
+          ],
+          "action": "merged",
+          "score": 4,
+          "titleZh": "[Doc][Qwen3.6-35B-A3B] 补充文档 hybrid block-size derivation and 前缀-缓存 hit-rate impact",
+          "excerptZh": "Same documentation gap as 24714, for the Qwen3.6-35B-A3B tutorial: the model uses the same hybrid 注意力 architecture, so the effective block size is derived at startup (the --block-size CLI value acts only as a lower bound) and the deri"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8",
+      "name": "Qwen3.8",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24877,
+          "title": "[Feature][SpecDecode] Support Qwen4 (Qwen4Exp) DSpark and DFlash2 speculative decoding on Ascend",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24877",
+          "author": "Liuchenbing-2026",
+          "labels": [
+            "module:tests",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-07T07:13:08Z",
+          "updatedAt": "2026-12-07T09:55:24Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Refs 24853 Qwen4Exp / Qwen4 ( Qwen/Qwen4-35B-A3B , Qwen/Qwen3.8-Flash-Next ) uses a hybrid KV-cache layout combining Gated DeltaNet (GDN) linear attention, Qwen Sparse Attention (QSA) with raw/compressed indexer rings, Hyper-Connections (HC",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Feature][SpecDecode] 支持 Qwen4 (Qwen4Exp) DSpark and DFlash2 投机解码 on Ascend",
+          "excerptZh": "Refs 24853 Qwen4Exp / Qwen4 ( Qwen/Qwen4-35B-A3B , Qwen/Qwen3.8-Flash-Next ) uses a hybrid KV-缓存 layout combining Gated DeltaNet (GDN) linear 注意力, Qwen 稀疏 注意力 (QSA) with raw/compressed 索引器 rings, Hyper-Connections (HC"
         }
       ]
     },
@@ -43,90 +321,91 @@
       "family": "DeepSeek",
       "items": [
         {
+          "kind": "issue",
+          "number": 23548,
+          "title": "[Bug]: deepseek v4.1 w4a8 accuracy degradation",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/23548",
+          "author": "caibizhaung",
+          "labels": [
+            "bug",
+            "llm-model",
+            "deepseek"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-27T09:00:04Z",
+          "updatedAt": "2026-12-07T10:28:05Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 1,
+          "excerpt": "",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 5,
+          "titleZh": "[Bug] deepseek v4.1 w4a8 精度 degradation",
+          "excerptZh": ""
+        },
+        {
           "kind": "pr",
-          "number": 24151,
-          "title": "[Feature] Bundle November DeepGEMM-Ascend and add BF16 MegaMHC",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/24151",
-          "author": "linfeng-yuan",
+          "number": 21922,
+          "title": "[Feature] Support compact DeepSeek V4.1 decoder replay with SP and PCP",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21922",
+          "author": "liuyao0",
           "labels": [
             "documentation",
-            "ci/build",
             "module:tests",
-            "module:tools",
-            "merge-conflicts",
+            "module:ops",
             "ready-precise",
             "ci-run"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-12-01T14:13:46Z",
-          "updatedAt": "2026-12-06T22:04:27Z",
+          "createdAt": "2026-11-16T01:36:49Z",
+          "updatedAt": "2026-12-07T10:50:33Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "Part 1 of the DeepGEMM-Ascend integration bundles v0.1.6 (deepseek-ai/DeepGEMM-Ascend 35) for Ascend 950 and integrates BF16 MegaMHC in DeepSeek V4.1. The native extension and JIT headers ship together in the A5 wheel and csrc cache. The de",
+          "excerpt": "DeepSeek V4.1 sliding-window replay (SWR) has two limitations on main: 1. SWR cannot run with FlashComm1 enabled. 2. With prefill context parallelism (PCP), each rank runs the decoder tail on the replay tokens it already owns. When a reques",
           "modelIds": [
             "ds-v4.1"
           ],
           "action": "updated",
           "score": 3,
-          "titleZh": "[Feature] Bundle November DeepGEMM-Ascend and 新增 BF16 MegaMHC",
-          "excerptZh": "Part 1 of the DeepGEMM-Ascend integration bundles v0.1.6 (deepseek-ai/DeepGEMM-Ascend 35) for Ascend 950 and integrates BF16 MegaMHC in DeepSeek V4.1. The native extension and JIT headers ship together in the A5 wheel and csrc 缓存. The de"
+          "titleZh": "[Feature] 支持 compact DeepSeek V4.1 decoder replay with SP and PCP",
+          "excerptZh": "DeepSeek V4.1 sliding-window replay (SWR) has two limitations on main: 1. SWR cannot run with FlashComm1 启用. 2. With 预填充 context parallelism (PCP), each rank runs the decoder tail on the replay tokens it already owns. When a reques"
         },
         {
           "kind": "pr",
-          "number": 24129,
-          "title": "[BugFix][Model] Honor explicit Engram table sharing on Model Runner V2",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/24129",
-          "author": "brandonRong",
+          "number": 24606,
+          "title": "[Feature] Add cross-DP HBM Engram for DeepSeek V4.1 on Ascend 950",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24606",
+          "author": "GDzhu01",
           "labels": [
             "documentation",
             "module:tests",
             "module:ops",
             "module:core",
+            "module:tools",
             "ready-precise",
             "ci-run"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-12-01T12:29:19Z",
-          "updatedAt": "2026-12-06T19:27:55Z",
+          "createdAt": "2026-12-04T04:07:26Z",
+          "updatedAt": "2026-12-07T10:34:42Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "Fixes 24082. DeepSeek V4.1 on Model Runner V2 could log dp shared memory=false at startup, then silently re-enable Engram table sharing in the worker. Once private tables were enabled, decode startup profiling could also fail with Engram to",
+          "excerpt": "Implements step 3 of the DeepSeek V4.1 Flash performance roadmap ( 24571). This extracts the Engram changes from the integrated fork revision d5b83dd onto upstream main . The shared Engram backend design discussion is tracked in 19970. - Wi",
           "modelIds": [
             "ds-v4.1"
           ],
           "action": "updated",
           "score": 3,
-          "titleZh": "[BugFix][Model] 遵循 explicit Engram table sharing on Model Runner V2",
-          "excerptZh": "Fixes 24082. DeepSeek V4.1 on Model Runner V2 could log dp 共享 显存=false at startup, then silently re-启用 Engram table sharing in the worker. Once private tables were 启用, 解码 startup profiling could also fail with Engram to"
-        },
-        {
-          "kind": "pr",
-          "number": 24690,
-          "title": "[Feature] Reduce DeepSeek V4.1 DSpark memory usage on PD prefill workers",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/24690",
-          "author": "ropZzz",
-          "labels": [
-            "ci-run"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-12-04T12:11:17Z",
-          "updatedAt": "2026-12-06T16:09:29Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "In disaggregated DeepSeek V4.1 serving with DSpark, prefill workers load the full draft model even though they only need the modules required to construct and transfer context KV cache. This consumes NPU memory that could otherwise be used ",
-          "modelIds": [
-            "ds-v4.1"
-          ],
-          "action": "updated",
-          "score": 3,
-          "titleZh": "[Feature] 减少 DeepSeek V4.1 DSpark 显存 usage on PD 预填充 workers",
-          "excerptZh": "In disaggregated DeepSeek V4.1 服务 with DSpark, 预填充 workers load the full draft model even though they only need the modules 必填 to construct and transfer context KV 缓存. This consumes NPU 显存 that could otherwise be used"
+          "titleZh": "[Feature] 新增 cross-DP HBM Engram for DeepSeek V4.1 on Ascend 950",
+          "excerptZh": "Implements step 3 of the DeepSeek V4.1 Flash performance roadmap ( 24571). This extracts the Engram changes from the integrated fork revision d5b83dd onto upstream main . The 共享 Engram backend design discussion is tracked in 19970. - Wi"
         }
       ]
     },
@@ -137,31 +416,90 @@
       "items": [
         {
           "kind": "pr",
-          "number": 19698,
-          "title": "[Ops][Feature] Enable EVS video pruning for Qwen3.5 on Ascend NPU",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/19698",
-          "author": "Suixing5208",
+          "number": 22688,
+          "title": "[BugFix][Quantization] Use ceil scaling for Qwen3.5 MXFP8 quantization",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22688",
+          "author": "CZT0",
           "labels": [
-            "documentation",
             "module:tests",
-            "ready-precise",
-            "ci-run"
+            "module:ops",
+            "module:quantization"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-10-24T07:27:05Z",
-          "updatedAt": "2026-12-06T20:59:05Z",
+          "createdAt": "2026-11-20T16:05:18Z",
+          "updatedAt": "2026-12-07T10:31:54Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "Closes 10648 Refs 9079 在 Ascend NPU 上启用 Qwen3.5 的上游 EVS 视频 token 剪枝路径。补齐模型缺失的 video pruning method 初始化，并在启用视频剪枝时替换完整视频 placeholder，避免 EVS 的逐帧 vision wrapper 与外层 wrapper 嵌套。新增针对 placeholder、剪枝分支和初始化结果的单测，以及使用 Qwen3.5-2B 的视频 E2E。 Does this PR",
+          "excerpt": "Use ceil scaling ( scale alg=1 ) for Qwen3.5 MXFP8 weights and activations on Ascend 950 while preserving the existing MC2 communication mode ( mode=4 ). With floor/max-exponent scaling ( scale alg=0 ), DynamicMxQuantV3 clamps values in [44",
           "modelIds": [
             "qwen3.5"
           ],
           "action": "updated",
           "score": 3,
-          "titleZh": "[Ops][Feature] 启用 EVS video pruning for Qwen3.5 on Ascend NPU",
-          "excerptZh": "Closes 10648 Refs 9079 在 Ascend NPU 上启用 Qwen3.5 的上游 EVS 视频 token 剪枝路径。补齐模型缺失的 video pruning method 初始化，并在启用视频剪枝时替换完整视频 placeholder，避免 EVS 的逐帧 vision wrapper 与外层 wrapper 嵌套。新增针对 placeholder、剪枝分支和初始化结果的单测，以及使用 Qwen3.5-2B 的视频 E2E。 Does this PR"
+          "titleZh": "[BugFix][Quantization] Use ceil scaling for Qwen3.5 MXFP8 量化",
+          "excerptZh": "Use ceil scaling ( scale alg=1 ) for Qwen3.5 MXFP8 权重 and activations on Ascend 950 while preserving the existing MC2 通信 mode ( mode=4 ). With floor/max-exponent scaling ( scale alg=0 ), DynamicMxQuantV3 clamps values in [44"
+        },
+        {
+          "kind": "pr",
+          "number": 22688,
+          "title": "[BugFix][Quantization] Use ceil scaling for Qwen3.5 MXFP8 quantization",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22688",
+          "author": "CZT0",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "module:quantization"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-20T16:05:18Z",
+          "updatedAt": "2026-12-07T10:31:54Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Use ceil scaling ( scale alg=1 ) for Qwen3.5 MXFP8 weights and activations on Ascend 950 while preserving the existing MC2 communication mode ( mode=4 ). With floor/max-exponent scaling ( scale alg=0 ), DynamicMxQuantV3 clamps values in [44",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][Quantization] Use ceil scaling for Qwen3.5 MXFP8 量化",
+          "excerptZh": "Use ceil scaling ( scale alg=1 ) for Qwen3.5 MXFP8 权重 and activations on Ascend 950 while preserving the existing MC2 通信 mode ( mode=4 ). With floor/max-exponent scaling ( scale alg=0 ), DynamicMxQuantV3 clamps values in [44"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4",
+      "name": "DeepSeek V4",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24561,
+          "title": "[BugFix][DeepSeek] Fix graph-mode asymmetries for DSV4.1 Hybrid layerwise KV transfer",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24561",
+          "author": "LeiW777",
+          "labels": [
+            "module:tests",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-04T01:35:34Z",
+          "updatedAt": "2026-12-07T10:01:43Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "What this PR does DeepSeek-V4.1-Flash Hybrid (PD kv both + memcache layerwise + FULL DECODE ONLY + DSpark) fails to start and to serve on A5 with three distinct graph-mode asymmetry failures. All three are caused by code paths that behave d",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][DeepSeek] 修复 graph-mode asymmetries for DSV4.1 Hybrid layerwise KV transfer",
+          "excerptZh": "What this PR does DeepSeek-V4.1-Flash Hybrid (PD kv both + memcache layerwise + FULL 解码 ONLY + DSpark) fails to start and to serve on A5 with three distinct graph-mode asymmetry failures. All three are 导致 by code paths that behave d"
         }
       ]
     }
