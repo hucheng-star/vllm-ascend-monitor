@@ -3,87 +3,61 @@
   "timezone": "Asia/Shanghai",
   "groups": [
     {
-      "id": "qwen3",
-      "name": "Qwen3",
-      "family": "Qwen",
+      "id": "ds-v4.1",
+      "name": "DeepSeek V4.1",
+      "family": "DeepSeek",
       "items": [
         {
-          "kind": "issue",
-          "number": 24936,
-          "title": "[Bug][Upstream]: unwatermarked sampling drops the tool call in the watermarked Qwen3 case case failed: tests/entrypoints/openai/chat_completion/test_completion_with_function_calling.py",
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/24936",
-          "author": "meiling6226",
-          "labels": [],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-12-07T09:50:10Z",
-          "updatedAt": "2026-12-07T10:47:32Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "",
-          "modelIds": [
-            "qwen3"
-          ],
-          "action": "opened",
-          "score": 6,
-          "titleZh": "[Bug][Upstream] unwatermarked sampling drops the 工具调用 in the watermarked Qwen3 case case failed: tests/entrypoints/openai/chat_completion/test_completion_with_function_calling.py",
-          "excerptZh": ""
-        }
-      ]
-    },
-    {
-      "id": "platform",
-      "name": "平台与通用",
-      "family": "平台与通用",
-      "items": [
-        {
-          "kind": "issue",
-          "number": 24945,
-          "title": "[Bug]: qwen4 35b 13b 910b4 上去掉 --mamba-cache-mode align 后，图片理解输出不正确",
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/24945",
-          "author": "zhongzhouTan-coder",
+          "kind": "pr",
+          "number": 25009,
+          "title": "[Refactor][Attention] Use CANN QLI and QSLI for DeepSeek V4.1",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25009",
+          "author": "pgzddxx",
           "labels": [
-            "bug"
+            "documentation",
+            "module:tests",
+            "module:ops"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-12-07T10:41:46Z",
-          "updatedAt": "2026-12-07T10:45:09Z",
+          "createdAt": "2026-12-07T16:36:01Z",
+          "updatedAt": "2026-12-08T10:02:40Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "",
-          "modelIds": [],
+          "excerpt": "Migrate the A3 DeepSeek-V4.1-Flash W4A8 candidate-aware indexer from the repository-local operators introduced by 21394 to CANN-native QLI and QSLI. QLI returns candidate block IDs and valid lengths. QSLI consumes both, including the valid ",
+          "modelIds": [
+            "ds-v4.1"
+          ],
           "action": "opened",
           "score": 6,
-          "titleZh": "[Bug] qwen4 35b 13b 910b4 上去掉 --mamba-缓存-mode 对齐 后，图片理解输出不正确",
-          "excerptZh": ""
+          "titleZh": "[Refactor][Attention] Use CANN QLI and QSLI for DeepSeek V4.1",
+          "excerptZh": "迁移 the A3 DeepSeek-V4.1-Flash W4A8 candidate-aware 索引器 from the repository-local operators introduced by 21394 to CANN-native QLI and QSLI. QLI returns candidate block IDs and valid lengths. QSLI consumes both, including the valid"
         },
         {
           "kind": "pr",
-          "number": 23875,
-          "title": "[BugFix][KV Pool] Check all replica GVAs in MemcacheBackend.batch_is_readable()",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/23875",
-          "author": "DHX98",
+          "number": 24506,
+          "title": "[Test] Add DeepSeek V4.1 Flash A5 single-node nightly performance coverage",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24506",
+          "author": "XiaoLi0915",
           "labels": [
-            "module:tests",
-            "ready-precise",
-            "ci-run"
+            "module:tests"
           ],
-          "state": "closed",
+          "state": "open",
           "draft": false,
-          "createdAt": "2026-11-30T08:15:03Z",
-          "updatedAt": "2026-12-07T10:10:57Z",
-          "closedAt": "2026-12-07T10:10:39Z",
-          "mergedAt": "2026-12-07T10:10:39Z",
+          "createdAt": "2026-12-03T12:08:36Z",
+          "updatedAt": "2026-12-08T10:01:25Z",
+          "closedAt": null,
+          "mergedAt": null,
           "comments": 0,
-          "excerpt": "MemcacheBackend.batch is readable() currently checks only int(gvas[0]) 0 ( memcache backend.py:572 ). On multi-replica SSD and DRAM entries, memcache hybrid returns type list=[2, 1] and gva list=[0, <dram gva ] . Because index 0 is 0 , batc",
-          "modelIds": [],
-          "action": "merged",
-          "score": 5,
-          "titleZh": "[BugFix][KV Pool] Check all replica GVAs in MemcacheBackend.batch_is_readable()",
-          "excerptZh": "[0][2, 1][0, <dram gva] MemcacheBackend.batch is readable() currently checks only int(gvas ) 0 ( memcache backend.py:572 ). On multi-replica SSD and DRAM entries, memcache hybrid returns type list= and gva list= . Because index 0 is 0 , batc"
+          "excerpt": "Supersedes 23438. Adds a performance-only nightly serving case for DeepSeek V4.1 Flash on an eight-device Ascend A5 runner. The earlier run completed GPQA but failed to load the original GSM8K dataset in offline mode. This case uses vllm-as",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Test] 新增 DeepSeek V4.1 Flash A5 single-node 夜间 performance coverage",
+          "excerptZh": "Supersedes 23438. Adds a performance-only 夜间 服务 case for DeepSeek V4.1 Flash on an eight-device Ascend A5 runner. The earlier run completed GPQA but failed to load the original GSM8K dataset in offline mode. This case uses vllm-as"
         }
       ]
     },
@@ -94,318 +68,257 @@
       "items": [
         {
           "kind": "pr",
-          "number": 24943,
-          "title": "[Performance][SpecDecode] Reuse DSpark device lengths for Kimi DFlash2 target DCP",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/24943",
-          "author": "sunny-rain-63",
+          "number": 15620,
+          "title": "[Performance][Ops] Kimi k3 Fuse recurrent KDA padding-tail zeroing",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/15620",
+          "author": "sustech-lz",
           "labels": [
-            "module:tests"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-12-07T10:33:51Z",
-          "updatedAt": "2026-12-07T10:35:51Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "Kimi K3.1 DFlash2 previously retained the speculative CPU length snapshot whenever the target used DCP, although the target SFA DCP path can consume exact device lengths just like DSpark. This PR: - Shares DSpark's target length-consumer va",
-          "modelIds": [
-            "kimi-k3"
-          ],
-          "action": "opened",
-          "score": 6,
-          "titleZh": "[Performance][SpecDecode] Reuse DSpark device lengths for Kimi DFlash2 target DCP",
-          "excerptZh": "Kimi K3.1 DFlash2 previously retained the 投机 CPU length snapshot whenever the target used DCP, although the target SFA DCP path can consume exact device lengths just like DSpark. This PR: - Shares DSpark's target length-consumer va"
-        },
-        {
-          "kind": "pr",
-          "number": 24892,
-          "title": "[BugFix][Kimi] Size GQA sliding draft blocks against paired cache pages",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/24892",
-          "author": "MAyang38",
-          "labels": [
-            "module:tests"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-12-07T07:53:32Z",
-          "updatedAt": "2026-12-07T10:22:26Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "Kimi K3.1 paired SFA/KDA targets can use much larger logical blocks than a GQA sliding-window draft. Giving each 128-token draft page a shared allocator ID can exhaust the shared pool while the corresponding target regions remain unused. Dr",
-          "modelIds": [
-            "kimi-k3"
-          ],
-          "action": "opened",
-          "score": 6,
-          "titleZh": "[BugFix][Kimi] Size GQA sliding draft blocks against paired 缓存 pages",
-          "excerptZh": "Kimi K3.1 paired SFA/KDA targets can use much larger logical blocks than a GQA sliding-window draft. Giving each 128-token draft page a 共享 allocator ID can exhaust the 共享 pool while the corresponding target regions remain unused. Dr"
-        },
-        {
-          "kind": "pr",
-          "number": 21903,
-          "title": "[Refactor][MRV2] Reuse unified KV cache allocation for Kimi K3 and K3.1Pro",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/21903",
-          "author": "yxk-fdu",
-          "labels": [
+            "documentation",
             "module:tests",
-            "ci-run"
+            "module:ops"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-11-15T03:05:21Z",
-          "updatedAt": "2026-12-07T10:30:52Z",
+          "createdAt": "2026-09-03T03:32:38Z",
+          "updatedAt": "2026-12-08T10:03:04Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "Port the Kimi K3 MRV2 changes onto the merged 21083 allocator ( e0ea2e623 ). MRV2 models whose text config reports kimi linear now use descriptor offsets and strides to build their cache views from the shared backing. - KDA uses the state s",
+          "excerpt": "This PR moves speculative-decode padding-tail zeroing from the Python path into both the generic and arch35 recurrent KDA kernels. The change: - Adds kernel-side ZeroPaddingTail() handling. - Removes the Python zero padded spec output() pat",
           "modelIds": [
             "kimi-k3"
           ],
           "action": "updated",
           "score": 3,
-          "titleZh": "[Refactor][MRV2] 为 Kimi K3 和 K3.1Pro 复用统一的 KV 缓存分配",
-          "excerptZh": "Port the Kimi K3 MRV2 changes onto the merged 21083 allocator ( e0ea2e623 ). MRV2 models whose text 配置 reports kimi linear now use descriptor offsets and strides to build their 缓存 views from the 共享 backing. - KDA uses the state s"
+          "titleZh": "[Performance][Ops] Kimi k3 融合 recurrent KDA padding-tail zeroing",
+          "excerptZh": "This PR moves 投机-解码 padding-tail zeroing from the Python path into both the generic and arch35 recurrent KDA 内核. The change: - Adds 内核-side ZeroPaddingTail() handling. - Removes the Python zero padded spec output() pat"
         },
         {
           "kind": "pr",
-          "number": 24716,
-          "title": "[Performance][Kimi] Add an A5 single-kernel O projection ReduceScatter",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/24716",
-          "author": "Dawn952",
+          "number": 14495,
+          "title": "[Ops][Feature] Enable MegaMoe for Kimi K3",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/14495",
+          "author": "qijiajin",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-08-18T08:52:27Z",
+          "updatedAt": "2026-12-08T09:59:32Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "This PR adds MegaMoe support for Kimi K2.5/Kimi3 on Ascend NPUs. The main changes include: - Integrates the CANN npu mega moe operator into the Kimi MoE execution path. - Supports the W4A8 quantized MoE path. - Handles Kimi-specific activat",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Ops][Feature] 启用 MegaMoe for Kimi K3",
+          "excerptZh": "This PR adds MegaMoe 支持 for Kimi K2.5/Kimi3 on Ascend NPUs. The main changes include: - Integrates the CANN npu mega moe operator into the Kimi MoE execution path. - Supports the W4A8 quantized MoE path. - Handles Kimi-specific activat"
+        },
+        {
+          "kind": "pr",
+          "number": 15393,
+          "title": "feat(model): add Kimi K3 reduced layer loading",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/15393",
+          "author": "MaybeChz",
+          "labels": [
+            "module:tests",
+            "module:core",
+            "merge-conflicts"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-08-31T08:15:27Z",
+          "updatedAt": "2026-12-08T09:58:06Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Adds a debug-only Kimi K3 reduced-layer loading mode controlled by VLLM ASCEND KIMI K3 MAX LOADED LAYERS . - Default 0 preserves the complete model. - A value in [1, num hidden layers] instantiates only decoder layers [0, N) . - Checkpoint",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "feat(model): 新增 Kimi K3 reduced layer 加载",
+          "excerptZh": "[1, num hidden layers] Adds a 调试-only Kimi K3 reduced-layer 加载 mode controlled by VLLM ASCEND KIMI K3 MAX LOADED LAYERS . - Default 0 preserves the complete model. - A value in instantiates only decoder layers [0, N) . - 检查点"
+        },
+        {
+          "kind": "pr",
+          "number": 15501,
+          "title": "[Performance][Ops] fuse residual add and layernorm into the Kimi K3 attention-residual triton kernel",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/15501",
+          "author": "Levi-JQ",
           "labels": [
             "module:tests",
             "module:ops"
           ],
           "state": "open",
-          "draft": true,
-          "createdAt": "2026-12-05T03:18:12Z",
-          "updatedAt": "2026-12-07T10:21:21Z",
+          "draft": false,
+          "createdAt": "2026-09-01T12:12:43Z",
+          "updatedAt": "2026-12-08T09:57:37Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "Fuse Kimi K3's BF16 attention output projection and ReduceScatter into one kimi mm reducescatter MIX launch on Ascend 950 (A5). The AIC performs the rank-local GEMM. The AIV performs the Direct-UB peer reduction, accumulates in FP32, and wr",
+          "excerpt": "very Kimi K3 decoder layer runs a fixed three-kernel AIV chain twice around its learned attention-residual mixture: All three operate on the same [num tokens, hidden] tensor, back to back. The Add and RmsNorm are pure memory round-trips aro",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][Ops] 融合 residual 新增 and layernorm into the Kimi K3 注意力-residual triton 内核",
+          "excerptZh": "[num tokens, hidden] very Kimi K3 decoder layer runs a 修复 three-内核 AIV chain twice around its learned 注意力-residual mixture: All three operate on the same tensor, back to back. The 新增 and RmsNorm are pure 显存 round-trips aro"
+        },
+        {
+          "kind": "pr",
+          "number": 14782,
+          "title": "[Feature][MLA] Support Kimi-K3 DCP decode on main",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/14782",
+          "author": "foraxe",
+          "labels": [
+            "module:tests",
+            "merge-conflicts"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-08-23T08:59:13Z",
+          "updatedAt": "2026-12-08T09:54:34Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "[Feature][MLA] Support Kimi-K3 DCP decode on main This is the current-main port of vLLM Ascend PR 14126, which targeted releases/v0.23.0 and validated the Kimi-K3 DCP path on Ascend A3. Kimi-K3 exposes 12 local MLA query heads under its TP/",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][MLA] 支持 Kimi-K3 DCP 解码 on main",
+          "excerptZh": "[Feature][MLA] 支持 Kimi-K3 DCP 解码 on main This is the current-main port of vLLM Ascend PR 14126, which targeted releases/v0.23.0 and validated the Kimi-K3 DCP path on Ascend A3. Kimi-K3 exposes 12 local MLA query heads under its TP/"
+        },
+        {
+          "kind": "pr",
+          "number": 15103,
+          "title": "[Feature][Model] Support reduced-layer Kimi K3 debug runs",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/15103",
+          "author": "qijiajin",
+          "labels": [
+            "module:tests",
+            "module:core",
+            "merge-conflicts"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-08-27T08:25:59Z",
+          "updatedAt": "2026-12-08T09:58:44Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "This PR adds an opt-in reduced-layer debug mode for Kimi K3 on top of the Kimi K3 support already merged in 14454. It allows storage-constrained functional bring-up to: - instantiate only the first N decoder layers; - skip checkpoint tensor",
           "modelIds": [
             "kimi-k3"
           ],
           "action": "updated",
           "score": 2,
-          "titleZh": "[Performance][Kimi] 新增 an A5 single-内核 O projection ReduceScatter",
-          "excerptZh": "融合 Kimi K3's BF16 注意力 output projection and ReduceScatter into one kimi mm reducescatter MIX launch on Ascend 950 (A5). The AIC performs the rank-local GEMM. The AIV performs the Direct-UB peer reduction, accumulates in FP32, and wr"
+          "titleZh": "[Feature][Model] 支持 reduced-layer Kimi K3 调试 runs",
+          "excerptZh": "This PR adds an opt-in reduced-layer 调试 mode for Kimi K3 on top of the Kimi K3 支持 already merged in 14454. It allows storage-constrained functional bring-up to: - instantiate only the first N decoder layers; - skip 检查点 tensor"
         },
         {
-          "kind": "issue",
-          "number": 24677,
-          "title": "[Doc]: HCCL_EXEC_TIMEOUT inconsistencies: 204/2040 values re-introduced after #23163 (PD tutorials, Kimi K3.1 Pro, recipes, SIT configs, zh_CN)",
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/24677",
-          "author": "Mitchellax",
+          "kind": "pr",
+          "number": 15103,
+          "title": "[Feature][Model] Support reduced-layer Kimi K3 debug runs",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/15103",
+          "author": "qijiajin",
           "labels": [
-            "documentation"
+            "module:tests",
+            "module:core",
+            "merge-conflicts"
           ],
           "state": "open",
-          "draft": false,
-          "createdAt": "2026-12-04T09:44:52Z",
-          "updatedAt": "2026-12-07T10:04:00Z",
+          "draft": true,
+          "createdAt": "2026-08-27T08:25:59Z",
+          "updatedAt": "2026-12-08T09:58:44Z",
           "closedAt": null,
           "mergedAt": null,
-          "comments": 1,
-          "excerpt": "PR 23163 (merged 2026-11-25) standardized all explicit export HCCL EXEC TIMEOUT assignments in model tutorials to 3600 (84 substitutions across 9 model docs). I verified that at the merge commit (a6c56dac63) Kimi-K3.1-Pro.md was fully stand",
+          "comments": 0,
+          "excerpt": "This PR adds an opt-in reduced-layer debug mode for Kimi K3 on top of the Kimi K3 support already merged in 14454. It allows storage-constrained functional bring-up to: - instantiate only the first N decoder layers; - skip checkpoint tensor",
           "modelIds": [
             "kimi-k3"
           ],
           "action": "updated",
-          "score": 0,
-          "titleZh": "[Doc] HCCL_EXEC_TIMEOUT inconsistencies: 204/2040 values re-introduced after #23163 (PD tutorials, Kimi K3.1 Pro, recipes, SIT configs, zh_CN)",
-          "excerptZh": "PR 23163 (merged 2026-11-25) standardized all explicit export HCCL EXEC TIMEOUT assignments in model tutorials to 3600 (84 substitutions across 9 model docs). I verified that at the 合并 commit (a6c56dac63) Kimi-K3.1-Pro.md was fully stand"
+          "score": 2,
+          "titleZh": "[Feature][Model] 支持 reduced-layer Kimi K3 调试 runs",
+          "excerptZh": "This PR adds an opt-in reduced-layer 调试 mode for Kimi K3 on top of the Kimi K3 支持 already merged in 14454. It allows storage-constrained functional bring-up to: - instantiate only the first N decoder layers; - skip 检查点 tensor"
         }
       ]
     },
     {
-      "id": "qwen3.6",
-      "name": "Qwen3.6",
+      "id": "qwen3-moe",
+      "name": "Qwen3 MoE",
       "family": "Qwen",
       "items": [
         {
           "kind": "pr",
-          "number": 24884,
-          "title": "[Cherry-pick][releases/v0.34.0][Doc] Add Qwen3.6-35B A3 PD deployment example (from #23959)",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/24884",
-          "author": "Jingluo-nan",
+          "number": 14905,
+          "title": "[Feature] Add ZEDA Qwen3 MoE++ (zero expert) support on Ascend",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/14905",
+          "author": "junjiewu153",
           "labels": [
-            "documentation",
-            "ci-run"
+            "module:ops",
+            "merge-conflicts"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-12-07T07:18:47Z",
-          "updatedAt": "2026-12-07T10:21:24Z",
+          "createdAt": "2026-08-25T06:22:42Z",
+          "updatedAt": "2026-12-08T10:01:37Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "Standalone cherry-pick of 23959 ( ace95fe4f9e081b33fd92323511f36f75b539aed ) to releases/v0.34.0 , based on release commit 11d74e46d . Adds the Qwen3.6-35B-A3B W8A8 A3 Prefill-Decode deployment example: a single-host 1P1D setup using four A",
+          "excerpt": "[Model] Add ZEDA Qwen3 MoE++ (zero expert) support on Ascend Summary Add support for ZEDA-Qwen3-30B-A3B-Dynamic (Qwen3 MoE++) model on vllm-ascend. This model extends standard Qwen3-30B-A3B with 64 additional \"zero experts\" (ZCE) that parti",
           "modelIds": [
-            "qwen3.6"
+            "qwen3-moe"
           ],
-          "action": "opened",
-          "score": 6,
-          "titleZh": "[Cherry-pick][releases/v0.34.0][Doc] 新增 Qwen3.6-35B A3 PD deployment example (from #23959)",
-          "excerptZh": "Standalone cherry-pick of 23959 ( ace95fe4f9e081b33fd92323511f36f75b539aed ) to releases/v0.34.0 , based on release commit 11d74e46d . Adds the Qwen3.6-35B-A3B W8A8 A3 预填充-解码 deployment example: a single-host 1P1D setup using four A"
-        },
-        {
-          "kind": "pr",
-          "number": 24869,
-          "title": "[Doc][Qwen3.6-35B-A3B] Document hybrid block-size derivation and prefix-cache hit-rate impact",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/24869",
-          "author": "zhuzhiyu2026",
-          "labels": [
-            "documentation",
-            "ci-run",
-            "ai-review",
-            "ai-review-passed"
-          ],
-          "state": "closed",
-          "draft": false,
-          "createdAt": "2026-12-07T06:55:52Z",
-          "updatedAt": "2026-12-07T09:59:03Z",
-          "closedAt": "2026-12-07T09:59:03Z",
-          "mergedAt": "2026-12-07T09:59:03Z",
-          "comments": 0,
-          "excerpt": "Same documentation gap as 24714, for the Qwen3.6-35B-A3B tutorial: the model uses the same hybrid attention architecture, so the effective block size is derived at startup (the --block-size CLI value acts only as a lower bound) and the deri",
-          "modelIds": [
-            "qwen3.6"
-          ],
-          "action": "merged",
-          "score": 4,
-          "titleZh": "[Doc][Qwen3.6-35B-A3B] 补充文档 hybrid block-size derivation and 前缀-缓存 hit-rate impact",
-          "excerptZh": "Same documentation gap as 24714, for the Qwen3.6-35B-A3B tutorial: the model uses the same hybrid 注意力 architecture, so the effective block size is derived at startup (the --block-size CLI value acts only as a lower bound) and the deri"
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature] 新增 ZEDA Qwen3 MoE++ (zero expert) 支持 on Ascend",
+          "excerptZh": "[Model] 新增 ZEDA Qwen3 MoE++ (zero expert) 支持 on Ascend Summary 新增 支持 for ZEDA-Qwen3-30B-A3B-Dynamic (Qwen3 MoE++) model on vllm-ascend. This model extends standard Qwen3-30B-A3B with 64 additional \"zero experts\" (ZCE) that parti"
         }
       ]
     },
     {
-      "id": "qwen3.8",
-      "name": "Qwen3.8",
-      "family": "Qwen",
+      "id": "llama",
+      "name": "Llama",
+      "family": "其他",
       "items": [
         {
           "kind": "pr",
-          "number": 24877,
-          "title": "[Feature][SpecDecode] Support Qwen4 (Qwen4Exp) DSpark and DFlash2 speculative decoding on Ascend",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/24877",
-          "author": "Liuchenbing-2026",
-          "labels": [
-            "module:tests",
-            "ci-run"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-12-07T07:13:08Z",
-          "updatedAt": "2026-12-07T09:55:24Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "Refs 24853 Qwen4Exp / Qwen4 ( Qwen/Qwen4-35B-A3B , Qwen/Qwen3.8-Flash-Next ) uses a hybrid KV-cache layout combining Gated DeltaNet (GDN) linear attention, Qwen Sparse Attention (QSA) with raw/compressed indexer rings, Hyper-Connections (HC",
-          "modelIds": [
-            "qwen3.8"
-          ],
-          "action": "opened",
-          "score": 6,
-          "titleZh": "[Feature][SpecDecode] 支持 Qwen4 (Qwen4Exp) DSpark and DFlash2 投机解码 on Ascend",
-          "excerptZh": "Refs 24853 Qwen4Exp / Qwen4 ( Qwen/Qwen4-35B-A3B , Qwen/Qwen3.8-Flash-Next ) uses a hybrid KV-缓存 layout combining Gated DeltaNet (GDN) linear 注意力, Qwen 稀疏 注意力 (QSA) with raw/compressed 索引器 rings, Hyper-Connections (HC"
-        }
-      ]
-    },
-    {
-      "id": "ds-v4.1",
-      "name": "DeepSeek V4.1",
-      "family": "DeepSeek",
-      "items": [
-        {
-          "kind": "issue",
-          "number": 23548,
-          "title": "[Bug]: deepseek v4.1 w4a8 accuracy degradation",
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/23548",
-          "author": "caibizhaung",
-          "labels": [
-            "bug",
-            "llm-model",
-            "deepseek"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-11-27T09:00:04Z",
-          "updatedAt": "2026-12-07T10:28:05Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 1,
-          "excerpt": "",
-          "modelIds": [
-            "ds-v4.1"
-          ],
-          "action": "updated",
-          "score": 5,
-          "titleZh": "[Bug] deepseek v4.1 w4a8 精度 degradation",
-          "excerptZh": ""
-        },
-        {
-          "kind": "pr",
-          "number": 21922,
-          "title": "[Feature] Support compact DeepSeek V4.1 decoder replay with SP and PCP",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/21922",
-          "author": "liuyao0",
+          "number": 24790,
+          "title": "[Model] Add MiniCPM5-1B/2B support on Ascend (A2, BF16, TP1)",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24790",
+          "author": "hereisaway",
           "labels": [
             "documentation",
-            "module:tests",
-            "module:ops",
-            "ready-precise",
-            "ci-run"
+            "module:tests"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-11-16T01:36:49Z",
-          "updatedAt": "2026-12-07T10:50:33Z",
+          "createdAt": "2026-12-06T07:18:51Z",
+          "updatedAt": "2026-12-08T09:59:44Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "DeepSeek V4.1 sliding-window replay (SWR) has two limitations on main: 1. SWR cannot run with FlashComm1 enabled. 2. With prefill context parallelism (PCP), each rank runs the decoder tail on the replay tokens it already owns. When a reques",
+          "excerpt": "What this PR does Adds Ascend support / acceptance materials for MiniCPM5-1B and MiniCPM5-2B (OpenBMB MiniCPM5 dense series). Both are standard LlamaForCausalLM checkpoints ( model type=llama ), so they run on the generic Ascend Llama path ",
           "modelIds": [
-            "ds-v4.1"
+            "llama"
           ],
           "action": "updated",
           "score": 3,
-          "titleZh": "[Feature] 支持 compact DeepSeek V4.1 decoder replay with SP and PCP",
-          "excerptZh": "DeepSeek V4.1 sliding-window replay (SWR) has two limitations on main: 1. SWR cannot run with FlashComm1 启用. 2. With 预填充 context parallelism (PCP), each rank runs the decoder tail on the replay tokens it already owns. When a reques"
-        },
-        {
-          "kind": "pr",
-          "number": 24606,
-          "title": "[Feature] Add cross-DP HBM Engram for DeepSeek V4.1 on Ascend 950",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/24606",
-          "author": "GDzhu01",
-          "labels": [
-            "documentation",
-            "module:tests",
-            "module:ops",
-            "module:core",
-            "module:tools",
-            "ready-precise",
-            "ci-run"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-12-04T04:07:26Z",
-          "updatedAt": "2026-12-07T10:34:42Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "Implements step 3 of the DeepSeek V4.1 Flash performance roadmap ( 24571). This extracts the Engram changes from the integrated fork revision d5b83dd onto upstream main . The shared Engram backend design discussion is tracked in 19970. - Wi",
-          "modelIds": [
-            "ds-v4.1"
-          ],
-          "action": "updated",
-          "score": 3,
-          "titleZh": "[Feature] 新增 cross-DP HBM Engram for DeepSeek V4.1 on Ascend 950",
-          "excerptZh": "Implements step 3 of the DeepSeek V4.1 Flash performance roadmap ( 24571). This extracts the Engram changes from the integrated fork revision d5b83dd onto upstream main . The 共享 Engram backend design discussion is tracked in 19970. - Wi"
+          "titleZh": "[Model] 新增 MiniCPM5-1B/2B 支持 on Ascend (A2, BF16, TP1)",
+          "excerptZh": "What this PR does Adds Ascend 支持 / acceptance materials for MiniCPM5-1B and MiniCPM5-2B (OpenBMB MiniCPM5 dense series). Both are standard LlamaForCausalLM 检查点 ( model type=llama ), so they run on the generic Ascend Llama path"
         }
       ]
     },
@@ -416,57 +329,121 @@
       "items": [
         {
           "kind": "pr",
-          "number": 22688,
-          "title": "[BugFix][Quantization] Use ceil scaling for Qwen3.5 MXFP8 quantization",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/22688",
-          "author": "CZT0",
+          "number": 23375,
+          "title": "[Refactor] Use unified KV cache allocation for Qwen GQA and GDN",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23375",
+          "author": "Spicy-Stick",
           "labels": [
             "module:tests",
-            "module:ops",
-            "module:quantization"
+            "ready-precise",
+            "ci-run"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-11-20T16:05:18Z",
-          "updatedAt": "2026-12-07T10:31:54Z",
+          "createdAt": "2026-11-26T07:35:28Z",
+          "updatedAt": "2026-12-08T09:57:01Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "Use ceil scaling ( scale alg=1 ) for Qwen3.5 MXFP8 weights and activations on Ascend 950 while preserving the existing MC2 communication mode ( mode=4 ). With floor/max-exponent scaling ( scale alg=0 ), DynamicMxQuantV3 clamps values in [44",
+          "excerpt": "This PR extends the unified Model Runner V2 KV cache allocator to Qwen models with qwen3 5 text or qwen3 5 moe text text configs. This includes Qwen3.5 dense and MoE variants and Qwen3.6 checkpoints that use those configs. Dense GQA KV tens",
           "modelIds": [
             "qwen3.5"
           ],
           "action": "updated",
           "score": 3,
-          "titleZh": "[BugFix][Quantization] Use ceil scaling for Qwen3.5 MXFP8 量化",
-          "excerptZh": "Use ceil scaling ( scale alg=1 ) for Qwen3.5 MXFP8 权重 and activations on Ascend 950 while preserving the existing MC2 通信 mode ( mode=4 ). With floor/max-exponent scaling ( scale alg=0 ), DynamicMxQuantV3 clamps values in [44"
+          "titleZh": "[Refactor] 对 Qwen GQA 和 GDN 使用统一的 KV 缓存分配",
+          "excerptZh": "This PR extends the unified Model Runner V2 KV 缓存 allocator to Qwen models with qwen3 5 text or qwen3 5 moe text text configs. This includes Qwen3.5 dense and MoE variants and Qwen3.6 检查点 that use those configs. Dense GQA KV tens"
         },
         {
           "kind": "pr",
-          "number": 22688,
-          "title": "[BugFix][Quantization] Use ceil scaling for Qwen3.5 MXFP8 quantization",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/22688",
-          "author": "CZT0",
+          "number": 15322,
+          "title": "[Kernel][Model] Integrate FLA fused GDN for Qwen3.5/Qwen3.6 on A2/A3/A5",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/15322",
+          "author": "pantszhang",
           "labels": [
+            "documentation",
             "module:tests",
             "module:ops",
-            "module:quantization"
+            "module:core",
+            "module:quantization",
+            "merge-conflicts"
           ],
           "state": "open",
-          "draft": false,
-          "createdAt": "2026-11-20T16:05:18Z",
-          "updatedAt": "2026-12-07T10:31:54Z",
+          "draft": true,
+          "createdAt": "2026-08-29T11:50:44Z",
+          "updatedAt": "2026-12-08T10:00:40Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "Use ceil scaling ( scale alg=1 ) for Qwen3.5 MXFP8 weights and activations on Ascend 950 while preserving the existing MC2 communication mode ( mode=4 ). With floor/max-exponent scaling ( scale alg=0 ), DynamicMxQuantV3 clamps values in [44",
+          "excerpt": "This draft PR integrates the third-party flash-linear-attention-npu fused GDN path for Qwen3.5/Qwen3.6 and generalizes the hardware routing from the original A5 implementation to A2, A3, and A5. - Adds semantic hardware routing ( get fla gd",
           "modelIds": [
+            "qwen3.6",
             "qwen3.5"
           ],
           "action": "updated",
+          "score": 2,
+          "titleZh": "[Kernel][Model] Integrate FLA 融合 GDN for Qwen3.5/Qwen3.6 on A2/A3/A5",
+          "excerptZh": "This draft PR integrates the third-party flash-linear-注意力-npu 融合 GDN path for Qwen3.5/Qwen3.6 and generalizes the hardware 路由 from the original A5 implementation to A2, A3, and A5. - Adds semantic hardware 路由 ( get fla gd"
+        }
+      ]
+    },
+    {
+      "id": "gemma4",
+      "name": "Gemma4",
+      "family": "Gemma",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 12884,
+          "title": "[BugFix] Support Gemma4 E2B and E4B on Ascend",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/12884",
+          "author": "ZhaXionghui",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "merge-conflicts"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-07-26T10:24:39Z",
+          "updatedAt": "2026-12-08T09:55:32Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Summary - Route 256- and 512-dimension TND prefill attention through the compatible npu fusion attention fallback. - Add Gemma 4 E2B-IT and E4B-IT accuracy configurations, including 1,000-sample GSM8K baselines. - Document supported Gemma 4",
+          "modelIds": [
+            "gemma4"
+          ],
+          "action": "updated",
           "score": 3,
-          "titleZh": "[BugFix][Quantization] Use ceil scaling for Qwen3.5 MXFP8 量化",
-          "excerptZh": "Use ceil scaling ( scale alg=1 ) for Qwen3.5 MXFP8 权重 and activations on Ascend 950 while preserving the existing MC2 通信 mode ( mode=4 ). With floor/max-exponent scaling ( scale alg=0 ), DynamicMxQuantV3 clamps values in [44"
+          "titleZh": "[BugFix] 支持 Gemma4 E2B and E4B on Ascend",
+          "excerptZh": "Summary - Route 256- and 512-dimension TND 预填充 注意力 through the compatible npu fusion 注意力 fallback. - 新增 Gemma 4 E2B-IT and E4B-IT 精度 configurations, including 1,000-sample GSM8K baselines. - 补充文档 supported Gemma 4"
+        },
+        {
+          "kind": "pr",
+          "number": 12530,
+          "title": "[Test] Restore custom MoE init routing for A2 accuracy validation",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/12530",
+          "author": "Alex-stack-hub",
+          "labels": [
+            "module:tests",
+            "merge-conflicts"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-07-22T02:33:54Z",
+          "updatedAt": "2026-12-08T09:56:11Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "This PR temporarily reverts 12305 and restores the previous npu moe init routing custom implementation for an A/B validation of the A2 Gemma4 MoE accuracy regression. The preceding experiment that only removed torch.abs from npu moe token u",
+          "modelIds": [
+            "gemma4"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Test] 恢复 custom MoE init 路由 for A2 精度 validation",
+          "excerptZh": "This PR temporarily reverts 12305 and restores the previous npu moe init 路由 custom implementation for an A/B validation of the A2 Gemma4 MoE 精度 回退. The preceding experiment that only 移除 torch.abs from npu moe token u"
         }
       ]
     },
@@ -477,29 +454,125 @@
       "items": [
         {
           "kind": "pr",
-          "number": 24561,
-          "title": "[BugFix][DeepSeek] Fix graph-mode asymmetries for DSV4.1 Hybrid layerwise KV transfer",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/24561",
-          "author": "LeiW777",
+          "number": 14877,
+          "title": "[Refactor][DSA] Reuse DynamicQuant output for W8A8 multistream projections",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/14877",
+          "author": "Zlzzzupup",
           "labels": [
-            "module:tests",
-            "ci-run"
+            "merge-conflicts"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-12-04T01:35:34Z",
-          "updatedAt": "2026-12-07T10:01:43Z",
+          "createdAt": "2026-08-25T02:17:28Z",
+          "updatedAt": "2026-12-08T09:54:15Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "What this PR does DeepSeek-V4.1-Flash Hybrid (PD kv both + memcache layerwise + FULL DECODE ONLY + DSpark) fails to start and to serve on A5 with three distinct graph-mode asymmetry failures. All three are caused by code paths that behave d",
+          "excerpt": "In the DeepSeek-V4 DSA multistream path, wq a and wkv independently run DynamicQuant on the same hidden states when both projections use W8A8 dynamic quantization. This PR reuses wq a's native quantized activation and per-token scale for wk",
           "modelIds": [
             "ds-v4"
           ],
           "action": "updated",
           "score": 3,
-          "titleZh": "[BugFix][DeepSeek] 修复 graph-mode asymmetries for DSV4.1 Hybrid layerwise KV transfer",
-          "excerptZh": "What this PR does DeepSeek-V4.1-Flash Hybrid (PD kv both + memcache layerwise + FULL 解码 ONLY + DSpark) fails to start and to serve on A5 with three distinct graph-mode asymmetry failures. All three are 导致 by code paths that behave d"
+          "titleZh": "[Refactor][DSA] Reuse DynamicQuant output for W8A8 multistream projections",
+          "excerptZh": "In the DeepSeek-V4 DSA multistream path, wq a and wkv independently run DynamicQuant on the same hidden states when both projections use W8A8 dynamic 量化. This PR reuses wq a's native quantized activation and per-token scale for wk"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.6",
+      "name": "Qwen3.6",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 15322,
+          "title": "[Kernel][Model] Integrate FLA fused GDN for Qwen3.5/Qwen3.6 on A2/A3/A5",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/15322",
+          "author": "pantszhang",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:quantization",
+            "merge-conflicts"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-08-29T11:50:44Z",
+          "updatedAt": "2026-12-08T10:00:40Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "This draft PR integrates the third-party flash-linear-attention-npu fused GDN path for Qwen3.5/Qwen3.6 and generalizes the hardware routing from the original A5 implementation to A2, A3, and A5. - Adds semantic hardware routing ( get fla gd",
+          "modelIds": [
+            "qwen3.6",
+            "qwen3.5"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Kernel][Model] Integrate FLA 融合 GDN for Qwen3.5/Qwen3.6 on A2/A3/A5",
+          "excerptZh": "This draft PR integrates the third-party flash-linear-注意力-npu 融合 GDN path for Qwen3.5/Qwen3.6 and generalizes the hardware 路由 from the original A5 implementation to A2, A3, and A5. - Adds semantic hardware 路由 ( get fla gd"
+        }
+      ]
+    },
+    {
+      "id": "kimi-k2",
+      "name": "Kimi K2",
+      "family": "Kimi",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 15316,
+          "title": "[CI] update baseline for nightly single-node case: Kimi-K2-Thinking.yaml",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/15316",
+          "author": "czydyy",
+          "labels": [
+            "module:tests",
+            "merge-conflicts"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-08-29T09:07:14Z",
+          "updatedAt": "2026-12-08T09:58:25Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "update baseline for nightly single-node case: Kimi-K2-Thinking.yaml no run the case nightly - vLLM main:",
+          "modelIds": [
+            "kimi-k2"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[CI] 更新 baseline for 夜间 single-node case: Kimi-K2-Thinking.yaml",
+          "excerptZh": "更新 baseline for 夜间 single-node case: Kimi-K2-Thinking.yaml no run the case 夜间 - vLLM main:"
+        },
+        {
+          "kind": "pr",
+          "number": 15316,
+          "title": "[CI] update baseline for nightly single-node case: Kimi-K2-Thinking.yaml",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/15316",
+          "author": "czydyy",
+          "labels": [
+            "module:tests",
+            "merge-conflicts"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-08-29T09:07:14Z",
+          "updatedAt": "2026-12-08T09:58:25Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "update baseline for nightly single-node case: Kimi-K2-Thinking.yaml no run the case nightly - vLLM main:",
+          "modelIds": [
+            "kimi-k2"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[CI] 更新 baseline for 夜间 single-node case: Kimi-K2-Thinking.yaml",
+          "excerptZh": "更新 baseline for 夜间 single-node case: Kimi-K2-Thinking.yaml no run the case 夜间 - vLLM main:"
         }
       ]
     }

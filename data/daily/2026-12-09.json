@@ -1,0 +1,508 @@
+{
+  "day": "2026-12-09",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "ds-v4.1",
+      "name": "DeepSeek V4.1",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 25211,
+          "title": "[Performance][Model] Enable fused rotated Engram gate on Ascend A2",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25211",
+          "author": "YujianGuo",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-08T16:33:20Z",
+          "updatedAt": "2026-12-08T17:03:52Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "The DeepSeek-V4.1 Engram hot path on A2 uses the PyTorch sequence for RMS statistics, the weighted dot product, the signed gate, token masking and residual injection. Enable the existing chunked Triton gate for shared-block QuaRot checkpoin",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "opened",
+          "score": 5,
+          "titleZh": "[Performance][Model] 启用 融合 rotated Engram gate on Ascend A2",
+          "excerptZh": "The DeepSeek-V4.1 Engram hot path on A2 uses the PyTorch 序列 for RMS statistics, the weighted dot product, the signed gate, token masking and residual injection. 启用 the existing chunked Triton gate for 共享-block QuaRot checkpoin"
+        },
+        {
+          "kind": "pr",
+          "number": 24148,
+          "title": "[Feature] Integrate November DeepGEMM MegaMoE and MegaGate on Ascend 950",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24148",
+          "author": "linfeng-yuan",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:quantization"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-01T14:05:17Z",
+          "updatedAt": "2026-12-08T18:23:03Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Add the DeepGEMM MegaMoE backend for DeepSeek V4.1 on Ascend 950. On eligible target and DSpark FFN layers, MegaMHC emits BF16 for MegaGate and writes MXFP8 activation and packed scale directly into the symmetric buffer. MegaGate writes rou",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature] Integrate November DeepGEMM MegaMoE and MegaGate on Ascend 950",
+          "excerptZh": "新增 the DeepGEMM MegaMoE backend for DeepSeek V4.1 on Ascend 950. On eligible target and DSpark FFN layers, MegaMHC emits BF16 for MegaGate and writes MXFP8 activation and packed scale directly into the symmetric buffer. MegaGate writes rou"
+        },
+        {
+          "kind": "pr",
+          "number": 24482,
+          "title": "[Performance][DeepSeek-V4.1] Prepare and score C1/C2 MQA decode indices",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24482",
+          "author": "dragondream-chen",
+          "labels": [
+            "documentation",
+            "ci/build",
+            "module:tests",
+            "module:ops",
+            "merge-conflicts"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-03T09:57:31Z",
+          "updatedAt": "2026-12-08T16:35:57Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Implements the C1/C2 MQA portion of step 6 of 24571 through the validated baseline d5b83dd35. Read the existing split K/scale pages with paged DeepGEMM MQA and select Top-K with DeepSelect. Reuse candidate blocks across compatible C1 layers",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][DeepSeek-V4.1] Prepare and score C1/C2 MQA 解码 indices",
+          "excerptZh": "Implements the C1/C2 MQA portion of step 6 of 24571 through the validated baseline d5b83dd35. Read the existing 拆分 K/scale pages with paged DeepGEMM MQA and select Top-K with DeepSelect. Reuse candidate blocks across compatible C1 layers"
+        },
+        {
+          "kind": "pr",
+          "number": 24480,
+          "title": "[Performance][DeepSeek-V4.1] Optimize replicated BF16 LMHead on Ascend 950",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24480",
+          "author": "dragondream-chen",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "merge-conflicts",
+            "ready-precise"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-03T09:57:30Z",
+          "updatedAt": "2026-12-08T16:35:54Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Optimizes the replicated BF16 vocabulary projection for DeepSeek V4.1 target and DSpark models on Ascend 950. The DeepGEMM kernel is used for 192- and 256-row inputs with TP=1. This covers the LMHead portion of step 4 in 24571. Native Flash",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][DeepSeek-V4.1] 优化 replicated BF16 LMHead on Ascend 950",
+          "excerptZh": "Optimizes the replicated BF16 vocabulary projection for DeepSeek V4.1 target and DSpark models on Ascend 950. The DeepGEMM 内核 is used for 192- and 256-row inputs with TP=1. This covers the LMHead portion of step 4 in 24571. Native Flash"
+        },
+        {
+          "kind": "pr",
+          "number": 23856,
+          "title": "fix: support BF16 non-packed KV cache for DeepSeek V4.1",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23856",
+          "author": "shiyuan680",
+          "labels": [],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-30T07:17:39Z",
+          "updatedAt": "2026-12-08T16:35:38Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Explicit --kv-cache-dtype bfloat16 on A5 previously stayed on the packed MXFP8/FP4 cache ABI, so the BF16 SparseFlashMla path could not be selected. Route cache layout decisions through use v41 packed cache() and get v41 packed cache ops():",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "修复: 支持 BF16 non-packed KV 缓存 for DeepSeek V4.1",
+          "excerptZh": "Explicit --kv-缓存-dtype bfloat16 on A5 previously stayed on the packed MXFP8/FP4 缓存 ABI, so the BF16 SparseFlashMla path could not be selected. Route 缓存 layout decisions through use v41 packed 缓存() and get v41 packed 缓存 ops():"
+        },
+        {
+          "kind": "pr",
+          "number": 24033,
+          "title": "[Test] Add A5 KV pool watch for P2 P4 P7",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24033",
+          "author": "lizy124",
+          "labels": [
+            "ci/build",
+            "module:tests",
+            "module:ops",
+            "ready-a5",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-01T06:46:56Z",
+          "updatedAt": "2026-12-08T22:55:35Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Summary - Split P2, P4 and P7 from 22953 into an independent change; the original PR is unchanged. - Add the DeepSeek-V4.1 A5 pool cases and the required runner/CI plumbing. P8 and P9 are intentionally excluded. - Preserve the mainline 8-wa",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": -1,
+          "titleZh": "[Test] 新增 A5 KV pool watch for P2 P4 P7",
+          "excerptZh": "Summary - 拆分 P2, P4 and P7 from 22953 into an independent change; the original PR is unchanged. - 新增 the DeepSeek-V4.1 A5 pool cases and the 必填 runner/CI plumbing. P8 and P9 are intentionally excluded. - Preserve the mainline 8-wa"
+        }
+      ]
+    },
+    {
+      "id": "qwen3",
+      "name": "Qwen3",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 25210,
+          "title": "[Feature][A3][v0.34.0] Enable Kimi GQA DSpark with Ascend 910 FA3",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25210",
+          "author": "jcy1112",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:core"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-08T16:32:26Z",
+          "updatedAt": "2026-12-08T16:34:42Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Kimi K3.1 can use a BF16 Qwen3 GQA DSpark draft alongside quantized target KV. The draft needs independent sliding-window block tables and dense K/V planes for paged GQA on Ascend 910. - Select the existing device-tiling FA3 backend for the",
+          "modelIds": [
+            "qwen3",
+            "kimi-k3"
+          ],
+          "action": "opened",
+          "score": 5,
+          "titleZh": "[Feature][A3][v0.34.0] 启用 Kimi GQA DSpark with Ascend 910 FA3",
+          "excerptZh": "Kimi K3.1 can use a BF16 Qwen3 GQA DSpark draft alongside quantized target KV. The draft needs independent sliding-window 块表 and dense K/V planes for paged GQA on Ascend 910. - Select the existing device-tiling FA3 backend for the"
+        }
+      ]
+    },
+    {
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "family": "Kimi",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 25210,
+          "title": "[Feature][A3][v0.34.0] Enable Kimi GQA DSpark with Ascend 910 FA3",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25210",
+          "author": "jcy1112",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:core"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-08T16:32:26Z",
+          "updatedAt": "2026-12-08T16:34:42Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Kimi K3.1 can use a BF16 Qwen3 GQA DSpark draft alongside quantized target KV. The draft needs independent sliding-window block tables and dense K/V planes for paged GQA on Ascend 910. - Select the existing device-tiling FA3 backend for the",
+          "modelIds": [
+            "qwen3",
+            "kimi-k3"
+          ],
+          "action": "opened",
+          "score": 5,
+          "titleZh": "[Feature][A3][v0.34.0] 启用 Kimi GQA DSpark with Ascend 910 FA3",
+          "excerptZh": "Kimi K3.1 can use a BF16 Qwen3 GQA DSpark draft alongside quantized target KV. The draft needs independent sliding-window 块表 and dense K/V planes for paged GQA on Ascend 910. - Select the existing device-tiling FA3 backend for the"
+        },
+        {
+          "kind": "pr",
+          "number": 24716,
+          "title": "[Performance][Kimi] Add an A5 single-kernel O projection ReduceScatter",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24716",
+          "author": "Dawn952",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "ready-a5",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-05T03:18:12Z",
+          "updatedAt": "2026-12-08T17:42:46Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Fuse Kimi K3's BF16 attention output projection and ReduceScatter into one kimi mm reducescatter MIX launch on Ascend 950 (A5). The AIC performs the rank-local GEMM. The AIV performs the Direct-UB peer reduction, accumulates in FP32, and wr",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][Kimi] 新增 an A5 single-内核 O projection ReduceScatter",
+          "excerptZh": "融合 Kimi K3's BF16 注意力 output projection and ReduceScatter into one kimi mm reducescatter MIX launch on Ascend 950 (A5). The AIC performs the rank-local GEMM. The AIV performs the Direct-UB peer reduction, accumulates in FP32, and wr"
+        },
+        {
+          "kind": "pr",
+          "number": 25061,
+          "title": "[Performance][Kimi][v0.34.0] Backport the A5 single-kernel O projection ReduceScatter",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25061",
+          "author": "Dawn952",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "ready-a5",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-08T04:33:35Z",
+          "updatedAt": "2026-12-08T17:12:15Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Backports the Kimi K3 A5 output projection from 24716 at e5b5a59 to releases/v0.34.0 . The change fuses rank-local BF16 output projection and ReduceScatter into one Ascend 950 MIX launch, with the same SP and LocalTP selection, fallback, an",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][Kimi][v0.34.0] Backport the A5 single-内核 O projection ReduceScatter",
+          "excerptZh": "Backports the Kimi K3 A5 output projection from 24716 at e5b5a59 to releases/v0.34.0 . The change fuses rank-local BF16 output projection and ReduceScatter into one Ascend 950 MIX launch, with the same SP and LocalTP selection, fallback, an"
+        },
+        {
+          "kind": "pr",
+          "number": 25099,
+          "title": "[Performance][MoE] Isolate Kimi shared GMM1 layout in a private MXFP8 subclass",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25099",
+          "author": "EricJQ",
+          "labels": [
+            "module:tests",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-08T07:31:35Z",
+          "updatedAt": "2026-12-08T17:12:03Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Kimi K3's MXFP8 shared-expert gate/up projection can run alongside MoE dispatch. The generic post-load path materializes a contiguous [K, N] weight before converting it to NZ, which can select the CANN Stream-K path and consume auxiliary AI",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][MoE] Isolate Kimi 共享 GMM1 layout in a private MXFP8 subclass",
+          "excerptZh": "[K, N] Kimi K3's MXFP8 共享-expert gate/up projection can run alongside MoE dispatch. The generic post-load path materializes a contiguous 权重 before converting it to NZ, which can select the CANN Stream-K path and consume auxiliary AI"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4",
+      "name": "DeepSeek V4",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 21142,
+          "title": "[Attention][Feature] Add prefill indexer row sharding for DeepSeek-V4 on pure-TP deployments",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21142",
+          "author": "boes129",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-06T02:45:05Z",
+          "updatedAt": "2026-12-08T22:57:02Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "On pure-TP deployments every tensor-parallel rank runs the DeepSeek V4 C4 lightning indexer over all prefill rows with the same replicated projections, so the scoring and TopK work is repeated tensor parallel size times. This PR gives each",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[注意][Feature] 为纯 TP 部署的 DeepSeek-V4 添加预填充索引器行分片",
+          "excerptZh": "On pure-TP deployments every tensor-parallel rank runs the DeepSeek V4 C4 lightning 索引器 over all 预填充 rows with the same replicated projections, so the scoring and TopK work is repeated 张量并行 size times. This PR gives each"
+        },
+        {
+          "kind": "pr",
+          "number": 21896,
+          "title": "[Performance][DSV4.1] Capture native decode metadata with first-consumer SWA priority",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21896",
+          "author": "KeyanHu-git",
+          "labels": [
+            "module:tests",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-14T19:32:20Z",
+          "updatedAt": "2026-12-08T17:23:30Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "On non-packed-cache (native) DeepSeek-V4.1-Flash FULL DECODE ONLY execution, main currently restricts TargetDeviceMetadata to the A5 packed-cache backend, leaving native slot coordinate conversion, C2 compressed lengths, and SMLA / QLI meta",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][DSV4.1] Capture native 解码 元数据 with first-consumer SWA priority",
+          "excerptZh": "On non-packed-缓存 (native) DeepSeek-V4.1-Flash FULL 解码 ONLY execution, main currently restricts TargetDeviceMetadata to the A5 packed-缓存 backend, leaving native slot coordinate conversion, C2 compressed lengths, and SMLA / QLI meta"
+        },
+        {
+          "kind": "pr",
+          "number": 24581,
+          "title": "[Feature]Bundle FlashMLA sparse-attention operators for Ascend 950",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24581",
+          "author": "BBBaBoo",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:tools"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-04T02:41:13Z",
+          "updatedAt": "2026-12-08T16:36:02Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Bundles the FlashMLA Ascend sparse-attention operators used by the DeepSeek V4 family into the A5 wheel: CMake fetches a pinned upstream revision, a small builder compiles it, and the resulting library is installed next to vllm ascend C.so ",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature] Bundle FlashMLA 稀疏-注意力 operators for Ascend 950",
+          "excerptZh": "Bundles the FlashMLA Ascend 稀疏-注意力 operators used by the DeepSeek V4 family into the A5 wheel: CMake fetches a pinned upstream revision, a small builder compiles it, and the resulting library is installed next to vllm ascend C.so"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8",
+      "name": "Qwen3.8",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 25046,
+          "title": "[Feature] Support HND KV cache layout end-to-end in Qwen4 QSA",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25046",
+          "author": "Nothing-98",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-08T03:28:16Z",
+          "updatedAt": "2026-12-08T17:54:45Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Adds end-to-end HND ( BLHNC / HND / LBHNC ) KV cache layout support across the Qwen4Exp / Qwen3.8 QSA path so multi-head TP=1 ( num kv heads=2 ) and heterogeneous-TP P/D deployments work natively with MooncakeConnectorV2 (without requiring ",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature] 支持 HND KV 缓存 layout end-to-end in Qwen4 QSA",
+          "excerptZh": "Adds end-to-end HND ( BLHNC / HND / LBHNC ) KV 缓存 layout 支持 across the Qwen4Exp / Qwen3.8 QSA path so multi-head TP=1 ( num kv heads=2 ) and heterogeneous-TP P/D deployments work natively with MooncakeConnectorV2 (without requiring"
+        },
+        {
+          "kind": "pr",
+          "number": 25214,
+          "title": "[Test] Add Qwen3.8-27B E2E coverage for FIA, MTP and DSPARK",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25214",
+          "author": "yeatschou0-ui",
+          "labels": [
+            "module:tests",
+            "merge-conflicts"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-08T17:09:20Z",
+          "updatedAt": "2026-12-08T17:10:56Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Adds two-card E2E test coverage for Qwen3.8-27B on Ascend NPU: - tests/e2e/pull request/two card/test qwen3 8 27b fia.py : multimodal generation with the FIA op in eager mode, plus MRV2 encoder ACL graph capture (2 cases) - tests/e2e/pull r",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "opened",
+          "score": 3,
+          "titleZh": "[Test] 新增 Qwen3.8-27B E2E coverage for FIA, MTP and DSPARK",
+          "excerptZh": "Adds two-card E2E test coverage for Qwen3.8-27B on Ascend NPU: - tests/e2e/pull request/two card/test qwen3 8 27b fia.py : multimodal generation with the FIA op in eager 模式, plus MRV2 encoder ACL graph capture (2 cases) - tests/e2e/pull r"
+        },
+        {
+          "kind": "pr",
+          "number": 25161,
+          "title": "[Feature][Qwen4Exp] Add RecoverSSM binding and synchronous recovery graphs",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25161",
+          "author": "zsponly",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-08T11:33:34Z",
+          "updatedAt": "2026-12-08T16:48:45Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Summary Bind the Ascend A5 TileLang GDN RecoverSSM operators (depends on 25160, merge second) to Qwen4Exp models ( Qwen3.8-Flash-Next , plus Qwen4-35B-A3B / Qwen4MoeForConditionalGeneration when registered onto vllm ascend.models.qwen4 exp ",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Feature][Qwen4Exp] 新增 RecoverSSM binding and synchronous recovery graphs",
+          "excerptZh": "Summary Bind the Ascend A5 TileLang GDN RecoverSSM operators (depends on 25160, 合并 second) to Qwen4Exp models ( Qwen3.8-Flash-Next , plus Qwen4-35B-A3B / Qwen4MoeForConditionalGeneration when registered onto vllm ascend.models.qwen4 exp"
+        }
+      ]
+    }
+  ]
+}
