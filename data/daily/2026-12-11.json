@@ -1,0 +1,380 @@
+{
+  "day": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "ds-v4.1",
+      "name": "DeepSeek V4.1",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 24713,
+          "title": "[Bug] TurboQuant turboquant_4bit_nc gate excludes DeepSeek V4.1 (deepseek_v41) — feature gap + two op-level blockers",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/24713",
+          "author": "chainet",
+          "labels": [
+            "feature request",
+            "triaged",
+            "llm-model",
+            "deepseek-v4",
+            "dsv4.1"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-05T02:29:31Z",
+          "updatedAt": "2026-12-10T19:34:37Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 4,
+          "excerpt": "Environment - vllm-ascend: v0.32.0rc1, CANN 9.2.1, Atlas 300I A2 (8×910B4-1) - Model: DeepSeek-V4.1-Flash W4A8 (model type=deepseek v41, head dim=512, qk rope head dim=64, index topk=512, sliding window=128, 3×nextn MTP layers) Findings (pr",
+          "modelIds": [
+            "ds-v4.1",
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 6,
+          "titleZh": "[Bug] TurboQuant turboquant_4bit_nc gate excludes DeepSeek V4.1 (deepseek_v41) — feature gap + two op-level blockers",
+          "excerptZh": "Environment - vllm-ascend: v0.32.0rc1, CANN 9.2.1, Atlas 300I A2 (8×910B4-1) - Model: DeepSeek-V4.1-Flash W4A8 (model type=deepseek v41, head dim=512, qk rope head dim=64, index topk=512, sliding window=128, 3×nextn MTP layers) Findings (pr"
+        },
+        {
+          "kind": "pr",
+          "number": 25380,
+          "title": "[Feature][KV Transfer] Generalized heterogeneous P/D KV export (GLM sparse attention + DeepSeek-V4.1)",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25380",
+          "author": "yancqiang",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:quantization"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-12-09T13:11:55Z",
+          "updatedAt": "2026-12-10T17:13:54Z",
+          "closedAt": "2026-12-10T17:13:50Z",
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "1. Motivation Prefill and decode want different KV formats: prefill favors accuracy (C8/BF16), decode favors capacity and bandwidth (TQ4). Upstream currently forces both sides of a P/D pair onto the same dtype, so users have to give up one ",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "closed",
+          "score": 4,
+          "titleZh": "[Feature][KV Transfer] Generalized heterogeneous P/D KV export (GLM 稀疏 注意力 + DeepSeek-V4.1)",
+          "excerptZh": "1. Motivation 预填充 and 解码 want different KV formats: 预填充 favors 精度 (C8/BF16), 解码 favors capacity and bandwidth (TQ4). Upstream currently forces both sides of a P/D pair onto the same dtype, so users have to give up one"
+        },
+        {
+          "kind": "pr",
+          "number": 24442,
+          "title": "[Doc] 为 950DT DeepSeek-V4.1-Flash 示例补充 hrn5 provider 挂载说明",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24442",
+          "author": "haidiniao",
+          "labels": [
+            "documentation",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-03T06:51:06Z",
+          "updatedAt": "2026-12-10T19:25:50Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "说明 ：本 PR 继承自已关闭的 23314。原分支因补签 DCO（仅追加 Signed-off-by 尾注，代码零改动）导致提交历史变更，GitHub 不允许该情况下重开原 PR，故以相同分支内容重新提交。 与 23314 相比： 代码完全一致 （文件树哈希相同），仅提交增加了 DCO 签名行。 --- 本 PR 做了什么 为 950DT 的 DeepSeek-V4.1-Flash 示例补充两项挂载 —— 当宿主机通过 hrn5 provider 提供 RoCE 时需要它们",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Doc] 为 950DT DeepSeek-V4.1-Flash 示例补充 hrn5 provider 挂载说明",
+          "excerptZh": "说明 ：本 PR 继承自已关闭的 23314。原分支因补签 DCO（仅追加 Signed-off-by 尾注，代码零改动）导致提交历史变更，GitHub 不允许该情况下重开原 PR，故以相同分支内容重新提交。 与 23314 相比： 代码完全一致 （文件树哈希相同），仅提交增加了 DCO 签名行。 --- 本 PR 做了什么 为 950DT 的 DeepSeek-V4.1-Flash 示例补充两项挂载 —— 当宿主机通过 hrn5 provider 提供 RoCE 时需要它们"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4",
+      "name": "DeepSeek V4",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 24713,
+          "title": "[Bug] TurboQuant turboquant_4bit_nc gate excludes DeepSeek V4.1 (deepseek_v41) — feature gap + two op-level blockers",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/24713",
+          "author": "chainet",
+          "labels": [
+            "feature request",
+            "triaged",
+            "llm-model",
+            "deepseek-v4",
+            "dsv4.1"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-05T02:29:31Z",
+          "updatedAt": "2026-12-10T19:34:37Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 4,
+          "excerpt": "Environment - vllm-ascend: v0.32.0rc1, CANN 9.2.1, Atlas 300I A2 (8×910B4-1) - Model: DeepSeek-V4.1-Flash W4A8 (model type=deepseek v41, head dim=512, qk rope head dim=64, index topk=512, sliding window=128, 3×nextn MTP layers) Findings (pr",
+          "modelIds": [
+            "ds-v4.1",
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 6,
+          "titleZh": "[Bug] TurboQuant turboquant_4bit_nc gate excludes DeepSeek V4.1 (deepseek_v41) — feature gap + two op-level blockers",
+          "excerptZh": "Environment - vllm-ascend: v0.32.0rc1, CANN 9.2.1, Atlas 300I A2 (8×910B4-1) - Model: DeepSeek-V4.1-Flash W4A8 (model type=deepseek v41, head dim=512, qk rope head dim=64, index topk=512, sliding window=128, 3×nextn MTP layers) Findings (pr"
+        },
+        {
+          "kind": "pr",
+          "number": 21896,
+          "title": "[Performance][DSV4.1] Capture native decode metadata with first-consumer SWA priority",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21896",
+          "author": "KeyanHu-git",
+          "labels": [
+            "module:tests",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-14T19:32:20Z",
+          "updatedAt": "2026-12-10T16:00:58Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "On non-packed-cache (native) DeepSeek-V4.1-Flash FULL DECODE ONLY execution, main currently restricts TargetDeviceMetadata to the A5 packed-cache backend, leaving native slot coordinate conversion, C2 compressed lengths, and SMLA / QLI meta",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][DSV4.1] Capture native 解码 元数据 with first-consumer SWA priority",
+          "excerptZh": "On non-packed-缓存 (native) DeepSeek-V4.1-Flash FULL 解码 ONLY execution, main currently restricts TargetDeviceMetadata to the A5 packed-缓存 backend, leaving native slot coordinate conversion, C2 compressed lengths, and SMLA / QLI meta"
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "name": "平台与通用",
+      "family": "平台与通用",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24500,
+          "title": "[Bugfix] Support per-layer mixed quantization in EPLB expert rearrangement",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24500",
+          "author": "xiayingqing",
+          "labels": [
+            "module:tests",
+            "merge-conflicts",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-12-03T11:37:20Z",
+          "updatedAt": "2026-12-10T19:40:27Z",
+          "closedAt": "2026-12-10T19:40:27Z",
+          "mergedAt": "2026-12-10T19:40:27Z",
+          "comments": 0,
+          "excerpt": "vLLM's EPLB allocates its expert receive buffers from the layout of the first MoE layer and shares them across all layers. For models with per-layer mixed quantization (e.g. a model mixing 44 W4A8 and 13 W8A8 routed-expert layers), the W4A8",
+          "modelIds": [],
+          "action": "merged",
+          "score": 5,
+          "titleZh": "[Bugfix] 支持 per-layer mixed 量化 in EPLB expert rearrangement",
+          "excerptZh": "vLLM's EPLB allocates its expert receive buffers from the layout of the first MoE layer and shares them across all layers. For models with per-layer mixed 量化 (e.g. a model mixing 44 W4A8 and 13 W8A8 routed-expert layers), the W4A8"
+        }
+      ]
+    },
+    {
+      "id": "qwen3-asr",
+      "name": "Qwen3-ASR",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 25566,
+          "title": "[Doc][Recipe] Fix the npugraph_ex key in the Qwen3-ASR-1.7B recipe",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25566",
+          "author": "ltan0136",
+          "labels": [
+            "recipe"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-10T18:44:31Z",
+          "updatedAt": "2026-12-10T18:52:32Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "The Qwen3-ASR-1.7B recipe overlay ( recipes/overlays/Qwen/Qwen3-ASR-1.7B.yaml , added in 23101) passes \"enable npu graph ex\": false inside ascend compilation config , in both the structured ascend fp16 variant and the 310P command in guide ",
+          "modelIds": [
+            "qwen3-asr"
+          ],
+          "action": "opened",
+          "score": 3,
+          "titleZh": "[Doc][Recipe] 修复 the npugraph_ex key in the Qwen3-ASR-1.7B recipe",
+          "excerptZh": "The Qwen3-ASR-1.7B recipe overlay ( recipes/overlays/Qwen/Qwen3-ASR-1.7B.yaml , 新增 in 23101) passes \"启用 npu graph ex\": false inside ascend compilation 配置 , in both the structured ascend fp16 variant and the 310P command in guide"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8",
+      "name": "Qwen3.8",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 22253,
+          "title": "[Feature][SpecDecode] Enable Qwen4Exp (Qwen3.8-Flash-Next) DFlash2 speculative decoding on Ascend",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22253",
+          "author": "sunny-rain-63",
+          "labels": [
+            "module:tests",
+            "module:core",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-18T03:39:46Z",
+          "updatedAt": "2026-12-10T17:02:18Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Enable the Qwen3.8-Flash-Next / Qwen4Exp DFlash2 draft ( method=\"dflash\" , DFlash2DraftModel ) to run on Ascend: the server previously failed at startup in any configuration, and the draft attention fell back to the FIA host-side metadata r",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][SpecDecode] 启用 Qwen4Exp (Qwen3.8-Flash-Next) DFlash2 投机解码 on Ascend",
+          "excerptZh": "启用 the Qwen3.8-Flash-Next / Qwen4Exp DFlash2 draft ( method=\"dflash\" , DFlash2DraftModel ) to run on Ascend: the server previously failed at startup in any 配置, and the draft 注意力 fell back to the FIA host-side 元数据 r"
+        },
+        {
+          "kind": "pr",
+          "number": 23998,
+          "title": "[Feature][HiSparse] Adapt Mooncake P/D Pull for Qwen3.8-Flash-Next on A5 (950DT)",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23998",
+          "author": "Esir98",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-01T02:08:01Z",
+          "updatedAt": "2026-12-10T17:05:18Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Review scope Based on Ascend main after 23980. Review the P/D adapter and the indexer page fix. Reuse Mooncake MemFabric Pull for Qwen3.8-Flash-Next with ordinary QSA Prefill and HiSparse Decode. Decode pulls K and V directly into each rank",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Feature][HiSparse] Adapt Mooncake P/D Pull for Qwen3.8-Flash-Next on A5 (950DT)",
+          "excerptZh": "Review scope Based on Ascend main after 23980. Review the P/D adapter and the 索引器 page 修复. Reuse Mooncake MemFabric Pull for Qwen3.8-Flash-Next with ordinary QSA 预填充 and HiSparse 解码. 解码 pulls K and V directly into each rank"
+        }
+      ]
+    },
+    {
+      "id": "glm-5.2",
+      "name": "GLM-5.2",
+      "family": "GLM",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24450,
+          "title": "[Feature][Kernel] Support DeepGEMM W8A8 MegaMoE via kernel_config.moe_backend",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24450",
+          "author": "danziheng1024",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "module:quantization",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-03T07:42:53Z",
+          "updatedAt": "2026-12-10T17:00:27Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Add an experimental fused W8A8 MegaMoE prefill path on Ascend 950 for GLM-5.2, GLM-5.3, and GLM-5.3-Flash, opt-in via upstream vLLM's --kernel-config '{\"moe backend\":\"deep gemm mega moe\"}' . After input MXFP8 quantization, the DeepGEMM-Asce",
+          "modelIds": [
+            "glm-5.2"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][Kernel] 支持 DeepGEMM W8A8 MegaMoE via kernel_config.moe_backend",
+          "excerptZh": "新增 an experimental 融合 W8A8 MegaMoE 预填充 path on Ascend 950 for GLM-5.2, GLM-5.3, and GLM-5.3-Flash, opt-in via upstream vLLM's --内核-配置 '{\"moe backend\":\"deep gemm mega moe\"}' . After input MXFP8 量化, the DeepGEMM-Asce"
+        },
+        {
+          "kind": "pr",
+          "number": 24675,
+          "title": "[Doc] Add validated GLM-5.2 A3 recipe presets",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24675",
+          "author": "duanzhaol",
+          "labels": [
+            "recipe",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-04T09:36:13Z",
+          "updatedAt": "2026-12-10T17:56:26Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Add validated GLM-5.2 W8A8C8 Ascend A3 presets to the upstream recipe overlay ( recipes/overlays/zai-org/GLM-5.2.yaml ), alongside the existing A2 preset: - Single-node ( ascend a3 single ) : 1× Atlas 800I A3 (16 × 64 GB NPUs), TP16 / DP1 -",
+          "modelIds": [
+            "glm-5.2"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Doc] 添加已验证的 GLM-5.2 A3 配方预设",
+          "excerptZh": "新增 validated GLM-5.2 W8A8C8 Ascend A3 presets to the upstream recipe overlay ( recipes/overlays/zai-org/GLM-5.2.yaml ), alongside the existing A2 preset: - Single-node ( ascend a3 single ) : 1× Atlas 800I A3 (16 × 64 GB NPUs), TP16 / DP1 -"
+        }
+      ]
+    },
+    {
+      "id": "glm-5",
+      "name": "GLM-5",
+      "family": "GLM",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24673,
+          "title": "[Doc] Add validated GLM-5 A3 recipe presets",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24673",
+          "author": "duanzhaol",
+          "labels": [
+            "recipe",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-04T09:35:12Z",
+          "updatedAt": "2026-12-10T17:56:19Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Add validated GLM-5 W8A8 Ascend A3 presets to the upstream recipe overlay ( recipes/overlays/zai-org/GLM-5.yaml ), following the source ownership pattern in 22484: - Single-node ( ascend a3 single ) : 1× Atlas 800I A3 (16 × 64 GB NPUs), TP1",
+          "modelIds": [
+            "glm-5"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Doc] 添加已验证的 GLM-5 A3 配方预设",
+          "excerptZh": "新增 validated GLM-5 W8A8 Ascend A3 presets to the upstream recipe overlay ( recipes/overlays/zai-org/GLM-5.yaml ), following the source ownership pattern in 22484: - Single-node ( ascend a3 single ) : 1× Atlas 800I A3 (16 × 64 GB NPUs), TP1"
+        }
+      ]
+    }
+  ]
+}
