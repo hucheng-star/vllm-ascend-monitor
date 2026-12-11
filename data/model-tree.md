@@ -1,6 +1,6 @@
 # vLLM-Ascend 模型版本树
 
-更新时间：2026-12-10T23:00:09.081Z
+更新时间：2026-12-11T23:00:16.981Z
 
 版本按日期由近到远排列。同一条说明若点名多个模型，会同时出现在这些模型下。
 
@@ -15,7 +15,7 @@
 
 ##### 文档
 
-- Updated model deployment guides: GLM-5.3 950DT pooling and GLM-5.3-Flash A2 disaggregated prefill, SSD offloading, and topology fields; DeepSeek-V4.1-Flash A2 deployment; DeepSeek-V4-Flash A2 DSpark 256K/1M context and shell examples; DeepSeek-V4-Pro PD rendezvous addresses; Kimi-K3 Model Runner V2 requirement, mixed/PD configuration, and 1M pooled PD; Kimi-K2.6 deployment; Qwen3-Dense deployment anchors; Qwen3.5-397B-A17B; Qwen3.6-35B-A3B w8a8 dtype; removal of obsolete DeepSeek-V4-Flash MTP examples and jemalloc guidance; and the A5 container device list correction. [#23596](https://github.com/vllm-project/vllm-ascend/issues/23596) [#21279](https://github.com/vllm-project/vllm-ascend/issues/21279) [#20753](https://github.com/vllm-project/vllm-ascend/issues/20753) [#20284](https://github.com/vllm-project/vllm-ascend/issues/20284) [#20295](https://github.com/vllm-project/vllm-ascend/issues/20295) [#20293](https://github.com/vllm-project/vllm-ascend/issues/20293) [#20901](https://github.com/vllm-project/vllm-ascend/issues/20901) [#21222](https://github.com/vllm-project/vllm-ascend/issues/21222) [#20588](https://github.com/vllm-project/vllm-ascend/issues/20588) [#23301](https://github.com/vllm-project/vllm-ascend/issues/23301) [#20380](https://github.com/vllm-project/vllm-ascend/issues/20380) [#21422](https://github.com/vllm-project/vllm-ascend/issues/21422) [#20649](https://github.com/vllm-project/vllm-ascend/issues/20649) [#20306](https://github.com/vllm-project/vllm-ascend/issues/20306) [#21560](https://github.com/vllm-project/vllm-ascend/issues/21560) [#20267](https://github.com/vllm-project/vllm-ascend/issues/20267) [#20708](https://github.com/vllm-project/vllm-ascend/issues/20708) [#22080](https://github.com/vllm-project/vllm-ascend/issues/22080) [#20460](https://github.com/vllm-project/vllm-ascend/issues/20460)
+- 更新模型部署指南：GLM-5.3 950DT 池化以及 GLM-5.3-Flash A2 分离式预填充、SSD 卸载和拓扑字段；DeepSeek-V4.1-Flash A2 部署；DeepSeek-V4-Flash A2 DSpark 256K/1M 上下文和 shell 示例；DeepSeek-V4-Pro PD 会合地址；Kimi-K3 Model Runner V2 要求、混合/PD 配置和 1M 池化 PD；Kimi-K2.6 部署；Qwen3-Dense 部署锚点；Qwen3.5-397B-A17B；Qwen3.6-35B-A3B w8a8 dtype；移除过时的 DeepSeek-V4-Flash MTP 示例和 jemalloc 指导；以及 A5 容器设备列表更正。 [#23596](https://github.com/vllm-project/vllm-ascend/issues/23596) [#21279](https://github.com/vllm-project/vllm-ascend/issues/21279) [#20753](https://github.com/vllm-project/vllm-ascend/issues/20753) [#20284](https://github.com/vllm-project/vllm-ascend/issues/20284) [#20295](https://github.com/vllm-project/vllm-ascend/issues/20295) [#20293](https://github.com/vllm-project/vllm-ascend/issues/20293) [#20901](https://github.com/vllm-project/vllm-ascend/issues/20901) [#21222](https://github.com/vllm-project/vllm-ascend/issues/21222) [#20588](https://github.com/vllm-project/vllm-ascend/issues/20588) [#23301](https://github.com/vllm-project/vllm-ascend/issues/23301) [#20380](https://github.com/vllm-project/vllm-ascend/issues/20380) [#21422](https://github.com/vllm-project/vllm-ascend/issues/21422) [#20649](https://github.com/vllm-project/vllm-ascend/issues/20649) [#20306](https://github.com/vllm-project/vllm-ascend/issues/20306) [#21560](https://github.com/vllm-project/vllm-ascend/issues/21560) [#20267](https://github.com/vllm-project/vllm-ascend/issues/20267) [#20708](https://github.com/vllm-project/vllm-ascend/issues/20708) [#22080](https://github.com/vllm-project/vllm-ascend/issues/22080) [#20460](https://github.com/vllm-project/vllm-ascend/issues/20460)
 
 #### v0.32.0rc1 · 2026.11.10（中文）
 
@@ -80,7 +80,7 @@
 
 ##### 文档
 
-- Updated model deployment guides: GLM-5.3 950DT pooling and GLM-5.3-Flash A2 disaggregated prefill, SSD offloading, and topology fields; DeepSeek-V4.1-Flash A2 deployment; DeepSeek-V4-Flash A2 DSpark 256K/1M context and shell examples; DeepSeek-V4-Pro PD rendezvous addresses; Kimi-K3 Model Runner V2 requirement, mixed/PD configuration, and 1M pooled PD; Kimi-K2.6 deployment; Qwen3-Dense deployment anchors; Qwen3.5-397B-A17B; Qwen3.6-35B-A3B w8a8 dtype; removal of obsolete DeepSeek-V4-Flash MTP examples and jemalloc guidance; and the A5 container device list correction. [#23596](https://github.com/vllm-project/vllm-ascend/issues/23596) [#21279](https://github.com/vllm-project/vllm-ascend/issues/21279) [#20753](https://github.com/vllm-project/vllm-ascend/issues/20753) [#20284](https://github.com/vllm-project/vllm-ascend/issues/20284) [#20295](https://github.com/vllm-project/vllm-ascend/issues/20295) [#20293](https://github.com/vllm-project/vllm-ascend/issues/20293) [#20901](https://github.com/vllm-project/vllm-ascend/issues/20901) [#21222](https://github.com/vllm-project/vllm-ascend/issues/21222) [#20588](https://github.com/vllm-project/vllm-ascend/issues/20588) [#23301](https://github.com/vllm-project/vllm-ascend/issues/23301) [#20380](https://github.com/vllm-project/vllm-ascend/issues/20380) [#21422](https://github.com/vllm-project/vllm-ascend/issues/21422) [#20649](https://github.com/vllm-project/vllm-ascend/issues/20649) [#20306](https://github.com/vllm-project/vllm-ascend/issues/20306) [#21560](https://github.com/vllm-project/vllm-ascend/issues/21560) [#20267](https://github.com/vllm-project/vllm-ascend/issues/20267) [#20708](https://github.com/vllm-project/vllm-ascend/issues/20708) [#22080](https://github.com/vllm-project/vllm-ascend/issues/22080) [#20460](https://github.com/vllm-project/vllm-ascend/issues/20460)
+- 更新模型部署指南：GLM-5.3 950DT 池化以及 GLM-5.3-Flash A2 分离式预填充、SSD 卸载和拓扑字段；DeepSeek-V4.1-Flash A2 部署；DeepSeek-V4-Flash A2 DSpark 256K/1M 上下文和 shell 示例；DeepSeek-V4-Pro PD 会合地址；Kimi-K3 Model Runner V2 要求、混合/PD 配置和 1M 池化 PD；Kimi-K2.6 部署；Qwen3-Dense 部署锚点；Qwen3.5-397B-A17B；Qwen3.6-35B-A3B w8a8 dtype；移除过时的 DeepSeek-V4-Flash MTP 示例和 jemalloc 指导；以及 A5 容器设备列表更正。 [#23596](https://github.com/vllm-project/vllm-ascend/issues/23596) [#21279](https://github.com/vllm-project/vllm-ascend/issues/21279) [#20753](https://github.com/vllm-project/vllm-ascend/issues/20753) [#20284](https://github.com/vllm-project/vllm-ascend/issues/20284) [#20295](https://github.com/vllm-project/vllm-ascend/issues/20295) [#20293](https://github.com/vllm-project/vllm-ascend/issues/20293) [#20901](https://github.com/vllm-project/vllm-ascend/issues/20901) [#21222](https://github.com/vllm-project/vllm-ascend/issues/21222) [#20588](https://github.com/vllm-project/vllm-ascend/issues/20588) [#23301](https://github.com/vllm-project/vllm-ascend/issues/23301) [#20380](https://github.com/vllm-project/vllm-ascend/issues/20380) [#21422](https://github.com/vllm-project/vllm-ascend/issues/21422) [#20649](https://github.com/vllm-project/vllm-ascend/issues/20649) [#20306](https://github.com/vllm-project/vllm-ascend/issues/20306) [#21560](https://github.com/vllm-project/vllm-ascend/issues/21560) [#20267](https://github.com/vllm-project/vllm-ascend/issues/20267) [#20708](https://github.com/vllm-project/vllm-ascend/issues/20708) [#22080](https://github.com/vllm-project/vllm-ascend/issues/22080) [#20460](https://github.com/vllm-project/vllm-ascend/issues/20460)
 
 #### v0.30.0 · 2026.10.29（中文）
 
@@ -114,12 +114,12 @@
 
 ##### 文档
 
-- Updated model deployment guides: GLM-5.3 950DT pooling and GLM-5.3-Flash A2 disaggregated prefill, SSD offloading, and topology fields; DeepSeek-V4.1-Flash A2 deployment; DeepSeek-V4-Flash A2 DSpark 256K/1M context and shell examples; DeepSeek-V4-Pro PD rendezvous addresses; Kimi-K3 Model Runner V2 requirement, mixed/PD configuration, and 1M pooled PD; Kimi-K2.6 deployment; Qwen3-Dense deployment anchors; Qwen3.5-397B-A17B; Qwen3.6-35B-A3B w8a8 dtype; removal of obsolete DeepSeek-V4-Flash MTP examples and jemalloc guidance; and the A5 container device list correction. [#23596](https://github.com/vllm-project/vllm-ascend/issues/23596) [#21279](https://github.com/vllm-project/vllm-ascend/issues/21279) [#20753](https://github.com/vllm-project/vllm-ascend/issues/20753) [#20284](https://github.com/vllm-project/vllm-ascend/issues/20284) [#20295](https://github.com/vllm-project/vllm-ascend/issues/20295) [#20293](https://github.com/vllm-project/vllm-ascend/issues/20293) [#20901](https://github.com/vllm-project/vllm-ascend/issues/20901) [#21222](https://github.com/vllm-project/vllm-ascend/issues/21222) [#20588](https://github.com/vllm-project/vllm-ascend/issues/20588) [#23301](https://github.com/vllm-project/vllm-ascend/issues/23301) [#20380](https://github.com/vllm-project/vllm-ascend/issues/20380) [#21422](https://github.com/vllm-project/vllm-ascend/issues/21422) [#20649](https://github.com/vllm-project/vllm-ascend/issues/20649) [#20306](https://github.com/vllm-project/vllm-ascend/issues/20306) [#21560](https://github.com/vllm-project/vllm-ascend/issues/21560) [#20267](https://github.com/vllm-project/vllm-ascend/issues/20267) [#20708](https://github.com/vllm-project/vllm-ascend/issues/20708) [#22080](https://github.com/vllm-project/vllm-ascend/issues/22080) [#20460](https://github.com/vllm-project/vllm-ascend/issues/20460)
-- Added troubleshooting and reference content: host pinned memory 207001 / EL0018 FAQ and DeepSeek-V4.1-Flash warning, FAQ 26 rendering fix, ModelScope download links for DeepSeek-V4 models, evaluation guide index, deployment configuration details, and hardware information. [#23028](https://github.com/vllm-project/vllm-ascend/issues/23028) [#23141](https://github.com/vllm-project/vllm-ascend/issues/23141) [#21950](https://github.com/vllm-project/vllm-ascend/issues/21950) [#21074](https://github.com/vllm-project/vllm-ascend/issues/21074) [#20316](https://github.com/vllm-project/vllm-ascend/issues/20316) [#21086](https://github.com/vllm-project/vllm-ascend/issues/21086)
+- 更新模型部署指南：GLM-5.3 950DT 池化以及 GLM-5.3-Flash A2 分离式预填充、SSD 卸载和拓扑字段；DeepSeek-V4.1-Flash A2 部署；DeepSeek-V4-Flash A2 DSpark 256K/1M 上下文和 shell 示例；DeepSeek-V4-Pro PD 会合地址；Kimi-K3 Model Runner V2 要求、混合/PD 配置和 1M 池化 PD；Kimi-K2.6 部署；Qwen3-Dense 部署锚点；Qwen3.5-397B-A17B；Qwen3.6-35B-A3B w8a8 dtype；移除过时的 DeepSeek-V4-Flash MTP 示例和 jemalloc 指导；以及 A5 容器设备列表更正。 [#23596](https://github.com/vllm-project/vllm-ascend/issues/23596) [#21279](https://github.com/vllm-project/vllm-ascend/issues/21279) [#20753](https://github.com/vllm-project/vllm-ascend/issues/20753) [#20284](https://github.com/vllm-project/vllm-ascend/issues/20284) [#20295](https://github.com/vllm-project/vllm-ascend/issues/20295) [#20293](https://github.com/vllm-project/vllm-ascend/issues/20293) [#20901](https://github.com/vllm-project/vllm-ascend/issues/20901) [#21222](https://github.com/vllm-project/vllm-ascend/issues/21222) [#20588](https://github.com/vllm-project/vllm-ascend/issues/20588) [#23301](https://github.com/vllm-project/vllm-ascend/issues/23301) [#20380](https://github.com/vllm-project/vllm-ascend/issues/20380) [#21422](https://github.com/vllm-project/vllm-ascend/issues/21422) [#20649](https://github.com/vllm-project/vllm-ascend/issues/20649) [#20306](https://github.com/vllm-project/vllm-ascend/issues/20306) [#21560](https://github.com/vllm-project/vllm-ascend/issues/21560) [#20267](https://github.com/vllm-project/vllm-ascend/issues/20267) [#20708](https://github.com/vllm-project/vllm-ascend/issues/20708) [#22080](https://github.com/vllm-project/vllm-ascend/issues/22080) [#20460](https://github.com/vllm-project/vllm-ascend/issues/20460)
+- 新增故障排除和参考内容：主机固定内存 207001 / EL0018 FAQ 和 DeepSeek-V4.1-Flash 警告、FAQ 26 渲染修复、DeepSeek-V4 模型的 ModelScope 下载链接、评估指南索引、部署配置详情和硬件信息。 [#23028](https://github.com/vllm-project/vllm-ascend/issues/23028) [#23141](https://github.com/vllm-project/vllm-ascend/issues/23141) [#21950](https://github.com/vllm-project/vllm-ascend/issues/21950) [#21074](https://github.com/vllm-project/vllm-ascend/issues/21074) [#20316](https://github.com/vllm-project/vllm-ascend/issues/20316) [#21086](https://github.com/vllm-project/vllm-ascend/issues/21086)
 
 ##### 稳定性与错误修复
 
-- Fixed the DeepSeek-V4.1-Flash accuracy regression on Atlas 800I A3 when KV Pool was enabled: during chunked prefill, KV Pool could publish released sliding-window slots under historical keys. SWA group IDs are now refreshed from the current request table before building running-request metadata, and nonpositive block IDs are skipped. [#21556](https://github.com/vllm-project/vllm-ascend/issues/21556)
+- 修复了启用 KV Pool 时 Atlas 800I A3 上 DeepSeek-V4.1-Flash 的精度回退问题：在分块预填充期间，KV Pool 可能会以历史键发布已释放的滑动窗口槽位。现在会在构建运行中请求元数据之前从当前请求表刷新 SWA 组 ID，并跳过非正块 ID。 [#21556](https://github.com/vllm-project/vllm-ascend/issues/21556)
 
 #### v0.34.0rc1 · 2026.12.03（中文）
 
@@ -150,7 +150,7 @@
 
 #### v0.32.0rc1 · 2026.11.10（中文）
 
-This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstream vLLM v0.32.0. This release introduces support for MiniMax-M3.1-Flash and Qwen3.8-Flash-Next , and adds optimizations for DeepSeek-V4.1-Flash and GLM-5.3-Flash . It also improves context parallelism, speculative decoding, and KV Cache management. The hardware and deployment scope below summarizes the configurations documented in each model guide; it does not claim validation for other model and hardware combinations. Please follow the official documentation to get started.
+这是 vLLM Ascend v0.32.0 的首个候选发布版本（RC），与上游 vLLM v0.32.0 对齐。本版本新增对 MiniMax-M3.1-Flash 和 Qwen3.8-Flash-Next 的支持，并针对 DeepSeek-V4.1-Flash 与 GLM-5.3-Flash 增加了优化。同时还改进了上下文并行、投机解码和 KV Cache 管理。下文的硬件与部署范围总结了各模型指南中所记录的配置，并不代表已验证其他模型与硬件组合。请参考 官方文档 开始使用。
 
 ##### 亮点
 
@@ -216,11 +216,11 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 文档
 
-- Added troubleshooting and reference content: host pinned memory 207001 / EL0018 FAQ and DeepSeek-V4.1-Flash warning, FAQ 26 rendering fix, ModelScope download links for DeepSeek-V4 models, evaluation guide index, deployment configuration details, and hardware information. [#23028](https://github.com/vllm-project/vllm-ascend/issues/23028) [#23141](https://github.com/vllm-project/vllm-ascend/issues/23141) [#21950](https://github.com/vllm-project/vllm-ascend/issues/21950) [#21074](https://github.com/vllm-project/vllm-ascend/issues/21074) [#20316](https://github.com/vllm-project/vllm-ascend/issues/20316) [#21086](https://github.com/vllm-project/vllm-ascend/issues/21086)
+- 新增故障排除和参考内容：主机固定内存 207001 / EL0018 FAQ 和 DeepSeek-V4.1-Flash 警告、FAQ 26 渲染修复、DeepSeek-V4 模型的 ModelScope 下载链接、评估指南索引、部署配置详情和硬件信息。 [#23028](https://github.com/vllm-project/vllm-ascend/issues/23028) [#23141](https://github.com/vllm-project/vllm-ascend/issues/23141) [#21950](https://github.com/vllm-project/vllm-ascend/issues/21950) [#21074](https://github.com/vllm-project/vllm-ascend/issues/21074) [#20316](https://github.com/vllm-project/vllm-ascend/issues/20316) [#21086](https://github.com/vllm-project/vllm-ascend/issues/21086)
 
 ##### 稳定性与错误修复
 
-- Routed DeepSeek-V4 Attention Sink updates through the parameter weight loader, so live and layerwise weight reloads apply new Sink values instead of writing to meta parameters. [#18642](https://github.com/vllm-project/vllm-ascend/issues/18642)
+- 将 DeepSeek-V4 Attention Sink 更新通过参数权重加载器进行路由，因此实时和逐层权重重载会应用新的 Sink 值，而不会写入元参数。 [#18642](https://github.com/vllm-project/vllm-ascend/issues/18642)
 
 #### v0.30.0 · 2026.10.29（中文）
 
@@ -534,7 +534,7 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 即将弃用
 
-- DeepSeek-V3, DeepSeek-V3.1, and DeepSeek-R1 model support will be removed in v0.28.0.
+- DeepSeek-V3、DeepSeek-V3.1 和 DeepSeek-R1 模型支持将在 v0.28.0 中移除。
 
 ##### 已知问题
 
@@ -589,7 +589,7 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 即将弃用
 
-- DeepSeek-V3, DeepSeek-V3.1, and DeepSeek-R1 model support will be removed in v0.28.0.
+- DeepSeek-V3、DeepSeek-V3.1 和 DeepSeek-R1 模型支持将在 v0.28.0 中移除。
 
 #### v0.13.0 · 2026.02.06（中文）
 
@@ -601,7 +601,7 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 其他
 
-- Fix a allgather ops bug for DeepSeek V3 series models. [#3711](https://github.com/vllm-project/vllm-ascend/issues/3711)
+- 修复 DeepSeek V3 系列模型的一个 allgather 算子缺陷。 [#3711](https://github.com/vllm-project/vllm-ascend/issues/3711)
 
 #### v0.11.0rc1 · 2025.11.10（中文）
 
@@ -654,7 +654,7 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 其他
 
-- Support MTP(Multi-Token Prediction) for DeepSeek V3/R1 [#236](https://github.com/vllm-project/vllm-ascend/issues/236)
+- 支持 DeepSeek V3/R1 的 MTP（多 Token 预测） [#236](https://github.com/vllm-project/vllm-ascend/issues/236)
 
 ### DeepSeek R1
 
@@ -662,7 +662,7 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 即将弃用
 
-- DeepSeek-V3, DeepSeek-V3.1, and DeepSeek-R1 model support will be removed in v0.28.0.
+- DeepSeek-V3、DeepSeek-V3.1 和 DeepSeek-R1 模型支持将在 v0.28.0 中移除。
 
 #### v0.23.0 · 2026.08.16（中文）
 
@@ -743,7 +743,7 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 #### v0.32.0rc1 · 2026.11.10（中文）
 
-This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstream vLLM v0.32.0. This release introduces support for MiniMax-M3.1-Flash and Qwen3.8-Flash-Next , and adds optimizations for DeepSeek-V4.1-Flash and GLM-5.3-Flash . It also improves context parallelism, speculative decoding, and KV Cache management. The hardware and deployment scope below summarizes the configurations documented in each model guide; it does not claim validation for other model and hardware combinations. Please follow the official documentation to get started.
+这是 vLLM Ascend v0.32.0 的首个候选发布版本（RC），与上游 vLLM v0.32.0 对齐。本版本新增对 MiniMax-M3.1-Flash 和 Qwen3.8-Flash-Next 的支持，并针对 DeepSeek-V4.1-Flash 与 GLM-5.3-Flash 增加了优化。同时还改进了上下文并行、投机解码和 KV Cache 管理。下文的硬件与部署范围总结了各模型指南中所记录的配置，并不代表已验证其他模型与硬件组合。请参考 官方文档 开始使用。
 
 ##### 亮点
 
@@ -787,7 +787,7 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 文档
 
-- Updated model deployment guides: GLM-5.3 950DT pooling and GLM-5.3-Flash A2 disaggregated prefill, SSD offloading, and topology fields; DeepSeek-V4.1-Flash A2 deployment; DeepSeek-V4-Flash A2 DSpark 256K/1M context and shell examples; DeepSeek-V4-Pro PD rendezvous addresses; Kimi-K3 Model Runner V2 requirement, mixed/PD configuration, and 1M pooled PD; Kimi-K2.6 deployment; Qwen3-Dense deployment anchors; Qwen3.5-397B-A17B; Qwen3.6-35B-A3B w8a8 dtype; removal of obsolete DeepSeek-V4-Flash MTP examples and jemalloc guidance; and the A5 container device list correction. [#23596](https://github.com/vllm-project/vllm-ascend/issues/23596) [#21279](https://github.com/vllm-project/vllm-ascend/issues/21279) [#20753](https://github.com/vllm-project/vllm-ascend/issues/20753) [#20284](https://github.com/vllm-project/vllm-ascend/issues/20284) [#20295](https://github.com/vllm-project/vllm-ascend/issues/20295) [#20293](https://github.com/vllm-project/vllm-ascend/issues/20293) [#20901](https://github.com/vllm-project/vllm-ascend/issues/20901) [#21222](https://github.com/vllm-project/vllm-ascend/issues/21222) [#20588](https://github.com/vllm-project/vllm-ascend/issues/20588) [#23301](https://github.com/vllm-project/vllm-ascend/issues/23301) [#20380](https://github.com/vllm-project/vllm-ascend/issues/20380) [#21422](https://github.com/vllm-project/vllm-ascend/issues/21422) [#20649](https://github.com/vllm-project/vllm-ascend/issues/20649) [#20306](https://github.com/vllm-project/vllm-ascend/issues/20306) [#21560](https://github.com/vllm-project/vllm-ascend/issues/21560) [#20267](https://github.com/vllm-project/vllm-ascend/issues/20267) [#20708](https://github.com/vllm-project/vllm-ascend/issues/20708) [#22080](https://github.com/vllm-project/vllm-ascend/issues/22080) [#20460](https://github.com/vllm-project/vllm-ascend/issues/20460)
+- 更新模型部署指南：GLM-5.3 950DT 池化以及 GLM-5.3-Flash A2 分离式预填充、SSD 卸载和拓扑字段；DeepSeek-V4.1-Flash A2 部署；DeepSeek-V4-Flash A2 DSpark 256K/1M 上下文和 shell 示例；DeepSeek-V4-Pro PD 会合地址；Kimi-K3 Model Runner V2 要求、混合/PD 配置和 1M 池化 PD；Kimi-K2.6 部署；Qwen3-Dense 部署锚点；Qwen3.5-397B-A17B；Qwen3.6-35B-A3B w8a8 dtype；移除过时的 DeepSeek-V4-Flash MTP 示例和 jemalloc 指导；以及 A5 容器设备列表更正。 [#23596](https://github.com/vllm-project/vllm-ascend/issues/23596) [#21279](https://github.com/vllm-project/vllm-ascend/issues/21279) [#20753](https://github.com/vllm-project/vllm-ascend/issues/20753) [#20284](https://github.com/vllm-project/vllm-ascend/issues/20284) [#20295](https://github.com/vllm-project/vllm-ascend/issues/20295) [#20293](https://github.com/vllm-project/vllm-ascend/issues/20293) [#20901](https://github.com/vllm-project/vllm-ascend/issues/20901) [#21222](https://github.com/vllm-project/vllm-ascend/issues/21222) [#20588](https://github.com/vllm-project/vllm-ascend/issues/20588) [#23301](https://github.com/vllm-project/vllm-ascend/issues/23301) [#20380](https://github.com/vllm-project/vllm-ascend/issues/20380) [#21422](https://github.com/vllm-project/vllm-ascend/issues/21422) [#20649](https://github.com/vllm-project/vllm-ascend/issues/20649) [#20306](https://github.com/vllm-project/vllm-ascend/issues/20306) [#21560](https://github.com/vllm-project/vllm-ascend/issues/21560) [#20267](https://github.com/vllm-project/vllm-ascend/issues/20267) [#20708](https://github.com/vllm-project/vllm-ascend/issues/20708) [#22080](https://github.com/vllm-project/vllm-ascend/issues/22080) [#20460](https://github.com/vllm-project/vllm-ascend/issues/20460)
 
 #### v0.32.0rc1 · 2026.11.10（中文）
 
@@ -849,7 +849,7 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 文档
 
-- Updated model deployment guides: GLM-5.3 950DT pooling and GLM-5.3-Flash A2 disaggregated prefill, SSD offloading, and topology fields; DeepSeek-V4.1-Flash A2 deployment; DeepSeek-V4-Flash A2 DSpark 256K/1M context and shell examples; DeepSeek-V4-Pro PD rendezvous addresses; Kimi-K3 Model Runner V2 requirement, mixed/PD configuration, and 1M pooled PD; Kimi-K2.6 deployment; Qwen3-Dense deployment anchors; Qwen3.5-397B-A17B; Qwen3.6-35B-A3B w8a8 dtype; removal of obsolete DeepSeek-V4-Flash MTP examples and jemalloc guidance; and the A5 container device list correction. [#23596](https://github.com/vllm-project/vllm-ascend/issues/23596) [#21279](https://github.com/vllm-project/vllm-ascend/issues/21279) [#20753](https://github.com/vllm-project/vllm-ascend/issues/20753) [#20284](https://github.com/vllm-project/vllm-ascend/issues/20284) [#20295](https://github.com/vllm-project/vllm-ascend/issues/20295) [#20293](https://github.com/vllm-project/vllm-ascend/issues/20293) [#20901](https://github.com/vllm-project/vllm-ascend/issues/20901) [#21222](https://github.com/vllm-project/vllm-ascend/issues/21222) [#20588](https://github.com/vllm-project/vllm-ascend/issues/20588) [#23301](https://github.com/vllm-project/vllm-ascend/issues/23301) [#20380](https://github.com/vllm-project/vllm-ascend/issues/20380) [#21422](https://github.com/vllm-project/vllm-ascend/issues/21422) [#20649](https://github.com/vllm-project/vllm-ascend/issues/20649) [#20306](https://github.com/vllm-project/vllm-ascend/issues/20306) [#21560](https://github.com/vllm-project/vllm-ascend/issues/21560) [#20267](https://github.com/vllm-project/vllm-ascend/issues/20267) [#20708](https://github.com/vllm-project/vllm-ascend/issues/20708) [#22080](https://github.com/vllm-project/vllm-ascend/issues/22080) [#20460](https://github.com/vllm-project/vllm-ascend/issues/20460)
+- 更新模型部署指南：GLM-5.3 950DT 池化以及 GLM-5.3-Flash A2 分离式预填充、SSD 卸载和拓扑字段；DeepSeek-V4.1-Flash A2 部署；DeepSeek-V4-Flash A2 DSpark 256K/1M 上下文和 shell 示例；DeepSeek-V4-Pro PD 会合地址；Kimi-K3 Model Runner V2 要求、混合/PD 配置和 1M 池化 PD；Kimi-K2.6 部署；Qwen3-Dense 部署锚点；Qwen3.5-397B-A17B；Qwen3.6-35B-A3B w8a8 dtype；移除过时的 DeepSeek-V4-Flash MTP 示例和 jemalloc 指导；以及 A5 容器设备列表更正。 [#23596](https://github.com/vllm-project/vllm-ascend/issues/23596) [#21279](https://github.com/vllm-project/vllm-ascend/issues/21279) [#20753](https://github.com/vllm-project/vllm-ascend/issues/20753) [#20284](https://github.com/vllm-project/vllm-ascend/issues/20284) [#20295](https://github.com/vllm-project/vllm-ascend/issues/20295) [#20293](https://github.com/vllm-project/vllm-ascend/issues/20293) [#20901](https://github.com/vllm-project/vllm-ascend/issues/20901) [#21222](https://github.com/vllm-project/vllm-ascend/issues/21222) [#20588](https://github.com/vllm-project/vllm-ascend/issues/20588) [#23301](https://github.com/vllm-project/vllm-ascend/issues/23301) [#20380](https://github.com/vllm-project/vllm-ascend/issues/20380) [#21422](https://github.com/vllm-project/vllm-ascend/issues/21422) [#20649](https://github.com/vllm-project/vllm-ascend/issues/20649) [#20306](https://github.com/vllm-project/vllm-ascend/issues/20306) [#21560](https://github.com/vllm-project/vllm-ascend/issues/21560) [#20267](https://github.com/vllm-project/vllm-ascend/issues/20267) [#20708](https://github.com/vllm-project/vllm-ascend/issues/20708) [#22080](https://github.com/vllm-project/vllm-ascend/issues/22080) [#20460](https://github.com/vllm-project/vllm-ascend/issues/20460)
 
 #### v0.34.0rc1 · 2026.12.03（中文）
 
@@ -1299,7 +1299,7 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 核心
 
-- Lots of triton kernel are added. The performance of vLLM Ascend, especially Qwen3-Next and DeepSeek 3.2 is improved. Please note that triton is not installed and enabled by default, but we suggest to enable it in most cases. You can download and install it by hand from package url . If you're running vLLM Ascend with X86, you need to build triton ascend by yourself from source
+- 新增了许多 Triton 内核。vLLM Ascend 的性能得到提升，尤其是 Qwen3-Next 和 DeepSeek 3.2。请注意，Triton 默认未安装且未启用，但大多数情况下建议启用。你可以从 软件包 URL 手动下载并安装。如果你在 X86 上运行 vLLM Ascend，需要从 源码 自行构建 triton ascend。
 
 #### v0.12.0rc1 · 2025.12.13（中文）
 
@@ -1459,7 +1459,7 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 文档
 
-- Updated model deployment guides: GLM-5.3 950DT pooling and GLM-5.3-Flash A2 disaggregated prefill, SSD offloading, and topology fields; DeepSeek-V4.1-Flash A2 deployment; DeepSeek-V4-Flash A2 DSpark 256K/1M context and shell examples; DeepSeek-V4-Pro PD rendezvous addresses; Kimi-K3 Model Runner V2 requirement, mixed/PD configuration, and 1M pooled PD; Kimi-K2.6 deployment; Qwen3-Dense deployment anchors; Qwen3.5-397B-A17B; Qwen3.6-35B-A3B w8a8 dtype; removal of obsolete DeepSeek-V4-Flash MTP examples and jemalloc guidance; and the A5 container device list correction. [#23596](https://github.com/vllm-project/vllm-ascend/issues/23596) [#21279](https://github.com/vllm-project/vllm-ascend/issues/21279) [#20753](https://github.com/vllm-project/vllm-ascend/issues/20753) [#20284](https://github.com/vllm-project/vllm-ascend/issues/20284) [#20295](https://github.com/vllm-project/vllm-ascend/issues/20295) [#20293](https://github.com/vllm-project/vllm-ascend/issues/20293) [#20901](https://github.com/vllm-project/vllm-ascend/issues/20901) [#21222](https://github.com/vllm-project/vllm-ascend/issues/21222) [#20588](https://github.com/vllm-project/vllm-ascend/issues/20588) [#23301](https://github.com/vllm-project/vllm-ascend/issues/23301) [#20380](https://github.com/vllm-project/vllm-ascend/issues/20380) [#21422](https://github.com/vllm-project/vllm-ascend/issues/21422) [#20649](https://github.com/vllm-project/vllm-ascend/issues/20649) [#20306](https://github.com/vllm-project/vllm-ascend/issues/20306) [#21560](https://github.com/vllm-project/vllm-ascend/issues/21560) [#20267](https://github.com/vllm-project/vllm-ascend/issues/20267) [#20708](https://github.com/vllm-project/vllm-ascend/issues/20708) [#22080](https://github.com/vllm-project/vllm-ascend/issues/22080) [#20460](https://github.com/vllm-project/vllm-ascend/issues/20460)
+- 更新模型部署指南：GLM-5.3 950DT 池化以及 GLM-5.3-Flash A2 分离式预填充、SSD 卸载和拓扑字段；DeepSeek-V4.1-Flash A2 部署；DeepSeek-V4-Flash A2 DSpark 256K/1M 上下文和 shell 示例；DeepSeek-V4-Pro PD 会合地址；Kimi-K3 Model Runner V2 要求、混合/PD 配置和 1M 池化 PD；Kimi-K2.6 部署；Qwen3-Dense 部署锚点；Qwen3.5-397B-A17B；Qwen3.6-35B-A3B w8a8 dtype；移除过时的 DeepSeek-V4-Flash MTP 示例和 jemalloc 指导；以及 A5 容器设备列表更正。 [#23596](https://github.com/vllm-project/vllm-ascend/issues/23596) [#21279](https://github.com/vllm-project/vllm-ascend/issues/21279) [#20753](https://github.com/vllm-project/vllm-ascend/issues/20753) [#20284](https://github.com/vllm-project/vllm-ascend/issues/20284) [#20295](https://github.com/vllm-project/vllm-ascend/issues/20295) [#20293](https://github.com/vllm-project/vllm-ascend/issues/20293) [#20901](https://github.com/vllm-project/vllm-ascend/issues/20901) [#21222](https://github.com/vllm-project/vllm-ascend/issues/21222) [#20588](https://github.com/vllm-project/vllm-ascend/issues/20588) [#23301](https://github.com/vllm-project/vllm-ascend/issues/23301) [#20380](https://github.com/vllm-project/vllm-ascend/issues/20380) [#21422](https://github.com/vllm-project/vllm-ascend/issues/21422) [#20649](https://github.com/vllm-project/vllm-ascend/issues/20649) [#20306](https://github.com/vllm-project/vllm-ascend/issues/20306) [#21560](https://github.com/vllm-project/vllm-ascend/issues/21560) [#20267](https://github.com/vllm-project/vllm-ascend/issues/20267) [#20708](https://github.com/vllm-project/vllm-ascend/issues/20708) [#22080](https://github.com/vllm-project/vllm-ascend/issues/22080) [#20460](https://github.com/vllm-project/vllm-ascend/issues/20460)
 
 #### v0.26.0rc1 · 2026.09.03（中文）
 
@@ -2037,11 +2037,11 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 功能特性
 
-- Supported native packed MXFP4 checkpoints on Ascend without a quantization override: weight-only mxfp4-pack-quantized checkpoints (group size 32, no activation recipe) now use the existing W4A8 MXFP backend with dynamic MXFP8 activations, including native Kimi-K3 checkpoints. [#22429](https://github.com/vllm-project/vllm-ascend/issues/22429) [#22780](https://github.com/vllm-project/vllm-ascend/issues/22780)
+- 在昇腾上支持原生打包的 MXFP4 权重，无需量化覆盖：仅权重的 mxfp4-pack-quantized 检查点（group size 为 32，无激活量化方案）现在使用现有的 W4A8 MXFP 后端，并采用动态 MXFP8 激活，其中包含原生的 Kimi-K3 检查点。 [#22429](https://github.com/vllm-project/vllm-ascend/issues/22429) [#22780](https://github.com/vllm-project/vllm-ascend/issues/22780)
 
 ##### 文档
 
-- Updated model deployment guides: GLM-5.3 950DT pooling and GLM-5.3-Flash A2 disaggregated prefill, SSD offloading, and topology fields; DeepSeek-V4.1-Flash A2 deployment; DeepSeek-V4-Flash A2 DSpark 256K/1M context and shell examples; DeepSeek-V4-Pro PD rendezvous addresses; Kimi-K3 Model Runner V2 requirement, mixed/PD configuration, and 1M pooled PD; Kimi-K2.6 deployment; Qwen3-Dense deployment anchors; Qwen3.5-397B-A17B; Qwen3.6-35B-A3B w8a8 dtype; removal of obsolete DeepSeek-V4-Flash MTP examples and jemalloc guidance; and the A5 container device list correction. [#23596](https://github.com/vllm-project/vllm-ascend/issues/23596) [#21279](https://github.com/vllm-project/vllm-ascend/issues/21279) [#20753](https://github.com/vllm-project/vllm-ascend/issues/20753) [#20284](https://github.com/vllm-project/vllm-ascend/issues/20284) [#20295](https://github.com/vllm-project/vllm-ascend/issues/20295) [#20293](https://github.com/vllm-project/vllm-ascend/issues/20293) [#20901](https://github.com/vllm-project/vllm-ascend/issues/20901) [#21222](https://github.com/vllm-project/vllm-ascend/issues/21222) [#20588](https://github.com/vllm-project/vllm-ascend/issues/20588) [#23301](https://github.com/vllm-project/vllm-ascend/issues/23301) [#20380](https://github.com/vllm-project/vllm-ascend/issues/20380) [#21422](https://github.com/vllm-project/vllm-ascend/issues/21422) [#20649](https://github.com/vllm-project/vllm-ascend/issues/20649) [#20306](https://github.com/vllm-project/vllm-ascend/issues/20306) [#21560](https://github.com/vllm-project/vllm-ascend/issues/21560) [#20267](https://github.com/vllm-project/vllm-ascend/issues/20267) [#20708](https://github.com/vllm-project/vllm-ascend/issues/20708) [#22080](https://github.com/vllm-project/vllm-ascend/issues/22080) [#20460](https://github.com/vllm-project/vllm-ascend/issues/20460)
+- 更新模型部署指南：GLM-5.3 950DT 池化以及 GLM-5.3-Flash A2 分离式预填充、SSD 卸载和拓扑字段；DeepSeek-V4.1-Flash A2 部署；DeepSeek-V4-Flash A2 DSpark 256K/1M 上下文和 shell 示例；DeepSeek-V4-Pro PD 会合地址；Kimi-K3 Model Runner V2 要求、混合/PD 配置和 1M 池化 PD；Kimi-K2.6 部署；Qwen3-Dense 部署锚点；Qwen3.5-397B-A17B；Qwen3.6-35B-A3B w8a8 dtype；移除过时的 DeepSeek-V4-Flash MTP 示例和 jemalloc 指导；以及 A5 容器设备列表更正。 [#23596](https://github.com/vllm-project/vllm-ascend/issues/23596) [#21279](https://github.com/vllm-project/vllm-ascend/issues/21279) [#20753](https://github.com/vllm-project/vllm-ascend/issues/20753) [#20284](https://github.com/vllm-project/vllm-ascend/issues/20284) [#20295](https://github.com/vllm-project/vllm-ascend/issues/20295) [#20293](https://github.com/vllm-project/vllm-ascend/issues/20293) [#20901](https://github.com/vllm-project/vllm-ascend/issues/20901) [#21222](https://github.com/vllm-project/vllm-ascend/issues/21222) [#20588](https://github.com/vllm-project/vllm-ascend/issues/20588) [#23301](https://github.com/vllm-project/vllm-ascend/issues/23301) [#20380](https://github.com/vllm-project/vllm-ascend/issues/20380) [#21422](https://github.com/vllm-project/vllm-ascend/issues/21422) [#20649](https://github.com/vllm-project/vllm-ascend/issues/20649) [#20306](https://github.com/vllm-project/vllm-ascend/issues/20306) [#21560](https://github.com/vllm-project/vllm-ascend/issues/21560) [#20267](https://github.com/vllm-project/vllm-ascend/issues/20267) [#20708](https://github.com/vllm-project/vllm-ascend/issues/20708) [#22080](https://github.com/vllm-project/vllm-ascend/issues/22080) [#20460](https://github.com/vllm-project/vllm-ascend/issues/20460)
 
 #### v0.34.0rc1 · 2026.12.03（中文）
 
@@ -2119,7 +2119,7 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 文档
 
-- Updated model deployment guides: GLM-5.3 950DT pooling and GLM-5.3-Flash A2 disaggregated prefill, SSD offloading, and topology fields; DeepSeek-V4.1-Flash A2 deployment; DeepSeek-V4-Flash A2 DSpark 256K/1M context and shell examples; DeepSeek-V4-Pro PD rendezvous addresses; Kimi-K3 Model Runner V2 requirement, mixed/PD configuration, and 1M pooled PD; Kimi-K2.6 deployment; Qwen3-Dense deployment anchors; Qwen3.5-397B-A17B; Qwen3.6-35B-A3B w8a8 dtype; removal of obsolete DeepSeek-V4-Flash MTP examples and jemalloc guidance; and the A5 container device list correction. [#23596](https://github.com/vllm-project/vllm-ascend/issues/23596) [#21279](https://github.com/vllm-project/vllm-ascend/issues/21279) [#20753](https://github.com/vllm-project/vllm-ascend/issues/20753) [#20284](https://github.com/vllm-project/vllm-ascend/issues/20284) [#20295](https://github.com/vllm-project/vllm-ascend/issues/20295) [#20293](https://github.com/vllm-project/vllm-ascend/issues/20293) [#20901](https://github.com/vllm-project/vllm-ascend/issues/20901) [#21222](https://github.com/vllm-project/vllm-ascend/issues/21222) [#20588](https://github.com/vllm-project/vllm-ascend/issues/20588) [#23301](https://github.com/vllm-project/vllm-ascend/issues/23301) [#20380](https://github.com/vllm-project/vllm-ascend/issues/20380) [#21422](https://github.com/vllm-project/vllm-ascend/issues/21422) [#20649](https://github.com/vllm-project/vllm-ascend/issues/20649) [#20306](https://github.com/vllm-project/vllm-ascend/issues/20306) [#21560](https://github.com/vllm-project/vllm-ascend/issues/21560) [#20267](https://github.com/vllm-project/vllm-ascend/issues/20267) [#20708](https://github.com/vllm-project/vllm-ascend/issues/20708) [#22080](https://github.com/vllm-project/vllm-ascend/issues/22080) [#20460](https://github.com/vllm-project/vllm-ascend/issues/20460)
+- 更新模型部署指南：GLM-5.3 950DT 池化以及 GLM-5.3-Flash A2 分离式预填充、SSD 卸载和拓扑字段；DeepSeek-V4.1-Flash A2 部署；DeepSeek-V4-Flash A2 DSpark 256K/1M 上下文和 shell 示例；DeepSeek-V4-Pro PD 会合地址；Kimi-K3 Model Runner V2 要求、混合/PD 配置和 1M 池化 PD；Kimi-K2.6 部署；Qwen3-Dense 部署锚点；Qwen3.5-397B-A17B；Qwen3.6-35B-A3B w8a8 dtype；移除过时的 DeepSeek-V4-Flash MTP 示例和 jemalloc 指导；以及 A5 容器设备列表更正。 [#23596](https://github.com/vllm-project/vllm-ascend/issues/23596) [#21279](https://github.com/vllm-project/vllm-ascend/issues/21279) [#20753](https://github.com/vllm-project/vllm-ascend/issues/20753) [#20284](https://github.com/vllm-project/vllm-ascend/issues/20284) [#20295](https://github.com/vllm-project/vllm-ascend/issues/20295) [#20293](https://github.com/vllm-project/vllm-ascend/issues/20293) [#20901](https://github.com/vllm-project/vllm-ascend/issues/20901) [#21222](https://github.com/vllm-project/vllm-ascend/issues/21222) [#20588](https://github.com/vllm-project/vllm-ascend/issues/20588) [#23301](https://github.com/vllm-project/vllm-ascend/issues/23301) [#20380](https://github.com/vllm-project/vllm-ascend/issues/20380) [#21422](https://github.com/vllm-project/vllm-ascend/issues/21422) [#20649](https://github.com/vllm-project/vllm-ascend/issues/20649) [#20306](https://github.com/vllm-project/vllm-ascend/issues/20306) [#21560](https://github.com/vllm-project/vllm-ascend/issues/21560) [#20267](https://github.com/vllm-project/vllm-ascend/issues/20267) [#20708](https://github.com/vllm-project/vllm-ascend/issues/20708) [#22080](https://github.com/vllm-project/vllm-ascend/issues/22080) [#20460](https://github.com/vllm-project/vllm-ascend/issues/20460)
 
 #### v0.34.0rc1 · 2026.12.03（中文）
 
@@ -2486,7 +2486,7 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 功能特性
 
-- Support openPangu Ultra MoE [#4615](https://github.com/vllm-project/vllm-ascend/issues/4615)
+- 支持 openPangu Ultra MoE [#4615](https://github.com/vllm-project/vllm-ascend/issues/4615)
 
 ## 平台与通用
 
@@ -2496,42 +2496,42 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 亮点
 
-- KV Pool correctness for sliding-window models : KV Pool no longer publishes released sliding-window slots under historical keys during chunked prefill, and it keeps the source blocks of a bulk save alive until every worker has finished reading them. [#21556](https://github.com/vllm-project/vllm-ascend/issues/21556) [#23180](https://github.com/vllm-project/vllm-ascend/issues/23180)
-- External KV loading with load-balancing schedulers : The balance and dyntra load-balancing schedulers now propagate hassynckvloads , so synchronous external KV loads are no longer deferred past the forward pass when layerwise loading is used. [#21454](https://github.com/vllm-project/vllm-ascend/issues/21454)
-- A5 image coverage : Added A5 UBX and A5 PCIe card Dockerfiles, with the CANN 950 ops package in the UBX images, and refreshed their CANN base images. [#21653](https://github.com/vllm-project/vllm-ascend/issues/21653) [#21928](https://github.com/vllm-project/vllm-ascend/issues/21928) [#23688](https://github.com/vllm-project/vllm-ascend/issues/23688)
+- 滑动窗口模型的 KV Pool 正确性 ：在分块预填充（chunked prefill）期间，KV Pool 不再以历史 key 发布已释放的滑动窗口槽位，并且会保持批量保存的源块存活，直到所有 worker 都读取完毕。 [#21556](https://github.com/vllm-project/vllm-ascend/issues/21556) [#23180](https://github.com/vllm-project/vllm-ascend/issues/23180)
+- 配合负载均衡调度器的外部 KV 加载 ：balance 和 dyntra 负载均衡调度器现在会传递 hassynckvloads ，因此在使用逐层加载时，同步的外部 KV 加载不会再被推迟到前向计算之后。 [#21454](https://github.com/vllm-project/vllm-ascend/issues/21454)
+- A5 镜像覆盖 ：新增了 A5 UBX 和 A5 PCIe 卡 Dockerfile，其中 UBX 镜像包含 CANN 950 算子包，并刷新了它们的 CANN 基础镜像。 [#21653](https://github.com/vllm-project/vllm-ascend/issues/21653) [#21928](https://github.com/vllm-project/vllm-ascend/issues/21928) [#23688](https://github.com/vllm-project/vllm-ascend/issues/23688)
 
 ##### 功能特性
 
-- Added A5 UBX Dockerfiles and A5 PCIe card Dockerfiles, including the new a5-pcie image build target. [#21653](https://github.com/vllm-project/vllm-ascend/issues/21653) [#23688](https://github.com/vllm-project/vllm-ascend/issues/23688)
+- 新增了 A5 UBX Dockerfile 和 A5 PCIe 卡 Dockerfile，其中包括新的 a5-pcie 镜像构建目标。 [#21653](https://github.com/vllm-project/vllm-ascend/issues/21653) [#23688](https://github.com/vllm-project/vllm-ascend/issues/23688)
 
 ##### 硬件与算子支持
 
-- Ascend A5 now accepts hierarchical MC2 communication through both enablemc2hierarchycomm=true and mc2commalg="hierarchy" ; use enablefusedmc2=0 with either form. [#21842](https://github.com/vllm-project/vllm-ascend/issues/21842)
-- A5 UBX images now ship the CANN 950 ops package selected for the target platform. [#21928](https://github.com/vllm-project/vllm-ascend/issues/21928)
-- Operator libraries installed in the release images are now readable by non-root inference processes, avoiding missing-operator errors when the service runs as a non-root user. [#21888](https://github.com/vllm-project/vllm-ascend/issues/21888)
+- 昇腾 A5 现在可以通过 enablemc2hierarchycomm=true 和 mc2commalg="hierarchy" 两种方式启用分层 MC2 通信；两种形式都需要配合 enablefusedmc2=0 使用。 [#21842](https://github.com/vllm-project/vllm-ascend/issues/21842)
+- A5 UBX 镜像现在随附为目标平台选定的 CANN 950 算子包。 [#21928](https://github.com/vllm-project/vllm-ascend/issues/21928)
+- 发布镜像中安装的算子库现在可被非 root 推理进程读取，避免了服务以非 root 用户运行时出现的算子缺失错误。 [#21888](https://github.com/vllm-project/vllm-ascend/issues/21888)
 
 ##### 依赖项
 
-- CANN base images : the A2, A3, 310P, and A5 images use CANN 9.2.1 ; the A5 UBX image is built on CANN 9.2.020261128092700 , and the A5 PCIe image on CANN 9.2.320261201091500 . [#21653](https://github.com/vllm-project/vllm-ascend/issues/21653) [#23688](https://github.com/vllm-project/vllm-ascend/issues/23688)
-- Bumped memfabric-hybrid and memcache-hybrid to 1.3.1. [#22132](https://github.com/vllm-project/vllm-ascend/issues/22132)
-- Declared mldtypes>=0.5.4,<0.7 so dependency installation selects a supported version. [#22620](https://github.com/vllm-project/vllm-ascend/issues/22620)
+- CANN 基础镜像 ：A2、A3、310P 和 A5 镜像使用 CANN 9.2.1 ；A5 UBX 镜像基于 CANN 9.2.020261128092700 构建，A5 PCIe 镜像基于 CANN 9.2.320261201091500 构建。 [#21653](https://github.com/vllm-project/vllm-ascend/issues/21653) [#23688](https://github.com/vllm-project/vllm-ascend/issues/23688)
+- 将 memfabric-hybrid 和 memcache-hybrid 升级到 1.3.1。 [#22132](https://github.com/vllm-project/vllm-ascend/issues/22132)
+- 声明 mldtypes>=0.5.4,<0.7 ，以便安装依赖时选择受支持的版本。 [#22620](https://github.com/vllm-project/vllm-ascend/issues/22620)
 
 ##### 弃用与配置变更
 
-- KV transfer QoS is now opt-in: omitting qospriority leaves the transport QoS configuration untouched instead of forcing priority 1. Explicit integer priorities 0–7 are accepted, with 5–7 passed through and a warning; values outside 0–7 and non-integer connector settings still fail validation. [#22229](https://github.com/vllm-project/vllm-ascend/issues/22229)
-- The bundled SFA CANN implementation is namespaced as SparseFlashAttentionVllm ( aclnnSparseFlashAttentionVllm and aclnnsparseflashattentionvllm.h ) to avoid ACLNN entry-point collisions with other CANN implementations. torch.ops.Cascend.npusparseflashattention is unchanged, but direct ACLNN consumers must update their calls and rebuild custom operators. [#22113](https://github.com/vllm-project/vllm-ascend/issues/22113)
+- KV 传输 QoS 现在改为按需启用：省略 qospriority 会保持传输 QoS 配置不变，而不再强制使用优先级 1。显式指定的 0–7 整数优先级会被接受，其中 5–7 会透传并给出告警；超出 0–7 的值以及非整数的 connector 配置仍会校验失败。 [#22229](https://github.com/vllm-project/vllm-ascend/issues/22229)
+- 内置的 SFA CANN 实现使用 SparseFlashAttentionVllm 命名空间（ aclnnSparseFlashAttentionVllm 和 aclnnsparseflashattentionvllm.h ），以避免与其他 CANN 实现的 ACLNN 入口点冲突。 torch.ops.Cascend.npusparseflashattention 保持不变，但直接调用 ACLNN 的使用方必须更新其调用并重新构建自定义算子。 [#22113](https://github.com/vllm-project/vllm-ascend/issues/22113)
 
 ##### 文档
 
-- Revised installation and release metadata: build vLLM from the source distribution with VLLMTARGETDEVICE=empty , FLA NPU dependency installation for A2, A3, and 950DT, HDK versions split by hardware group, and refreshed README and documentation banner for v0.30.0. [#20471](https://github.com/vllm-project/vllm-ascend/issues/20471) [#22123](https://github.com/vllm-project/vllm-ascend/issues/22123) [#21007](https://github.com/vllm-project/vllm-ascend/issues/21007) [#20337](https://github.com/vllm-project/vllm-ascend/issues/20337)
-- Updated Chinese translations and used the "Huawei Ascend" naming on community pages. [#23567](https://github.com/vllm-project/vllm-ascend/issues/23567) [#22139](https://github.com/vllm-project/vllm-ascend/issues/22139) [#21959](https://github.com/vllm-project/vllm-ascend/issues/21959) [#21125](https://github.com/vllm-project/vllm-ascend/issues/21125) [#20745](https://github.com/vllm-project/vllm-ascend/issues/20745) [#20418](https://github.com/vllm-project/vllm-ascend/issues/20418) [#20318](https://github.com/vllm-project/vllm-ascend/issues/20318) [#21150](https://github.com/vllm-project/vllm-ascend/issues/21150)
+- 修订安装和发布元数据：使用 VLLMTARGETDEVICE=empty 从源码发行版构建 vLLM；针对 A2、A3 和 950DT 的 FLA NPU 依赖安装；按硬件组拆分的 HDK 版本；以及更新 v0.30.0 的 README 和文档横幅。 [#20471](https://github.com/vllm-project/vllm-ascend/issues/20471) [#22123](https://github.com/vllm-project/vllm-ascend/issues/22123) [#21007](https://github.com/vllm-project/vllm-ascend/issues/21007) [#20337](https://github.com/vllm-project/vllm-ascend/issues/20337)
+- 更新了中文翻译，并在社区页面上使用了 "Huawei Ascend" 命名。 [#23567](https://github.com/vllm-project/vllm-ascend/issues/23567) [#22139](https://github.com/vllm-project/vllm-ascend/issues/22139) [#21959](https://github.com/vllm-project/vllm-ascend/issues/21959) [#21125](https://github.com/vllm-project/vllm-ascend/issues/21125) [#20745](https://github.com/vllm-project/vllm-ascend/issues/20745) [#20418](https://github.com/vllm-project/vllm-ascend/issues/20418) [#20318](https://github.com/vllm-project/vllm-ascend/issues/20318) [#21150](https://github.com/vllm-project/vllm-ascend/issues/21150)
 
 ##### 稳定性与错误修复
 
-- Retained cacheable sliding-window blocks in the KV Pool bulk-save path until all workers acknowledge the save, so a later chunk cannot reuse slots still referenced by an outstanding PUT. [#23180](https://github.com/vllm-project/vllm-ascend/issues/23180)
-- Fixed long-run stability issues when serving GLM-5.3-W8A8C8 with pooled MemCache combined with layerwise, DRAM, and SSD offload, by updating memfabric-hybrid and memcache with the upstream fixes. memfabrichybrid[#1578](https://github.com/vllm-project/vllm-ascend/issues/1578) memcache[#713](https://github.com/vllm-project/vllm-ascend/issues/713)
-- Restored the whole-batch KV save fence for KV Pool by reverting the released-request save fence. This is conservative for correctness but can reduce KV pooling throughput. [#20665](https://github.com/vllm-project/vllm-ascend/issues/20665)
-- Restored hassynckvloads bookkeeping in the balance and dyntra load-balancing schedulers, which previously deferred synchronous external KV loads until after the forward pass and could corrupt output with layerwise external loading. [#21454](https://github.com/vllm-project/vllm-ascend/issues/21454)
+- 在 KV Pool 批量保存路径中保留可缓存的滑动窗口块，直到所有 worker 确认保存完成，从而避免后续分块复用仍被未完成的 PUT 引用的槽位。 [#23180](https://github.com/vllm-project/vllm-ascend/issues/23180)
+- 通过使用上游修复更新 memfabric-hybrid 和 memcache ，修复了在使用池化 MemCache 并结合逐层、DRAM 和 SSD 卸载来服务 GLM-5.3-W8A8C8 时的长时间运行稳定性问题。 memfabrichybrid[#1578](https://github.com/vllm-project/vllm-ascend/issues/1578) memcache[#713](https://github.com/vllm-project/vllm-ascend/issues/713)
+- 通过回退已释放请求的保存栅栏，恢复了 KV Pool 的整批 KV 保存栅栏。这在正确性上较为保守，但可能会降低 KV 池化吞吐量。 [#20665](https://github.com/vllm-project/vllm-ascend/issues/20665)
+- 在 balance 和 dyntra 负载均衡调度器中恢复了 hassynckvloads 记录，此前这些调度器会将同步外部 KV 加载推迟到前向传递之后，并且在逐层外部加载时可能导致输出损坏。 [#21454](https://github.com/vllm-project/vllm-ascend/issues/21454)
 
 #### v0.34.0rc1 · 2026.12.03（中文）
 
@@ -2717,15 +2717,15 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 依赖项
 
-- Upstream vLLM : v0.30.0.
-- CANN : 9.2.1.
-- PyTorch / TorchNPU : 2.10.0 / 2.10.0.post7.
-- Triton Ascend : 3.6.0.post2 for A2, A3, and Ascend 950; Triton Ascend is not supported on Atlas 300I Duo.
-- mooncake-transfer-engine-npu : 0.3.14-rc1.
-- flash-linear-attention-npu : v26.9.1-release.
-- memfabric-hybrid / memcache-hybrid : 1.3.0 / 1.3.0.
-- ray : >= 2.47.1, <= 2.48.0.
-- Python : 3.12 (release image base).
+- 上游 vLLM ：v0.30.0。
+- CANN ：9.2.1。
+- PyTorch / TorchNPU ：2.10.0 / 2.10.0.post7。
+- Triton Ascend ：3.6.0.post2，适用于 A2、A3 和昇腾 950；Atlas 300I Duo 不支持 Triton Ascend。
+- mooncake-transfer-engine-npu ：0.3.14-rc1。
+- flash-linear-attention-npu ：v26.9.1-release。
+- memfabric-hybrid / memcache-hybrid ：1.3.0 / 1.3.0。
+- ray ：>= 2.47.1，<= 2.48.0。
+- Python ：3.12（发布镜像基础版本）。
 
 ##### 弃用与配置变更
 
@@ -2748,12 +2748,6 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 - 在 RoCE 网络下，使用 mooncake 后端的 KV pooling 不支持 SSD offload 场景，因为 kvcache-ai/Mooncake[#4756](https://github.com/vllm-project/vllm-ascend/issues/4756) 未合入当前 Mooncake 版本。 [#19707](https://github.com/vllm-project/vllm-ascend/issues/19707)
 - 当使用 mooncake 后端进行分层 KV pooling 并启用 SSD offload + 流水线并行时，由于 kvcache-ai/Mooncake[#3658](https://github.com/vllm-project/vllm-ascend/issues/3658) ，我们无法命中 SSD 上的 kvcache，且修复该问题的 PR kvcache-ai/Mooncake[#3916](https://github.com/vllm-project/vllm-ascend/issues/3916) 未合入当前 Mooncake 版本。 [#20151](https://github.com/vllm-project/vllm-ascend/issues/20151)
 - 启用结构化输出时，GLM5.3 模型的输出无法与 vLLM v0.30.0 对齐，因为 vllm-project/vllm[#56994](https://github.com/vllm-project/vllm-ascend/issues/56994) 未合入 vLLM v0.30.0，将在下个版本与 vLLM 对齐。 [#20173](https://github.com/vllm-project/vllm-ascend/issues/20173)
-
-#### v0.30.0rc2 · 2026.10.13（英文原文）
-
-##### 亮点
-
-- Upgrade CANN to 9.2.020260930220649 in Dockerfile to make sure the official Docker image build as expected.
 
 #### v0.30.0rc1 · 2026.10.11（中文）
 
@@ -3001,9 +2995,9 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 即将弃用
 
-- Added deprecation warnings for W4A8 linear, W4A8 MoE per-group, and W8A8 PDMix MoE quantization. These quantization paths will be removed in a future release. [#13850](https://github.com/vllm-project/vllm-ascend/issues/13850)
-- The megamoemaxtokens and enablefusedmc2 configurations in additionalconfig will be moved into a new dedicated dict for centralized maintenance in the next release.
-- The reduce sampling feature is experimental and will be deprecated in future releases. We will follow the upstream vLLM community for the batch-sharded sampling feature.
+- 为 W4A8 linear、W4A8 MoE per-group 和 W8A8 PDMix MoE 量化添加了弃用警告。这些量化路径将在未来的版本中移除。 [#13850](https://github.com/vllm-project/vllm-ascend/issues/13850)
+- additionalconfig 中的 megamoemaxtokens 和 enablefusedmc2 配置将在下一个版本中移入全新的专用字典，以便集中维护。
+- reduce sampling 功能为实验性功能，将在未来的版本中弃用。我们将跟随上游 vLLM 社区推进 batch-sharded sampling 功能。
 
 ##### 文档
 
@@ -4197,12 +4191,12 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 功能特性
 
-- A new quantization method W8A16 is supported now. [#4541](https://github.com/vllm-project/vllm-ascend/issues/4541)
-- Cross-machine Disaggregated Prefill is supported now. [#5008](https://github.com/vllm-project/vllm-ascend/issues/5008)
-- Add UCMConnector for KV Cache Offloading. [#4411](https://github.com/vllm-project/vllm-ascend/issues/4411)
-- Support asyncscheduler and disablepaddeddrafterbatch in eagle. [#4893](https://github.com/vllm-project/vllm-ascend/issues/4893)
-- Support pcp + mtp in full graph mode. [#4572](https://github.com/vllm-project/vllm-ascend/issues/4572)
-- Enhance all-reduce skipping logic for MoE models in NPUModelRunner [#5329](https://github.com/vllm-project/vllm-ascend/issues/5329)
+- 现已支持新的量化方法 W8A16。 [#4541](https://github.com/vllm-project/vllm-ascend/issues/4541)
+- 现已支持跨机分离式预填充（Cross-machine Disaggregated Prefill）。 [#5008](https://github.com/vllm-project/vllm-ascend/issues/5008)
+- 新增 UCMConnector，用于 KV Cache 卸载。 [#4411](https://github.com/vllm-project/vllm-ascend/issues/4411)
+- 在 eagle 中支持 asyncscheduler 和 disablepaddeddrafterbatch。 [#4893](https://github.com/vllm-project/vllm-ascend/issues/4893)
+- 在全图模式下支持 pcp + mtp。 [#4572](https://github.com/vllm-project/vllm-ascend/issues/4572)
+- 增强 NPUModelRunner 中 MoE 模型的 all-reduce 跳过逻辑 [#5329](https://github.com/vllm-project/vllm-ascend/issues/5329)
 
 ##### 性能
 
@@ -4265,15 +4259,15 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 核心
 
-- [Experimental] Full decode only graph mode is supported now. Although it is not enabled by default, we suggest to enable it by --compilation-config '{"cudagraphmode":"FULLDECODEONLY"}' in most cases. Let us know if you hit any error. We'll keep improve it and enable it by default in next few release.
-- Lots of Ascend ops are added to improve the performance. It means that from this release vLLM Ascend only works with custom ops built. So we removed the env COMPILECUSTOMKERNELS . You can not set it to 0 now.
-- speculative decode method MTP is more stable now. It can be enabled with most cases and decode token number can be 1,2,3.
-- speculative decode method suffix is supported now. Thanks for the contribution from an enterprise customer.
-- llm-compressor quantization tool with W8A8 works now. You can now deploy the model with W8A8 quantization from this tool directly.
-- W4A4 quantization works now.
-- Support features flashcomm1 and flashcomm2 in paper flashcomm [#3004](https://github.com/vllm-project/vllm-ascend/issues/3004) [#3334](https://github.com/vllm-project/vllm-ascend/issues/3334)
-- Pooling model, such as bge, reranker, etc. are supported now
-- Official doc has been improved. we refactored the tutorial to make it more clear. The user guide and developer guide is more complete now. We'll keep improving it.
+- [实验性] 目前支持仅全解码图模式。虽然默认未启用，但大多数情况下建议通过 --compilation-config '{"cudagraphmode":"FULLDECODEONLY"}' 启用。如果遇到任何错误，请告知我们。我们将持续改进，并在接下来几个版本中默认启用。
+- 新增了许多昇腾算子以提升性能。这意味着从本版本开始，vLLM Ascend 仅能在构建了自定义算子的情况下运行。因此我们移除了环境变量 COMPILECUSTOMKERNELS 。现在不能将其设置为 0。
+- 推测解码方法 MTP 现在更加稳定。可在大多数场景下启用，解码 token 数可为 1、2、3。
+- 现在支持推测解码方法 suffix 。感谢某企业客户的贡献。
+- 带有 W8A8 的 llm-compressor 量化工具现在可用。你现在可以直接部署该工具生成的 W8A8 量化模型。
+- W4A4 量化现在可用。
+- 支持论文 flashcomm 中的 flashcomm1 和 flashcomm2 特性 [#3004](https://github.com/vllm-project/vllm-ascend/issues/3004) [#3334](https://github.com/vllm-project/vllm-ascend/issues/3334)
+- 现在支持 Pooling 模型，例如 bge、reranker 等
+- 官方文档已改进。我们重构了教程，使其更清晰。用户指南和开发者指南现在更完整。我们将持续改进。
 
 ##### 其他
 
@@ -4364,13 +4358,13 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 其他
 
-- Fix an issue for full decode only mode. Full graph mode is more stable now. [#4106](https://github.com/vllm-project/vllm-ascend/issues/4106) [#4282](https://github.com/vllm-project/vllm-ascend/issues/4282)
-- Fix some bugs for EPLB feature. [#4150](https://github.com/vllm-project/vllm-ascend/issues/4150) [#4334](https://github.com/vllm-project/vllm-ascend/issues/4334)
-- Fix a bug that vl model doesn't work on x86 machine. [#4285](https://github.com/vllm-project/vllm-ascend/issues/4285)
-- Support IPv6 for prefill disaggregation proxy. Please note that mooncake connector doesn't work with IPv6. We're working on it. [#4242](https://github.com/vllm-project/vllm-ascend/issues/4242)
-- Add a check that to ensure EPLB only support w8a8 method for quantization case. [#4315](https://github.com/vllm-project/vllm-ascend/issues/4315)
-- Add a check that to ensure FLASHCOMM feature doesn't work with vl model. It'll be supported in 2025 Q4 [#4222](https://github.com/vllm-project/vllm-ascend/issues/4222)
-- Audio required library is installed in container. [#4324](https://github.com/vllm-project/vllm-ascend/issues/4324)
+- 修复仅全解码模式的一个问题。全图模式现在更加稳定。 [#4106](https://github.com/vllm-project/vllm-ascend/issues/4106) [#4282](https://github.com/vllm-project/vllm-ascend/issues/4282)
+- 修复 EPLB 特性的一些缺陷。 [#4150](https://github.com/vllm-project/vllm-ascend/issues/4150) [#4334](https://github.com/vllm-project/vllm-ascend/issues/4334)
+- 修复 vl 模型在 x86 机器上无法工作的问题。 [#4285](https://github.com/vllm-project/vllm-ascend/issues/4285)
+- prefill 分离代理支持 IPv6。请注意，mooncake connector 不支持 IPv6。我们正在处理。 [#4242](https://github.com/vllm-project/vllm-ascend/issues/4242)
+- 增加一项检查，确保在量化场景下 EPLB 仅支持 w8a8 方法。 [#4315](https://github.com/vllm-project/vllm-ascend/issues/4315)
+- 增加一项检查，确保 FLASHCOMM 特性不能与 vl 模型一起使用。该特性将在 2025 Q4 支持 [#4222](https://github.com/vllm-project/vllm-ascend/issues/4222)
+- 容器中已安装音频所需的库。 [#4324](https://github.com/vllm-project/vllm-ascend/issues/4324)
 
 ##### 已知问题
 
@@ -4460,9 +4454,9 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 亮点
 
-- LoRA Performance improved much through adding Custom Kernels by an enterprise customer. [#2325](https://github.com/vllm-project/vllm-ascend/issues/2325)
-- Support Mooncake TransferEngine for kv cache register and pullblocks style disaggregate prefill implementation. [#1568](https://github.com/vllm-project/vllm-ascend/issues/1568)
-- Support capture custom ops into aclgraph now. [#2113](https://github.com/vllm-project/vllm-ascend/issues/2113)
+- 通过某企业客户添加自定义内核，LoRA 性能大幅提升。 [#2325](https://github.com/vllm-project/vllm-ascend/issues/2325)
+- 支持使用 Mooncake TransferEngine 进行 kv cache 注册，以及 pullblocks 风格的分离式 prefill 实现。 [#1568](https://github.com/vllm-project/vllm-ascend/issues/1568)
+- 现在支持将自定义算子捕获到 aclgraph 中。 [#2113](https://github.com/vllm-project/vllm-ascend/issues/2113)
 
 ##### 核心
 
@@ -4518,9 +4512,9 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 注意
 
-- V0 Engine is not supported from this release. Please always set VLLMUSEV1=1 to use V1 engine with vLLM Ascend.
-- MindIE Turbo is not needed with this release. And the old version of MindIE Turbo is not compatible. Please do not install it. Currently all the function and enhancement is included in vLLM Ascend already. We'll consider adding it back in the future if needed.
-- TorchNPU is upgraded to 2.5.1.post1. CANN is upgraded to 8.2.RC1. Don't forget to upgrade them.
+- 本版本不再支持 V0 引擎。请始终设置 VLLMUSEV1=1 ，以便在 vLLM Ascend 中使用 V1 引擎。
+- 本版本不需要 MindIE Turbo。并且旧版本的 MindIE Turbo 不兼容。请不要安装它。目前所有功能和增强特性都已包含在 vLLM Ascend 中。如有需要，我们未来会考虑将其重新加入。
+- TorchNPU 已升级到 2.5.1.post1。CANN 已升级到 8.2.RC1。不要忘记升级它们。
 
 ##### 核心
 
@@ -4752,7 +4746,7 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 已知问题
 
-- Pipeline parallel does not work with ray and graph mode: issues [#1751](https://github.com/vllm-project/vllm-ascend/issues/1751) , issues [#1754](https://github.com/vllm-project/vllm-ascend/issues/1754)
+- 流水线并行无法与 ray 和图模式一起工作： 问题 [#1751](https://github.com/vllm-project/vllm-ascend/issues/1751) 、 问题 [#1754](https://github.com/vllm-project/vllm-ascend/issues/1754)
 
 #### v0.9.1rc1 · 2025.06.22（中文）
 
@@ -4785,12 +4779,6 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 - 在某些情况下，当启用 aclgraph 时，vLLM 进程可能会因 GatherV3 错误而崩溃。我们正在处理此问题，并将在下一个版本中修复。 [#1038](https://github.com/vllm-project/vllm-ascend/issues/1038)
 - 前缀缓存功能在启用 Ascend Scheduler 但未启用分块预填充时无法正常工作。此问题将在下一个版本中修复。 [#1350](https://github.com/vllm-project/vllm-ascend/issues/1350)
-
-#### v0.9.0rc2 · 2025.06.10（英文原文）
-
-##### 亮点
-
-- Fix the import error when vllm-ascend is installed without editable way. [#1152](https://github.com/vllm-project/vllm-ascend/issues/1152)
 
 #### v0.9.0rc1 · 2025.06.09（中文）
 
@@ -4923,9 +4911,9 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 其他
 
-- A new communicator pyhccl is added. It's used for call CANN HCCL library directly instead of using torch.distributed . More usage of it will be added in the next release [#503](https://github.com/vllm-project/vllm-ascend/issues/503)
-- The custom ops build is enabled by default. You should install the packages like gcc , cmake first to build vllm-ascend from source. Set COMPILECUSTOMKERNELS=0 environment to disable the compilation if you don't need it. [#466](https://github.com/vllm-project/vllm-ascend/issues/466)
-- The custom op rotary embedding is enabled by default now to improve the performance. [#555](https://github.com/vllm-project/vllm-ascend/issues/555)
+- 新增了一个通信器 pyhccl 。它用于直接调用 CANN HCCL 库，而不是使用 torch.distributed 。下一个版本将补充更多用法 [#503](https://github.com/vllm-project/vllm-ascend/issues/503)
+- 自定义算子构建默认启用。从源码构建 vllm-ascend 前，应先安装 gcc 、 cmake 等软件包。如果不需要，可设置 COMPILECUSTOMKERNELS=0 环境变量来禁用编译。 [#466](https://github.com/vllm-project/vllm-ascend/issues/466)
+- 自定义算子 rotary embedding 现已默认启用，以提升性能。 [#555](https://github.com/vllm-project/vllm-ascend/issues/555)
 
 #### v0.7.3rc2 · 2025.03.29（中文）
 
@@ -4953,8 +4941,8 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 核心
 
-- Bump torchnpu version to dev20250308.3 to improve exponential accuracy
-- Added initial support for pooling models. BERT based model, such as BAAI/bge-base-en-v1.5 and BAAI/bge-reranker-v2-m3 works now. [#229](https://github.com/vllm-project/vllm-ascend/issues/229)
+- 将 torchnpu 版本升级至 dev20250308.3，以提升 exponential 的精度
+- 新增对池化（pooling）模型的初步支持。基于 BERT 的模型（例如 BAAI/bge-base-en-v1.5 和 BAAI/bge-reranker-v2-m3 ）现在可以正常工作。 [#229](https://github.com/vllm-project/vllm-ascend/issues/229)
 
 ##### 模型
 
@@ -4962,8 +4950,8 @@ This is the first release candidate of vLLM Ascend v0.32.0, aligned with upstrea
 
 ##### 其他
 
-- [Docs] Added more model tutorials, include DeepSeek, QwQ, Qwen and Qwen 2.5VL. See the official doc for detail
-- Pin modelscope<1.23.0 on vLLM v0.7.3 to resolve: vLLM PR [#13807](https://github.com/vllm-project/vllm-ascend/issues/13807)
+- [文档] 新增了更多模型教程，包括 DeepSeek、QwQ、Qwen 和 Qwen 2.5VL。详情请参阅 官方文档
+- 在 vLLM v0.7.3 上固定 modelscope<1.23.0 以解决： vLLM PR [#13807](https://github.com/vllm-project/vllm-ascend/issues/13807)
 
 ##### 已知问题
 
