@@ -1,0 +1,313 @@
+{
+  "day": "2026-12-14",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "ds-v4",
+      "name": "DeepSeek V4",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 25218,
+          "title": "[Feature][KV Pool] Add deterministic compact MemCache keys",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25218",
+          "author": "sadlavaarsc",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:core"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-08T22:59:19Z",
+          "updatedAt": "2026-12-13T20:49:52Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "A full-block MemCache key repeats its physical shard identity for every cached block. This is especially visible in multi-group deployments: in our DeepSeek-V4.1-Flash probe, one eight-block prefix produced 88 physical keys across 11 templa",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][KV Pool] 新增 deterministic compact MemCache keys",
+          "excerptZh": "A full-block MemCache key repeats its physical shard identity for every cached block. This is especially 可见 in multi-group deployments: in our DeepSeek-V4.1-Flash probe, one eight-block 前缀 produced 88 physical keys across 11 templa"
+        },
+        {
+          "kind": "pr",
+          "number": 25746,
+          "title": "[Performance][DSV4.1] Reuse packed QKV and fused KV write in DSpark draft",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25746",
+          "author": "lcfenglinwan",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-12T01:59:00Z",
+          "updatedAt": "2026-12-13T19:55:07Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "What this PR does The DeepSeek-V4.1 DSpark drafter never used the target's fused FlashMLA decode path: it projected Q-A and WKV with two separate quantized GEMMs, normalized and rotated its context KV through separate kernels, and its decod",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][DSV4.1] Reuse packed QKV and 融合 KV write in DSpark draft",
+          "excerptZh": "What this PR does The DeepSeek-V4.1 DSpark drafter never used the target's 融合 FlashMLA 解码 path: it projected Q-A and WKV with two separate quantized GEMMs, normalized and rotated its context KV through separate 内核, and its decod"
+        },
+        {
+          "kind": "pr",
+          "number": 25892,
+          "title": "[Feature] Gate DeepSeek V4 native batch-invariant inference on Ascend A3",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25892",
+          "author": "wslong36",
+          "labels": [],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-13T13:56:42Z",
+          "updatedAt": "2026-12-13T17:08:00Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Enable a batch-independent reduction order in A3 HC Pre and compressor projections, and preserve logical KV block order in sparse attention when physical addresses decrease. The worker sets determinism level 3 for batch-invariant inference,",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature] Gate DeepSeek V4 native batch-invariant inference on Ascend A3",
+          "excerptZh": "启用 a batch-independent reduction order in A3 HC Pre and 压缩器 projections, and preserve logical KV block order in 稀疏 注意力 when physical addresses decrease. The worker sets determinism level 3 for batch-invariant inference,"
+        }
+      ]
+    },
+    {
+      "id": "glm-5.1",
+      "name": "GLM-5.1",
+      "family": "GLM",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 25718,
+          "title": "[Performance] Validate and improve GLM-5.1 MRV1/MRV2 parity on Ascend A2",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25718",
+          "author": "cn-sys",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:tools",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-11T12:14:15Z",
+          "updatedAt": "2026-12-13T18:28:07Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "This addresses the GLM-5.1 W4A8 comparison in 9079. The MRV1/MRV2 comparison uses historical Ascend commit 3307459937f18712d0671f5caa7a3e12e6ad32c7 in the pre-squash archive. Main supports only MRV2. The single-node SIT checks one MRV2 serv",
+          "modelIds": [
+            "glm-5.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance] Validate and 改进 GLM-5.1 MRV1/MRV2 parity on Ascend A2",
+          "excerptZh": "This addresses the GLM-5.1 W4A8 comparison in 9079. The MRV1/MRV2 comparison uses historical Ascend commit 3307459937f18712d0671f5caa7a3e12e6ad32c7 in the pre-squash archive. Main supports only MRV2. The single-node SIT checks one MRV2 serv"
+        }
+      ]
+    },
+    {
+      "id": "ds-r1",
+      "name": "DeepSeek R1",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 25906,
+          "title": "[Doc][Recipe] Add DeepSeek-R1 Ascend overlay",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25906",
+          "author": "eeeeeio",
+          "labels": [
+            "recipe"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-13T17:31:24Z",
+          "updatedAt": "2026-12-13T17:37:37Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "The base recipe for deepseek-ai/DeepSeek-R1 (vllm-project/vllm) carries FP8 / NVFP4 / MXFP4 variants targeted at NVIDIA and AMD GPUs. No Ascend configuration existed upstream. This PR adds the Ascend overlay transcribed from the vLLM Ascend",
+          "modelIds": [
+            "ds-r1"
+          ],
+          "action": "opened",
+          "score": 3,
+          "titleZh": "[Doc][Recipe] 新增 DeepSeek-R1 Ascend overlay",
+          "excerptZh": "The base recipe for deepseek-ai/DeepSeek-R1 (vllm-project/vllm) carries FP8 / NVFP4 / MXFP4 variants targeted at NVIDIA and AMD GPUs. No Ascend 配置 existed upstream. This PR adds the Ascend overlay transcribed from the vLLM Ascend"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8",
+      "name": "Qwen3.8",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 25593,
+          "title": "[Feature][Qwen4Exp] Support MXFP4 QSA KV cache on Ascend 950",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25593",
+          "author": "Hyx098130",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:quantization"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-11T02:51:52Z",
+          "updatedAt": "2026-12-13T16:43:30Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Adds MXFP4 (C4) QSA caching for Qwen3.8-Flash-Next on Ascend 950 to fit more long-context requests in the KV cache. It packs K/V and index keys with their scales and applies the checkpoint's OSCAR rotations. C4 follows the C8 routing rule. ",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][Qwen4Exp] 支持 MXFP4 QSA KV 缓存 on Ascend 950",
+          "excerptZh": "Adds MXFP4 (C4) QSA 缓存 for Qwen3.8-Flash-Next on Ascend 950 to fit more long-context requests in the KV 缓存. It packs K/V and index keys with their scales and applies the 检查点's OSCAR rotations. C4 follows the C8 路由 rule."
+        },
+        {
+          "kind": "pr",
+          "number": 25726,
+          "title": "[Performance][Triton] Refactor QSA RMSNorm+MRoPE and group compression to persistent 1D-DMA kernels",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25726",
+          "author": "Liuchenbing-2026",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-11T14:11:47Z",
+          "updatedAt": "2026-12-13T16:08:35Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Refactors both Qwen4Exp / Qwen3.8-Next QSA Triton hot-path kernels to 1D persistent physical-AIV-core contiguous DMA loops (chip-agnostic across Atlas A2 / A3 / A5 via get vectorcore num() ), eliminating launch overhead, non-affine/strided ",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][Triton] Refactor QSA RMSNorm+MRoPE and group compression to persistent 1D-DMA 内核",
+          "excerptZh": "Refactors both Qwen4Exp / Qwen3.8-Next QSA Triton hot-path 内核 to 1D persistent physical-AIV-core contiguous DMA loops (chip-agnostic across Atlas A2 / A3 / A5 via get vectorcore num() ), eliminating launch overhead, non-affine/strided"
+        },
+        {
+          "kind": "pr",
+          "number": 23998,
+          "title": "[Feature][HiSparse] Adapt Mooncake P/D Pull for Qwen3.8-Flash-Next on A5 (950DT)",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23998",
+          "author": "Esir98",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-01T02:08:01Z",
+          "updatedAt": "2026-12-13T17:03:08Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Review scope Based on Ascend main after 23980. The review follow-up separates kernel page layouts within one spec and checks the final Mooncake READ ranges. Reuse Mooncake MemFabric Pull for Qwen3.8-Flash-Next with ordinary QSA Prefill and ",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Feature][HiSparse] Adapt Mooncake P/D Pull for Qwen3.8-Flash-Next on A5 (950DT)",
+          "excerptZh": "Review scope Based on Ascend main after 23980. The review follow-up separates 内核 page layouts within one spec and checks the final Mooncake READ ranges. Reuse Mooncake MemFabric Pull for Qwen3.8-Flash-Next with ordinary QSA 预填充 and"
+        }
+      ]
+    },
+    {
+      "id": "qwen3",
+      "name": "Qwen3",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24877,
+          "title": "[Feature][SpecDecode] Support Qwen4Exp DSpark speculative decoding and unified r0-shared draft KV cache",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24877",
+          "author": "Liuchenbing-2026",
+          "labels": [
+            "module:tests",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-07T07:13:08Z",
+          "updatedAt": "2026-12-13T16:36:03Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Enable single-stage Qwen4Exp DSpark speculative decoding ( method=\"dspark\" , Qwen3DSparkModel , aux hidden state=\"block input\" , PP=1 ) on Ascend MRV2 without requiring any upstream vLLM changes , and unify dense Qwen4Exp draft KV cache pla",
+          "modelIds": [
+            "qwen3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][SpecDecode] 支持 Qwen4Exp DSpark 投机解码 and unified r0-共享 draft KV 缓存",
+          "excerptZh": "启用 single-stage Qwen4Exp DSpark 投机解码 ( method=\"dspark\" , Qwen3DSparkModel , aux hidden state=\"block input\" , PP=1 ) on Ascend MRV2 without requiring any upstream vLLM changes , and unify dense Qwen4Exp draft KV 缓存 pla"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4.1",
+      "name": "DeepSeek V4.1",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 25588,
+          "title": "[Performance][DeepSeek-V4.1] Streamline decode attention metadata pre…",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25588",
+          "author": "wenshanchao",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-11T02:49:46Z",
+          "updatedAt": "2026-12-13T16:06:39Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "…paration Reuse host-side tensor views of persistent buffers across DeepSeek V4.1 FULL Decode replays for packed-slot, SWA, C2 compressor, RoPE, and Engram metadata, while keeping device producers, eager paths, and capture intact. Based on ",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][DeepSeek-V4.1] Streamline 解码 注意力 元数据 pre…",
+          "excerptZh": "…paration Reuse host-side tensor views of persistent buffers across DeepSeek V4.1 FULL 解码 replays for packed-slot, SWA, C2 压缩器, RoPE, and Engram 元数据, while keeping device producers, eager paths, and capture intact. Based on"
+        }
+      ]
+    }
+  ]
+}
