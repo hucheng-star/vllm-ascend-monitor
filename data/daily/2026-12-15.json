@@ -1,0 +1,453 @@
+{
+  "day": "2026-12-15",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "ds-v4.1",
+      "name": "DeepSeek V4.1",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 26163,
+          "title": "[Feature]: Local SSD offload for DeepSeek V4.1 Engram tables on Ascend 950",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/26163",
+          "author": "jamesjxliu",
+          "labels": [],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-14T21:31:58Z",
+          "updatedAt": "2026-12-14T21:33:11Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Add an opt-in, read-only local SSD backend for DeepSeek V4.1 Engram tables on Ascend 950. The two INT8 code tables in the test checkpoint occupy 183.11 GiB. In the current Host UVA path, registered host memory holds the codes plus FP32 scal",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Feature] Local SSD 卸载 for DeepSeek V4.1 Engram tables on Ascend 950",
+          "excerptZh": "新增 an opt-in, read-only local SSD backend for DeepSeek V4.1 Engram tables on Ascend 950. The two INT8 code tables in the test 检查点 occupy 183.11 GiB. In the current Host UVA path, registered host 显存 holds the codes plus FP32 scal"
+        },
+        {
+          "kind": "pr",
+          "number": 23515,
+          "title": "[Feature][Attention] Add G64 INT8 long KV caching for DeepSeek V4.1 Flash on A2/A3",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23515",
+          "author": "liuyao0",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:core",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-27T07:16:26Z",
+          "updatedAt": "2026-12-14T17:44:18Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Motivation On Ascend A5, DeepSeek V4.1 Flash leverages FP4 G16 quantization to substantially reduce KV cache footprint. However, Ascend A2/A3 hardware does not support FP4 G16, forcing the four shared long-KV sources to remain in BF16 (1,02",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][注意] 为 A2/A3 上的 DeepSeek V4.1 Flash 添加 G64 INT8 长 KV 缓存",
+          "excerptZh": "Motivation On Ascend A5, DeepSeek V4.1 Flash leverages FP4 G16 量化 to substantially 减少 KV 缓存 footprint. However, Ascend A2/A3 hardware does not 支持 FP4 G16, forcing the four 共享 long-KV sources to remain in BF16 (1,02"
+        },
+        {
+          "kind": "pr",
+          "number": 26025,
+          "title": "[Feature][Engram] Support DeepEP host storage for MXFP8 tables on A5",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26025",
+          "author": "dragondream-chen",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-14T07:07:32Z",
+          "updatedAt": "2026-12-14T16:22:00Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Add an opt-in DeepEP host-storage backend for DeepSeek V4.1 MXFP8 Engram on Ascend A5. Native shared CPU offload uses UVA lookup. This option lets that workload reuse the existing combined EDP fetch and packed WKV path even when the head co",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][Engram] 支持 DeepEP host storage for MXFP8 tables on A5",
+          "excerptZh": "新增 an opt-in DeepEP host-storage backend for DeepSeek V4.1 MXFP8 Engram on Ascend A5. Native 共享 CPU 卸载 uses UVA lookup. This option lets that workload reuse the existing combined EDP fetch and packed WKV path even when the head co"
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "name": "平台与通用",
+      "family": "平台与通用",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 26159,
+          "title": "[Bug]: dyntra_lb_config accepts non-finite bubble_threshold (\"NaN\"/\"inf\")",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/26159",
+          "author": "xiuyang611-coder",
+          "labels": [
+            "bug"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-14T17:18:22Z",
+          "updatedAt": "2026-12-14T17:18:22Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "",
+          "modelIds": [],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Bug] dyntra_lb_config accepts non-finite bubble_threshold (\"NaN\"/\"inf\")",
+          "excerptZh": ""
+        },
+        {
+          "kind": "issue",
+          "number": 26158,
+          "title": "[Bug]: rejection_sampler_config accepts non-finite posterior_alpha (\"NaN\"/\"inf\")",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/26158",
+          "author": "xiuyang611-coder",
+          "labels": [
+            "bug",
+            "architecture-features",
+            "post-processing"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-14T17:15:52Z",
+          "updatedAt": "2026-12-14T17:16:13Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "",
+          "modelIds": [],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Bug] rejection_sampler_config accepts non-finite posterior_alpha (\"NaN\"/\"inf\")",
+          "excerptZh": ""
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5",
+      "name": "Qwen3.5",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 26161,
+          "title": "[BugFix][KV Transfer] Preserve hybrid checkpoints across partial AscendStore loads",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26161",
+          "author": "Dwight2458",
+          "labels": [
+            "documentation",
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-14T17:49:37Z",
+          "updatedAt": "2026-12-14T17:54:07Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Depends on 26078. The branch includes that PR up to 40c1d0f1a . Review the additional changes separately while the parent is open. For a 1,281-token Qwen3.5 prompt with MTP1 and a 128-token prefix match unit, the reusable boundary is 1,280.",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "opened",
+          "score": 5,
+          "titleZh": "[BugFix][KV Transfer] Preserve hybrid 检查点 across partial AscendStore loads",
+          "excerptZh": "Depends on 26078. The branch includes that PR up to 40c1d0f1a . Review the additional changes separately while the parent is open. For a 1,281-token Qwen3.5 prompt with MTP1 and a 128-token 前缀 match unit, the reusable boundary is 1,280."
+        },
+        {
+          "kind": "pr",
+          "number": 22160,
+          "title": "[Refactor][MRV2] Reuse upstream KV allocation for Qwen3.5 hybrid cache",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22160",
+          "author": "lilillian",
+          "labels": [
+            "module:tests",
+            "merge-conflicts"
+          ],
+          "state": "closed",
+          "draft": true,
+          "createdAt": "2026-11-17T08:08:16Z",
+          "updatedAt": "2026-12-14T16:52:25Z",
+          "closedAt": "2026-12-14T16:52:25Z",
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Reuse the vLLM v0.33.0 KV-cache allocator for Qwen3.5-style FullAttention/GDN hybrid models in MRV2. The upstream allocator places complete manager pages in the shared backing allocation. Ascend then splits those pages into K/V kernel-block",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "closed",
+          "score": 3,
+          "titleZh": "[Refactor][MRV2] Reuse upstream KV allocation for Qwen3.5 hybrid 缓存",
+          "excerptZh": "Reuse the vLLM v0.33.0 KV-缓存 allocator for Qwen3.5-style FullAttention/GDN hybrid models in MRV2. The upstream allocator places complete manager pages in the 共享 backing allocation. Ascend then splits those pages into K/V 内核-block"
+        },
+        {
+          "kind": "pr",
+          "number": 26078,
+          "title": "[Feature][KV Transfer] Keep MTP lookahead hashes consistent across P/D and KV pools",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26078",
+          "author": "Dwight2458",
+          "labels": [
+            "documentation",
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-14T10:09:49Z",
+          "updatedAt": "2026-12-14T16:16:49Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Follow-up to 23957. This is a broader alternative to 25757, which gates support on one Qwen3.5 MoE MTP1 configuration. The two PRs overlap and should be reviewed as alternatives. This change also includes the hybrid page-stride fix from 255",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Feature][KV Transfer] Keep MTP lookahead hashes consistent across P/D and KV pools",
+          "excerptZh": "Follow-up to 23957. This is a broader alternative to 25757, which gates 支持 on one Qwen3.5 MoE MTP1 配置. The two PRs 重叠 and should be reviewed as alternatives. This change also includes the hybrid page-stride 修复 from 255"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4",
+      "name": "DeepSeek V4",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 26154,
+          "title": "[Performance][DSA] Fuse DeepSeek V4 cache slot formatting on Atlas A2",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26154",
+          "author": "YujianGuo",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-14T16:32:36Z",
+          "updatedAt": "2026-12-14T16:35:44Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Pack one-dimensional DSA cache slot IDs into int32 block/offset pairs in one Triton launch on Atlas A2. The DeepSeek V4 SWA and draft metadata builders consume these pairs. Padded slots still produce (-1, -1) . The existing formatter covers",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "opened",
+          "score": 5,
+          "titleZh": "[Performance][DSA] 融合 DeepSeek V4 缓存 slot formatting on Atlas A2",
+          "excerptZh": "Pack one-dimensional DSA 缓存 slot IDs into int32 block/offset pairs in one Triton launch on Atlas A2. The DeepSeek V4 SWA and draft 元数据 builders consume these pairs. Padded slots still produce (-1, -1) . The existing formatter covers"
+        },
+        {
+          "kind": "pr",
+          "number": 25746,
+          "title": "[Performance][DSV4.1] Reuse packed QKV and fused KV write in DSpark draft",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25746",
+          "author": "lcfenglinwan",
+          "labels": [
+            "module:tests",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-12T01:59:00Z",
+          "updatedAt": "2026-12-14T18:40:16Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "What this PR does The DeepSeek-V4.1 DSpark drafter never used the target's fused FlashMLA decode path: it projected Q-A and WKV with two separate quantized GEMMs, normalized and rotated its context KV through separate kernels, and its decod",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][DSV4.1] Reuse packed QKV and 融合 KV write in DSpark draft",
+          "excerptZh": "What this PR does The DeepSeek-V4.1 DSpark drafter never used the target's 融合 FlashMLA 解码 path: it projected Q-A and WKV with two separate quantized GEMMs, normalized and rotated its context KV through separate 内核, and its decod"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8",
+      "name": "Qwen3.8",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23998,
+          "title": "[Feature][HiSparse] Adapt Mooncake P/D Pull for Qwen3.8-Flash-Next on A5 (950DT)",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23998",
+          "author": "Esir98",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-01T02:08:01Z",
+          "updatedAt": "2026-12-14T18:59:06Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Review scope Based on Ascend main after 23980. The review follow-up separates kernel page layouts within one spec and checks the final Mooncake READ ranges. Reuse Mooncake MemFabric Pull for Qwen3.8-Flash-Next with ordinary QSA Prefill and ",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][HiSparse] Adapt Mooncake P/D Pull for Qwen3.8-Flash-Next on A5 (950DT)",
+          "excerptZh": "Review scope Based on Ascend main after 23980. The review follow-up separates 内核 page layouts within one spec and checks the final Mooncake READ ranges. Reuse Mooncake MemFabric Pull for Qwen3.8-Flash-Next with ordinary QSA 预填充 and"
+        },
+        {
+          "kind": "pr",
+          "number": 25593,
+          "title": "[Feature][Qwen4Exp] Support MXFP4 QSA KV cache on Ascend 950",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25593",
+          "author": "Hyx098130",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:quantization"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-11T02:51:52Z",
+          "updatedAt": "2026-12-14T16:24:43Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Adds MXFP4 (C4) QSA caching for Qwen3.8-Flash-Next on Ascend 950 to fit more long-context requests in the KV cache. It packs K/V and index keys with their scales and applies the checkpoint's OSCAR rotations. C4 follows the C8 routing rule. ",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][Qwen4Exp] 支持 MXFP4 QSA KV 缓存 on Ascend 950",
+          "excerptZh": "Adds MXFP4 (C4) QSA 缓存 for Qwen3.8-Flash-Next on Ascend 950 to fit more long-context requests in the KV 缓存. It packs K/V and index keys with their scales and applies the 检查点's OSCAR rotations. C4 follows the C8 路由 rule."
+        }
+      ]
+    },
+    {
+      "id": "qwen3-asr",
+      "name": "Qwen3-ASR",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 26151,
+          "title": "[Feature] Qwen3-ASR: encoder ACL/NPU graph capture for the audio tower",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26151",
+          "author": "zhamai",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-14T15:45:11Z",
+          "updatedAt": "2026-12-14T16:38:22Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Summary This PR enables NPU graph capture for the Qwen3-ASR audio tower by adding AscendQwen3ASRForConditionalGeneration , a thin subclass of the upstream Qwen3ASRForConditionalGeneration that implements SupportsEncoderCudaGraph and overrid",
+          "modelIds": [
+            "qwen3-asr"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature] Qwen3-ASR: encoder ACL/NPU graph capture for the audio tower",
+          "excerptZh": "Summary This PR enables NPU graph capture for the Qwen3-ASR audio tower by adding AscendQwen3ASRForConditionalGeneration , a thin subclass of the upstream Qwen3ASRForConditionalGeneration that implements SupportsEncoderCudaGraph and overrid"
+        }
+      ]
+    },
+    {
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "family": "Kimi",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24186,
+          "title": "[Performance][HiSparse] Reuse Kimi KDA decode metadata across KV cache groups",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24186",
+          "author": "wang6788",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "merge-conflicts"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-02T01:36:27Z",
+          "updatedAt": "2026-12-14T16:05:39Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Kimi K3.1 Pro with HiSparse can place its KDA layers in 69 cache groups. The request order, query offsets and lengths are common to groups with the same layout, but each group has its own physical state slots. Rebuilding the request metadat",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][HiSparse] Reuse Kimi KDA 解码 元数据 across KV 缓存 groups",
+          "excerptZh": "Kimi K3.1 Pro with HiSparse can place its KDA layers in 69 缓存 groups. The request order, query offsets and lengths are common to groups with the same layout, but each group has its own physical state slots. Rebuilding the request metadat"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.6",
+      "name": "Qwen3.6",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 26115,
+          "title": "[Feature] Draft fused C8 MXFP8 QFA preparation",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26115",
+          "author": "Kunkun066",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-14T12:37:48Z",
+          "updatedAt": "2026-12-14T18:38:07Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Draft an opt-in Triton preparation kernel for the C8 MXFP8 QFA path observed in the Qwen3.6-35B profile. For the guarded 16 Q-head / 2 KV-head / 256-dimension / 512-token PA NZ geometry, one launch writes quantized Q, Q scales in the QFA-se",
+          "modelIds": [
+            "qwen3.6"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Feature] Draft 融合 C8 MXFP8 QFA preparation",
+          "excerptZh": "Draft an opt-in Triton preparation 内核 for the C8 MXFP8 QFA path observed in the Qwen3.6-35B profile. For the guarded 16 Q-head / 2 KV-head / 256-dimension / 512-token PA NZ geometry, one launch writes quantized Q, Q scales in the QFA-se"
+        }
+      ]
+    }
+  ]
+}
