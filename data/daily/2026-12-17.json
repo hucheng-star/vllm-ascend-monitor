@@ -1,0 +1,353 @@
+{
+  "day": "2026-12-17",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "qwen3",
+      "name": "Qwen3",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 26359,
+          "title": "[Feature][SpecDecode] Reuse O-projection local TP for DSpark dense MLP",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26359",
+          "author": "hust17yixuan",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:quantization",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-12-15T14:08:43Z",
+          "updatedAt": "2026-12-16T16:42:44Z",
+          "closedAt": "2026-12-16T16:42:44Z",
+          "mergedAt": "2026-12-16T16:42:44Z",
+          "comments": 0,
+          "excerpt": "In an all-DP, TP=1 deployment of a MoE target with a Qwen3-based DSpark draft, oproj tensor parallel size=16 already shards the draft attention output projection. Its dense gate/up and down projections can still be replicated because draft ",
+          "modelIds": [
+            "qwen3"
+          ],
+          "action": "merged",
+          "score": 7,
+          "titleZh": "[Feature][SpecDecode] Reuse O-projection local TP for DSpark dense MLP",
+          "excerptZh": "In an all-DP, TP=1 deployment of a MoE target with a Qwen3-based DSpark draft, oproj 张量并行 size=16 already shards the draft 注意力 output projection. Its dense gate/up and down projections can still be replicated because draft"
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "name": "平台与通用",
+      "family": "平台与通用",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 25730,
+          "title": "[Performance][Model] Add HY4 optimized execution over shared target",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25730",
+          "author": "LostFox11",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-12-11T15:52:45Z",
+          "updatedAt": "2026-12-16T16:42:03Z",
+          "closedAt": "2026-12-16T16:42:03Z",
+          "mergedAt": "2026-12-16T16:42:03Z",
+          "comments": 0,
+          "excerpt": "Optimize HY4 execution over the merged shared target and DFly support ( 25711/ 25715). This branch retains the model-owned iHC/MegaMHC, projection/MoE overlap, vocabulary projection and specialized-input adapters, and adds persistent Decode",
+          "modelIds": [],
+          "action": "merged",
+          "score": 5,
+          "titleZh": "[Performance][Model] 新增 HY4 optimized execution over 共享 target",
+          "excerptZh": "优化 HY4 execution over the merged 共享 target and DFly 支持 ( 25711/ 25715). This branch retains the model-owned iHC/MegaMHC, projection/MoE 重叠, vocabulary projection and specialized-input adapters, and adds persistent 解码"
+        },
+        {
+          "kind": "pr",
+          "number": 26444,
+          "title": "[Performance][v0.34.0][Kimi] Use chunk64 V2 for KDA prefill across Ascend generations",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26444",
+          "author": "Dawn952",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-12-16T04:47:21Z",
+          "updatedAt": "2026-12-16T16:21:22Z",
+          "closedAt": "2026-12-16T16:21:22Z",
+          "mergedAt": "2026-12-16T16:21:22Z",
+          "comments": 0,
+          "excerpt": "Use the same 64-token FLA V2 path on all supported Ascend generations. This isolates the effect of in-kernel Q/K normalization and beta sigmoid while keeping the existing chunk length and metadata. Unlike 24432 on main, this release change ",
+          "modelIds": [],
+          "action": "merged",
+          "score": 5,
+          "titleZh": "[Performance][v0.34.0][Kimi] Use chunk64 V2 for KDA 预填充 across Ascend generations",
+          "excerptZh": "Use the same 64-token FLA V2 path on all supported Ascend generations. This isolates the effect of in-内核 Q/K normalization and beta sigmoid while keeping the existing chunk length and 元数据. Unlike 24432 on main, this release change"
+        },
+        {
+          "kind": "pr",
+          "number": 25393,
+          "title": "[Performance][v0.34.0][Backport] Overlap KDA beta projection with QKV quantization and QKV/beta AllToAll with G projection",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25393",
+          "author": "MAyang38",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-12-09T15:34:48Z",
+          "updatedAt": "2026-12-16T16:00:55Z",
+          "closedAt": "2026-12-16T16:00:45Z",
+          "mergedAt": "2026-12-16T16:00:45Z",
+          "comments": 0,
+          "excerpt": "Backport the Kimi KDA local-TP schedule and Mooncake test fix from 24658 to releases/v0.34.0 in two commits. - Run beta projection on the auxiliary stream while the main stream quantizes the gathered QKV input. Wait for beta before the QKV ",
+          "modelIds": [],
+          "action": "merged",
+          "score": 5,
+          "titleZh": "[Performance][v0.34.0][Backport] 重叠 KDA beta projection with QKV 量化 and QKV/beta AllToAll with G projection",
+          "excerptZh": "Backport the Kimi KDA local-TP schedule and Mooncake test 修复 from 24658 to releases/v0.34.0 in two commits. - Run beta projection on the auxiliary stream while the main stream quantizes the gathered QKV input. Wait for beta before the QKV"
+        },
+        {
+          "kind": "pr",
+          "number": 26584,
+          "title": "[Performance][v0.34.0] Backport pipeline admission and backlog-based prefill sizing",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26584",
+          "author": "MAyang38",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:core",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-12-16T13:32:17Z",
+          "updatedAt": "2026-12-16T16:00:26Z",
+          "closedAt": "2026-12-16T16:00:26Z",
+          "mergedAt": "2026-12-16T16:00:26Z",
+          "comments": 0,
+          "excerpt": "Backport vllm-project/vllm 68614 to the standard V1 scheduler on the release branch pinned to vLLM v0.34.0. In a pipeline with short outputs, idle steps can fill available slots. A prompt arriving while the engine waits for the oldest batch",
+          "modelIds": [],
+          "action": "merged",
+          "score": 5,
+          "titleZh": "[Performance][v0.34.0] Backport pipeline admission and backlog-based 预填充 sizing",
+          "excerptZh": "Backport vllm-project/vllm 68614 to the standard V1 调度器 on the release branch pinned to vLLM v0.34.0. In a pipeline with short outputs, idle steps can fill available slots. A prompt arriving while the engine waits for the oldest batch"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5",
+      "name": "Qwen3.5",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 19698,
+          "title": "[Ops][Feature] Enable EVS video pruning for Qwen3.5 on Ascend NPU",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/19698",
+          "author": "Suixing5208",
+          "labels": [
+            "module:tests",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-10-24T07:27:05Z",
+          "updatedAt": "2026-12-16T17:44:04Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Closes 10648 Refs 9079 Qwen3.5 开启 EVS 后，每个时间步的视觉 token 自带 vision 标记。Transformers < 5.25 时，vLLM 默认只匹配裸 token，导致完整占位符多留一层标记。本 PR 仅对仍使用旧匹配方式且启用剪枝的 processor 实例复用上游的完整占位符优先匹配和裸 token 回退。关闭剪枝或使用 Transformers = 5.25 时保留上游行为。视频剪枝初始化完全由 vLLM 负责（vll",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Ops][Feature] 启用 EVS video pruning for Qwen3.5 on Ascend NPU",
+          "excerptZh": "Closes 10648 Refs 9079 Qwen3.5 开启 EVS 后，每个时间步的视觉 token 自带 vision 标记。Transformers < 5.25 时，vLLM 默认只匹配裸 token，导致完整占位符多留一层标记。本 PR 仅对仍使用旧匹配方式且启用剪枝的 processor 实例复用上游的完整占位符优先匹配和裸 token 回退。关闭剪枝或使用 Transformers = 5.25 时保留上游行为。视频剪枝初始化完全由 vLLM 负责（vll"
+        },
+        {
+          "kind": "pr",
+          "number": 23375,
+          "title": "[Refactor] Use unified KV cache allocation for Qwen GQA and GDN",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23375",
+          "author": "Spicy-Stick",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-26T07:35:28Z",
+          "updatedAt": "2026-12-16T16:32:14Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "This PR extends the unified Model Runner V2 KV cache allocator to Qwen models with qwen3 5 text or qwen3 5 moe text text configs. This includes Qwen3.5 dense and MoE variants and Qwen3.6 checkpoints that use those configs. Dense GQA KV tens",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Refactor] 对 Qwen GQA 和 GDN 使用统一的 KV 缓存分配",
+          "excerptZh": "This PR extends the unified Model Runner V2 KV 缓存 allocator to Qwen models with qwen3 5 text or qwen3 5 moe text text configs. This includes Qwen3.5 dense and MoE variants and Qwen3.6 检查点 that use those configs. Dense GQA KV tens"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8",
+      "name": "Qwen3.8",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23115,
+          "title": "[Refactor][MRV2] Use unified KV cache allocation for Qwen4Exp",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23115",
+          "author": "lilillian",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-24T13:56:36Z",
+          "updatedAt": "2026-12-16T17:11:46Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Migrate Qwen3.8-Flash-Next ( qwen4 exp ) onto the unified MRV2 descriptor KV cache allocator and backend runtime view hooks ( get runtime shapes and dtypes + create cache component views ), removing the legacy Qwen4Exp-specific slab allocat",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Refactor][MRV2] 对 Qwen4Exp 使用统一的 KV 缓存分配",
+          "excerptZh": "迁移 Qwen3.8-Flash-Next ( qwen4 exp ) onto the unified MRV2 descriptor KV 缓存 allocator and backend 运行时 view hooks ( get 运行时 shapes and dtypes + create 缓存 component views ), removing the legacy Qwen4Exp-specific slab allocat"
+        }
+      ]
+    },
+    {
+      "id": "glm-5",
+      "name": "GLM-5",
+      "family": "GLM",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 22691,
+          "title": "[Refactor][Model] Share GLM5Next last-stage target embedding with MTP",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22691",
+          "author": "Liuchenbing-2026",
+          "labels": [
+            "module:tests",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-20T16:21:31Z",
+          "updatedAt": "2026-12-16T16:13:54Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Summary Enable last-PP-stage target input embedding sharing for Glm5NextMTP and move unused target embedding cleanup back into speculator free unused weights(target model) : - vllm ascend/models/glm5next/mtp.py : - Declare has own embed tok",
+          "modelIds": [
+            "glm-5"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Refactor][模型] 将 GLM5Next 最后阶段的目标嵌入与 MTP 共享",
+          "excerptZh": "Summary 启用 last-PP-stage target input embedding sharing for Glm5NextMTP and move unused target embedding cleanup back into speculator free unused 权重(target model) : - vllm ascend/models/glm5next/mtp.py : - Declare has own embed tok"
+        }
+      ]
+    },
+    {
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "family": "Kimi",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 26526,
+          "title": "[BugFix][v0.34.0][RLHF] Fix Kimi-K3 KDA weight loading and cover TP2 IPC reloads",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26526",
+          "author": "EliasKaslan",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "merge-conflicts"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-16T08:55:59Z",
+          "updatedAt": "2026-12-16T16:01:23Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Backport of 22064 to releases/v0.34.0 . Kimi-K3 derives ascend conv1d weight from conv1d.weight . Registering the packed tensor as a parameter makes strict loading expect an extra checkpoint entry. This patch builds the packed tensor in the",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][v0.34.0][RLHF] 修复 Kimi-K3 KDA 权重 加载 and cover TP2 IPC reloads",
+          "excerptZh": "Backport of 22064 to releases/v0.34.0 . Kimi-K3 derives ascend conv1d 权重 from conv1d.权重 . Registering the packed tensor as a parameter makes 严格 加载 expect an extra 检查点 entry. This patch builds the packed tensor in the"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4-flash",
+      "name": "DeepSeek V4 Flash",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 25760,
+          "title": "[Test] Add DeepSeek V4 Flash A5 P/D E2E coverage",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25760",
+          "author": "LXX1122",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-12T04:30:49Z",
+          "updatedAt": "2026-12-16T16:50:41Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Add DeepSeek V4 Flash A5 P/D functional E2E coverage following 22314. The previous four-card run ran out of memory during DSpark startup on the decode side. To lower resident weight memory, both servers are configured to use the same prebui",
+          "modelIds": [
+            "ds-v4-flash"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Test] 新增 DeepSeek V4 Flash A5 P/D E2E coverage",
+          "excerptZh": "新增 DeepSeek V4 Flash A5 P/D functional E2E coverage following 22314. The previous four-card run ran out of 显存 during DSpark startup on the 解码 side. To lower resident 权重 显存, both servers are configured to use the same prebui"
+        }
+      ]
+    }
+  ]
+}
