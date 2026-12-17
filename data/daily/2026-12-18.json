@@ -1,0 +1,410 @@
+{
+  "day": "2026-12-18",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "glm-5",
+      "name": "GLM-5",
+      "family": "GLM",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 22697,
+          "title": "[Bug]: dispatch_ffn_combine tiling failure (EZ1008) crashes prefill EngineCore on GLM-5.3 W8A8C8 A3 PCP16/DCP16 — all 16 ranks fail synchronously on a 64-request/16963-token batch",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/22697",
+          "author": "xuyucheng220",
+          "labels": [
+            "glm5",
+            "stale",
+            "custom-op",
+            "llm-model",
+            "wait-feedback"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-11-21T02:07:01Z",
+          "updatedAt": "2026-12-17T18:43:46Z",
+          "closedAt": "2026-12-17T18:43:46Z",
+          "mergedAt": null,
+          "comments": 4,
+          "excerpt": "实例稳定运行约 17 小时（8161 次 chat completion，locust 压测与 evalscope mmlu-pro 精度测试混合流量）后， prefill EngineCore 在单个调度步内整体崩溃 ：16 个 PCP/DCP worker rank（PID 383–398）在 同一时间戳 抛出 完全相同 的 aclnnDispatchFFNCombine tiling 失败，随后 APIServer 对 10 个在途请求返回 EngineDeadErro",
+          "modelIds": [
+            "glm-5"
+          ],
+          "action": "closed",
+          "score": 7,
+          "titleZh": "[Bug] dispatch_ffn_combine tiling failure (EZ1008) crashes 预填充 EngineCore on GLM-5.3 W8A8C8 A3 PCP16/DCP16 — all 16 ranks fail synchronously on a 64-request/16963-token batch",
+          "excerptZh": "实例稳定运行约 17 小时（8161 次 chat completion，locust 压测与 evalscope mmlu-pro 精度测试混合流量）后， 预填充 EngineCore 在单个调度步内整体崩溃 ：16 个 PCP/DCP worker rank（PID 383–398）在 同一时间戳 抛出 完全相同 的 aclnnDispatchFFNCombine tiling 失败，随后 APIServer 对 10 个在途请求返回 EngineDeadErro"
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "name": "平台与通用",
+      "family": "平台与通用",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 26871,
+          "title": "[Bug][BigTensorLoader] fast_restore fails on v0.34.0rc1: DefaultModelLoader rejects model_loader_extra_config keys",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/26871",
+          "author": "feelinghappy",
+          "labels": [
+            "bug"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-17T19:11:33Z",
+          "updatedAt": "2026-12-17T19:11:33Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "",
+          "modelIds": [],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Bug][BigTensorLoader] fast_restore fails on v0.34.0rc1: DefaultModelLoader rejects model_loader_extra_config keys",
+          "excerptZh": ""
+        },
+        {
+          "kind": "pr",
+          "number": 26830,
+          "title": "[BugFix][Qwen4][v0.35.0rc] Backport QSA INT8 key and query rounding fix (#26702)",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26830",
+          "author": "Nothing-98",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "ready-precise"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-12-17T13:56:10Z",
+          "updatedAt": "2026-12-17T16:37:31Z",
+          "closedAt": "2026-12-17T16:37:31Z",
+          "mergedAt": "2026-12-17T16:37:31Z",
+          "comments": 0,
+          "excerpt": "Backports 26702 at f68ac597f4a3eb55de0f262bd865875ca299b01e to releases/v0.35.0rc in one commit. Related to 26748. On A3, FP32 division near a half step can change the INT8 code by one. For finite BF16 inputs the helper locates the half ste",
+          "modelIds": [],
+          "action": "merged",
+          "score": 5,
+          "titleZh": "[BugFix][Qwen4][v0.35.0rc] Backport QSA INT8 key and query rounding 修复 (#26702)",
+          "excerptZh": "Backports 26702 at f68ac597f4a3eb55de0f262bd865875ca299b01e to releases/v0.35.0rc in one commit. Related to 26748. On A3, FP32 division near a half step can change the INT8 code by one. For finite BF16 inputs the helper locates the half ste"
+        }
+      ]
+    },
+    {
+      "id": "gemma4",
+      "name": "Gemma4",
+      "family": "Gemma",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 26861,
+          "title": "[Bug]: Gemma 4 Unified uses causal attention within images on Ascend A2",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/26861",
+          "author": "Byter-s",
+          "labels": [],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-17T16:47:33Z",
+          "updatedAt": "2026-12-17T16:47:33Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "",
+          "modelIds": [
+            "gemma4"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Bug] Gemma 4 Unified uses causal 注意力 within images on Ascend A2",
+          "excerptZh": ""
+        },
+        {
+          "kind": "pr",
+          "number": 26862,
+          "title": "[BugFix][Attention] Honor bidirectional image attention in Gemma 4 Unified prefill",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26862",
+          "author": "Byter-s",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-17T16:48:27Z",
+          "updatedAt": "2026-12-17T17:10:09Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Fixes 26861. Gemma 4 12B IT identified a solid blue image as black on A2. The dense backend applied a causal mask within the image, so early image queries could not see later tokens in the same image. This change batches the affected querie",
+          "modelIds": [
+            "gemma4"
+          ],
+          "action": "opened",
+          "score": 5,
+          "titleZh": "[BugFix][Attention] 遵循 bidirectional image 注意力 in Gemma 4 Unified 预填充",
+          "excerptZh": "Fixes 26861. Gemma 4 12B IT identified a solid blue image as black on A2. The dense backend applied a causal mask within the image, so early image queries could not see later tokens in the same image. This change batches the affected querie"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4-pro",
+      "name": "DeepSeek V4 Pro",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 26872,
+          "title": "[BugFix][Recipe] Emit per-node DP launch flags for DeepSeek-V4-Pro",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26872",
+          "author": "Li-Jicheng",
+          "labels": [
+            "recipe"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-17T19:14:44Z",
+          "updatedAt": "2026-12-17T19:17:46Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "ascend a2 w4a8 multinode dep documented the per-node launch flags in its runbook but never asked the builder to emit them. On current main every follower command carries --data-parallel-start-rank but no --headless , so the operator still h",
+          "modelIds": [
+            "ds-v4-pro"
+          ],
+          "action": "opened",
+          "score": 5,
+          "titleZh": "[BugFix][Recipe] Emit per-node DP launch flags for DeepSeek-V4-Pro",
+          "excerptZh": "ascend a2 w4a8 multinode dep documented the per-node launch flags in its runbook but never asked the builder to emit them. On current main every follower command carries --data-parallel-start-rank but no --headless , so the operator still h"
+        },
+        {
+          "kind": "issue",
+          "number": 26836,
+          "title": "[Bug][Recipe] DeepSeek-V4-Pro Ascend recipe 界面问题：preset/节点数不一致、多节点参数缺失、PD/Frontend 不一致",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/26836",
+          "author": "troubadourHUI",
+          "labels": [],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-17T14:14:05Z",
+          "updatedAt": "2026-12-17T19:11:53Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 1,
+          "excerpt": "问题概述 在 vLLM Recipe 页面（Ascend 硬件）上检视 DeepSeek-V4-Pro recipe（ recipes/overlays/deepseek-ai/DeepSeek-V4-Pro.yaml ），在 910B（A2）和 PD 分离页面发现以下 6 个问题。截图均来自 Recipe 界面。 1. Ascend 910B 64G/NPU 显示了 2 个 preset，实际只支持 W4A8 (ASCEND A2) 1045 GB Ascend 910B ",
+          "modelIds": [
+            "ds-v4-pro"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Bug][Recipe] DeepSeek-V4-Pro Ascend recipe 界面问题：preset/节点数不一致、多节点参数缺失、PD/Frontend 不一致",
+          "excerptZh": "问题概述 在 vLLM Recipe 页面（Ascend 硬件）上检视 DeepSeek-V4-Pro recipe（ recipes/overlays/deepseek-ai/DeepSeek-V4-Pro.yaml ），在 910B（A2）和 PD 分离页面发现以下 6 个问题。截图均来自 Recipe 界面。 1. Ascend 910B 64G/NPU 显示了 2 个 preset，实际只支持 W4A8 (ASCEND A2) 1045 GB Ascend 910B"
+        }
+      ]
+    },
+    {
+      "id": "glm-5.2",
+      "name": "GLM-5.2",
+      "family": "GLM",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 26841,
+          "title": "[Bug][Recipe] GLM5.3 Flash / GLM5.3 / GLM5.2 Ascend recipe 界面问题：默认 preset 场景错误、无效 variant 可选、RunBook 描述不准确",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/26841",
+          "author": "troubadourHUI",
+          "labels": [],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-17T14:38:11Z",
+          "updatedAt": "2026-12-17T21:11:16Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 1,
+          "excerpt": "对应 Preset 的 RunBook 描述不准确，建议优化。",
+          "modelIds": [
+            "glm-5.2"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Bug][Recipe] GLM5.3 Flash / GLM5.3 / GLM5.2 Ascend recipe 界面问题：默认 preset 场景错误、无效 variant 可选、RunBook 描述不准确",
+          "excerptZh": "对应 Preset 的 RunBook 描述不准确，建议优化。"
+        },
+        {
+          "kind": "pr",
+          "number": 20478,
+          "title": "[Feature] Sparse KV Offload: Shared Indexer Only Optimization",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/20478",
+          "author": "eillon",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:core",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-10-31T09:21:37Z",
+          "updatedAt": "2026-12-17T18:59:00Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "This PR introduces the offload shared indexer only optimization for layered-indexer models (such as GLM-5.2) in sparse KV offloading. It keeps the KV cache of full (indexer-owner) layers resident in NPU HBM paged caches, while offloading on",
+          "modelIds": [
+            "glm-5.2"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature] 稀疏 KV 卸载: 共享 索引器 Only 优化",
+          "excerptZh": "This PR introduces the 卸载 共享 索引器 only 优化 for layered-索引器 models (such as GLM-5.2) in 稀疏 KV offloading. It keeps the KV 缓存 of full (索引器-owner) layers resident in NPU HBM paged caches, while offloading on"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4.1",
+      "name": "DeepSeek V4.1",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 26840,
+          "title": "[Bug][Recipe] DeepSeek-V4.1-Flash Ascend recipe 界面问题：910B preset 可选范围错误、Strategy 切换后 Preset 未过滤、PD 配置问题",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/26840",
+          "author": "troubadourHUI",
+          "labels": [],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-17T14:38:07Z",
+          "updatedAt": "2026-12-17T20:46:51Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 1,
+          "excerpt": "问题概述 在 vLLM Recipe 页面（Ascend 硬件）上检视 DeepSeek-V4.1-Flash recipe（ recipes/overlays/deepseek-ai/DeepSeek-V4.1-Flash.yaml ），在 910B（A2）多节点和 PD 分离（非池化/池化）页面发现以下 7 个问题。截图均来自 Recipe 界面。 1. Ascend 910B 64G/NPU 显示了 4 个 preset，实际只支持 W4A8 (ASCEND) 529 ",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Bug][Recipe] DeepSeek-V4.1-Flash Ascend recipe 界面问题：910B preset 可选范围错误、Strategy 切换后 Preset 未过滤、PD 配置问题",
+          "excerptZh": "问题概述 在 vLLM Recipe 页面（Ascend 硬件）上检视 DeepSeek-V4.1-Flash recipe（ recipes/overlays/deepseek-ai/DeepSeek-V4.1-Flash.yaml ），在 910B（A2）多节点和 PD 分离（非池化/池化）页面发现以下 7 个问题。截图均来自 Recipe 界面。 1. Ascend 910B 64G/NPU 显示了 4 个 preset，实际只支持 W4A8 (ASCEND) 529"
+        },
+        {
+          "kind": "pr",
+          "number": 23405,
+          "title": "[Performance][Model] Run DeepSeek-V4.1 decoder replay layers in ACL graphs and trim them in PIECEWISE graphs",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23405",
+          "author": "xiaohaifeng1999",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-11-26T09:41:11Z",
+          "updatedAt": "2026-12-17T16:40:14Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Ports vLLM's DeepSeek-V4.1 decoder replay graph work (vllm-project/vllm 59532) to Ascend: run the decoder replay layers in graphs of their own, and trim the replay batch inside PIECEWISE graphs. DeepSeek-V4.1's tail layers only read each re",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Performance][模型] 在 ACL 图中运行 DeepSeek-V4.1 解码器重放层，并在分段图中对其进行修剪",
+          "excerptZh": "Ports vLLM's DeepSeek-V4.1 decoder replay graph work (vllm-project/vllm 59532) to Ascend: run the decoder replay layers in graphs of their own, and trim the replay batch inside PIECEWISE graphs. DeepSeek-V4.1's tail layers only read each re"
+        },
+        {
+          "kind": "pr",
+          "number": 26715,
+          "title": "[Doc][Recipe] Clean up Ascend preset defaults, A2 W4A8 PD port points, and W4A8 frontend",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26715",
+          "author": "ssen0829",
+          "labels": [
+            "recipe"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-17T07:54:17Z",
+          "updatedAt": "2026-12-17T20:47:22Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "What this PR does Fixes 26663 1. Remove redundant core python default presets from Ascend recipe overlays for DeepSeek-V4.1-Flash , GLM-5.3 , GLM-5.3-Flash , Qwen3.5-397B-A17B , and Qwen3.6-35B-A3B . 2. Simplify ascend a2 w4a8 pd ports in D",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Doc][Recipe] Clean up Ascend preset defaults, A2 W4A8 PD port points, and W4A8 frontend",
+          "excerptZh": "What this PR does Fixes 26663 1. 移除 redundant core python default presets from Ascend recipe overlays for DeepSeek-V4.1-Flash , GLM-5.3 , GLM-5.3-Flash , Qwen3.5-397B-A17B , and Qwen3.6-35B-A3B . 2. Simplify ascend a2 w4a8 pd ports in D"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4",
+      "name": "DeepSeek V4",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 26643,
+          "title": "[Doc] Fix 950DT EP settings and CPU binding in DeepSeek-V4 tutorials",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26643",
+          "author": "ZYY76",
+          "labels": [
+            "documentation"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-17T03:39:01Z",
+          "updatedAt": "2026-12-17T17:17:21Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "This PR corrects the Ascend 950DT deployment guides for DeepSeek-V4-Pro and DeepSeek-V4-Flash. - DeepSeek-V4-Pro — In Section 9.1, Table 2, change EP Switch from Off to On for both the 950DT Prefill Pool and Decode Pool. In Sections 5.2 and",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Doc] 修复 950DT EP settings and CPU binding in DeepSeek-V4 tutorials",
+          "excerptZh": "This PR corrects the Ascend 950DT deployment guides for DeepSeek-V4-Pro and DeepSeek-V4-Flash. - DeepSeek-V4-Pro — In Section 9.1, Table 2, change EP 切换 from Off to On for both the 950DT 预填充 Pool and 解码 Pool. In Sections 5.2 and"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8",
+      "name": "Qwen3.8",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 26789,
+          "title": "[Test] A5 Qwen3.8-27B W8A8-MXFP8 KV-pool nightly case (debug)",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26789",
+          "author": "lizy124",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-17T11:31:43Z",
+          "updatedAt": "2026-12-17T18:27:51Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Draft for nightly debugging: singles out tests/SIT/cases/features/kv pool/test qwen38 27b w8a8 mxfp8 a5.py from 24858 so this A5 KV-pool case can be exercised and debugged via nightly CI in isolation. Includes only what this case needs: - t",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": -1,
+          "titleZh": "[Test] A5 Qwen3.8-27B W8A8-MXFP8 KV-pool 夜间用例 (调试)",
+          "excerptZh": "Draft for 夜间 debugging: singles out tests/SIT/cases/features/kv pool/test qwen38 27b w8a8 mxfp8 a5.py from 24858 so this A5 KV-pool case can be exercised and debugged via 夜间 CI in isolation. Includes only what this case needs: - t"
+        }
+      ]
+    }
+  ]
+}
