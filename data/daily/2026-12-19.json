@@ -1,0 +1,216 @@
+{
+  "day": "2026-12-19",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "qwen3.5",
+      "name": "Qwen3.5",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 27109,
+          "title": "[Ops][Feature] Add Ascend overlay for Qwen/Qwen3.5-397B-A17B",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27109",
+          "author": "jinersu-06",
+          "labels": [
+            "merge-conflicts",
+            "recipe"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-18T17:24:42Z",
+          "updatedAt": "2026-12-18T17:26:07Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Add the Huawei Ascend hardware overlay for Qwen/Qwen3.5-397B-A17B under recipes/overlays/ , carrying the NPU-specific launch arguments, environment, image pin and strategy support captured from a live vLLM-Ascend deployment. Does this PR in",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Ops][Feature] 新增 Ascend overlay for Qwen/Qwen3.5-397B-A17B",
+          "excerptZh": "新增 the Huawei Ascend hardware overlay for Qwen/Qwen3.5-397B-A17B under recipes/overlays/ , carrying the NPU-specific launch arguments, environment, image pin and strategy 支持 captured from a live vLLM-Ascend deployment. Does this PR in"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4.1",
+      "name": "DeepSeek V4.1",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24290,
+          "title": "[Feature][MoE] Run token-based MegaMoE selection for A2 PD-colocated deployments",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24290",
+          "author": "frankie-ys",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:core",
+            "module:quantization",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-02T08:05:30Z",
+          "updatedAt": "2026-12-18T21:02:24Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Running CANN MegaMoE on large prefill batches increased time to first token (TTFT) in our DeepSeek-V4.1-Flash benchmarks on Atlas A2. This PR keeps MegaMoE for small batches and routes larger batches through the existing MC2 or ALLGATHER po",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][MoE] Run token-based MegaMoE selection for A2 PD-colocated deployments",
+          "excerptZh": "Running CANN MegaMoE on large 预填充 batches increased time to first token (TTFT) in our DeepSeek-V4.1-Flash benchmarks on Atlas A2. This PR keeps MegaMoE for small batches and routes larger batches through the existing MC2 or ALLGATHER po"
+        },
+        {
+          "kind": "pr",
+          "number": 27059,
+          "title": "[Doc][v0.35.0rc] Document 950DT DeepInfer for DeepSeek-V4.1-Flash",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27059",
+          "author": "pgzddxx",
+          "labels": [
+            "documentation",
+            "ai-review",
+            "ai-review-passed"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-18T10:29:42Z",
+          "updatedAt": "2026-12-18T18:59:31Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Port 26734 to releases/v0.35.0rc. Include checkpoint selection, container prerequisites, direct 1P1D and Memcache instructions. Point readers to the matching release A5 build. Does this PR introduce any user-facing change? The release tutor",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Doc][v0.35.0rc] 补充文档 950DT DeepInfer for DeepSeek-V4.1-Flash",
+          "excerptZh": "Port 26734 to releases/v0.35.0rc. Include 检查点 selection, container prerequisites, direct 1P1D and Memcache instructions. Point readers to the matching release A5 build. The release tutor"
+        },
+        {
+          "kind": "pr",
+          "number": 26734,
+          "title": "[Docs] Add 950DT DeepInfer 1P1D and Memcache deployment for DeepSeek-V4.1-Flash",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26734",
+          "author": "pgzddxx",
+          "labels": [
+            "documentation",
+            "ai-review",
+            "ai-review-passed"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-17T08:31:48Z",
+          "updatedAt": "2026-12-18T18:56:20Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Add a dedicated 950DT DeepInfer tab to the DeepSeek-V4.1-Flash tutorial so users can follow the two-node deployment without mixing its kernel settings with the existing 950DT examples. - Distinguish the first supported version (v0.30.0rc1) ",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Docs] 新增 950DT DeepInfer 1P1D and Memcache deployment for DeepSeek-V4.1-Flash",
+          "excerptZh": "新增 a dedicated 950DT DeepInfer tab to the DeepSeek-V4.1-Flash tutorial so users can follow the two-node deployment without mixing its 内核 settings with the existing 950DT examples. - Distinguish the first supported version (v0.30.0rc1)"
+        },
+        {
+          "kind": "pr",
+          "number": 27060,
+          "title": "[Doc][Recipes] Add 950DT DeepInfer presets for DeepSeek-V4.1-Flash-1214",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27060",
+          "author": "pgzddxx",
+          "labels": [
+            "recipe"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-18T10:32:43Z",
+          "updatedAt": "2026-12-18T18:55:20Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Add separate direct and Memcache 1P1D presets for fp8 1214 based on 26734. Use the daily A5 image, DeepSelect and the role-specific MegaMoE backends. The pooled preset combines MooncakeConnectorV2 and AscendStoreConnector and keeps force ne",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Doc][Recipes] 新增 950DT DeepInfer presets for DeepSeek-V4.1-Flash-1214",
+          "excerptZh": "新增 separate direct and Memcache 1P1D presets for fp8 1214 based on 26734. Use the daily A5 image, DeepSelect and the role-specific MegaMoE backends. The pooled preset combines MooncakeConnectorV2 and AscendStoreConnector and keeps force ne"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8",
+      "name": "Qwen3.8",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24320,
+          "title": "[BugFix][Communicator] Isolate draft ACL graph HCCL domains",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24320",
+          "author": "voidAlex",
+          "labels": [
+            "module:tests",
+            "module:core",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-02T09:46:33Z",
+          "updatedAt": "2026-12-18T17:44:15Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Multiple captured draft graphs shared one HCCL communicator. On Atlas A5 (Ascend 950PR) with Qwen3.8-Flash-Next W4A8, TP2, target+draft FULL ACL graphs and qwen3 5 mtp ×3, dynamic batch transitions can fail with: - EI0018 Execution Error UB",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][Communicator] Isolate draft ACL graph HCCL domains",
+          "excerptZh": "Multiple captured draft graphs 共享 one HCCL communicator. On Atlas A5 (Ascend 950PR) with Qwen3.8-Flash-Next W4A8, TP2, target+draft FULL ACL graphs and qwen3 5 mtp ×3, dynamic batch transitions can fail with: - EI0018 Execution Error UB"
+        },
+        {
+          "kind": "pr",
+          "number": 27094,
+          "title": "[Feature][A5] Warm up TileLang GDN RecoverSSM for Qwen3.8-27B",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27094",
+          "author": "Wind-177",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-18T15:03:58Z",
+          "updatedAt": "2026-12-18T16:58:36Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Qwen3.8-27B uses the shared V2 Mamba hybrid model state. After 25160 and 25161, the TileLang GDN selector and the call that registers kernels after cache binding were specific to Qwen4. Changing only the selector leaves the 27B worker witho",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][A5] Warm up TileLang GDN RecoverSSM for Qwen3.8-27B",
+          "excerptZh": "Qwen3.8-27B uses the 共享 V2 Mamba hybrid model state. After 25160 and 25161, the TileLang GDN selector and the call that registers 内核 after 缓存 binding were specific to Qwen4. Changing only the selector leaves the 27B worker witho"
+        }
+      ]
+    }
+  ]
+}

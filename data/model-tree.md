@@ -1,6 +1,6 @@
 # vLLM-Ascend 模型版本树
 
-更新时间：2026-12-17T23:00:21.513Z
+更新时间：2026-12-18T23:00:08.107Z
 
 版本按日期由近到远排列。同一条说明若点名多个模型，会同时出现在这些模型下。
 
@@ -265,8 +265,8 @@
 
 ##### 稳定性与错误修复
 
-- Restored platform-default indexer KV dtype for DeepSeek V4 and initialized V4 IndexCache at the first C4 of each PP stage. [#17635](https://github.com/vllm-project/vllm-ascend/issues/17635) [#17921](https://github.com/vllm-project/vllm-ascend/issues/17921)
-- Applied DeepSeek-V4 attention sinks through the weight loader. [#16958](https://github.com/vllm-project/vllm-ascend/issues/16958)
+- 为 DeepSeek V4 恢复平台默认的 indexer KV dtype，并在每个 PP 阶段的第一个 C4 初始化 V4 IndexCache。 [#17635](https://github.com/vllm-project/vllm-ascend/issues/17635) [#17921](https://github.com/vllm-project/vllm-ascend/issues/17921)
+- 通过权重加载器应用 DeepSeek-V4 attention sinks。 [#16958](https://github.com/vllm-project/vllm-ascend/issues/16958)
 
 ##### 已知问题
 
@@ -1670,7 +1670,7 @@
 
 ##### 稳定性与错误修复
 
-- Fixed GLM MRV2 issues, GLM-5.2 DSpark sequence lengths/per-request FIA bounds, and GLM-5.3-Flash small slot page inflation. [#17613](https://github.com/vllm-project/vllm-ascend/issues/17613) [#17571](https://github.com/vllm-project/vllm-ascend/issues/17571) [#17545](https://github.com/vllm-project/vllm-ascend/issues/17545)
+- 修复 GLM MRV2 相关问题、GLM-5.2 DSpark 序列长度/每请求 FIA 边界，以及 GLM-5.3-Flash 小 slot 页膨胀问题。 [#17613](https://github.com/vllm-project/vllm-ascend/issues/17613) [#17571](https://github.com/vllm-project/vllm-ascend/issues/17571) [#17545](https://github.com/vllm-project/vllm-ascend/issues/17545)
 
 #### v0.26.0rc1 · 2026.09.03（中文）
 
@@ -2749,6 +2749,12 @@
 - 当使用 mooncake 后端进行分层 KV pooling 并启用 SSD offload + 流水线并行时，由于 kvcache-ai/Mooncake[#3658](https://github.com/vllm-project/vllm-ascend/issues/3658) ，我们无法命中 SSD 上的 kvcache，且修复该问题的 PR kvcache-ai/Mooncake[#3916](https://github.com/vllm-project/vllm-ascend/issues/3916) 未合入当前 Mooncake 版本。 [#20151](https://github.com/vllm-project/vllm-ascend/issues/20151)
 - 启用结构化输出时，GLM5.3 模型的输出无法与 vLLM v0.30.0 对齐，因为 vllm-project/vllm[#56994](https://github.com/vllm-project/vllm-ascend/issues/56994) 未合入 vLLM v0.30.0，将在下个版本与 vLLM 对齐。 [#20173](https://github.com/vllm-project/vllm-ascend/issues/20173)
 
+#### v0.30.0rc2 · 2026.10.13（英文原文）
+
+##### 亮点
+
+- Upgrade CANN to 9.2.020260930220649 in Dockerfile to make sure the official Docker image build as expected.
+
 #### v0.30.0rc1 · 2026.10.11（中文）
 
 ##### 亮点
@@ -2847,55 +2853,55 @@
 
 ##### 稳定性与错误修复
 
-- Supported non-uniform KV cache page sizes. [#16966](https://github.com/vllm-project/vllm-ascend/issues/16966)
-- Preserved private cache groups with prefix caching disabled. [#17569](https://github.com/vllm-project/vllm-ascend/issues/17569)
-- Preserved SFA and indexer cache writes across device adaptors and aligned DP-padded SFA inputs with attention metadata. [#17594](https://github.com/vllm-project/vllm-ascend/issues/17594) [#16768](https://github.com/vllm-project/vllm-ascend/issues/16768)
-- Rebuilt the sparse MLA plan from passed indices for MTP drafts. [#17535](https://github.com/vllm-project/vllm-ascend/issues/17535)
-- Refreshed MLA/SFA runtime weights in place on reload. [#16717](https://github.com/vllm-project/vllm-ascend/issues/16717)
-- Fixed Mooncake empty receives with decode-only DCP and truncated Mooncake hybrid prefill before prefix-cache lookup. [#17497](https://github.com/vllm-project/vllm-ascend/issues/17497) [#17407](https://github.com/vllm-project/vllm-ascend/issues/17407)
-- Fixed MRV2 P/D: registerkvcaches first-tensor-only bug, recompute-scheduler skip of prepareprefillinputs , and preempt offloading multi-D2H with mamba align resume index. [#17522](https://github.com/vllm-project/vllm-ascend/issues/17522) [#17445](https://github.com/vllm-project/vllm-ascend/issues/17445) [#16729](https://github.com/vllm-project/vllm-ascend/issues/16729)
-- Released requantized W4A4 MXFP4 activations before GMM1 in MoE. [#16968](https://github.com/vllm-project/vllm-ascend/issues/16968)
-- Restored hybrid KV cache capacity on 310P by sharing Mamba group slots; fixed LoRA in graph mode on 310P and opened MRV2 LoRA. [#17416](https://github.com/vllm-project/vllm-ascend/issues/17416) [#16457](https://github.com/vllm-project/vllm-ascend/issues/16457)
-- Corrected rejected token seqlens in MRV1 and preserved tensor state when skipping drafts. [#14883](https://github.com/vllm-project/vllm-ascend/issues/14883) [#17274](https://github.com/vllm-project/vllm-ascend/issues/17274)
-- Fixed KV Pool layerwise cache group indexing under PP and layerwise state prep/allocation rounding. [#17246](https://github.com/vllm-project/vllm-ascend/issues/17246) [#17487](https://github.com/vllm-project/vllm-ascend/issues/17487)
-- Kept a dedicated 1 MiB HCCL lifecycle anchor in sleep mode; destroyed native HCCL communicators on weight-transfer shutdown. [#15340](https://github.com/vllm-project/vllm-ascend/issues/15340) [#17154](https://github.com/vllm-project/vllm-ascend/issues/17154)
-- Selected local communication endpoints by bound NPU. [#16249](https://github.com/vllm-project/vllm-ascend/issues/16249)
-- Fixed Engram BF16 checkpoints without implicit quantization, HOSTUVA page migration during CPU binding, and same-node external DP launches. [#17513](https://github.com/vllm-project/vllm-ascend/issues/17513) [#17348](https://github.com/vllm-project/vllm-ascend/issues/17348) [#17248](https://github.com/vllm-project/vllm-ascend/issues/17248)
-- Respected per-layer KV cache dtype and kept KV cache contiguous for paged attention. [#18003](https://github.com/vllm-project/vllm-ascend/issues/18003) [#17924](https://github.com/vllm-project/vllm-ascend/issues/17924)
-- Fixed scatterndupdatesk silent row loss for non-contiguous inputs and supported block-strided KV caches in the transpose operator. [#17647](https://github.com/vllm-project/vllm-ascend/issues/17647) [#17868](https://github.com/vllm-project/vllm-ascend/issues/17868)
-- Fixed GLM C8 with custom speculative models, preserved packed C8 KPool hybrid block alignment, and preserved the first packed causal convolution state. [#17919](https://github.com/vllm-project/vllm-ascend/issues/17919) [#17922](https://github.com/vllm-project/vllm-ascend/issues/17922) [#17828](https://github.com/vllm-project/vllm-ascend/issues/17828)
-- Fixed DSA CP FULL graph replay metadata and aligned DSpark SAS metadata with shared visible KV. [#17750](https://github.com/vllm-project/vllm-ascend/issues/17750) [#17911](https://github.com/vllm-project/vllm-ascend/issues/17911)
-- Fixed MXFP8 O-proj TP and MRV2 DSACP serving, and honored interleaved RoPE in AscendApplyRotaryEmb. [#17961](https://github.com/vllm-project/vllm-ascend/issues/17961) [#17825](https://github.com/vllm-project/vllm-ascend/issues/17825)
-- Fixed MooncakeConnectorV1 combined attention cache normalization and reset request-level states in sparse KV offload. [#17867](https://github.com/vllm-project/vllm-ascend/issues/17867) [#17708](https://github.com/vllm-project/vllm-ascend/issues/17708)
-- Fixed 310P kernel block sizes to stay compatible with physical KV cache blocks. [#17964](https://github.com/vllm-project/vllm-ascend/issues/17964)
-- Fixed MLA empty PCP prefill ranks and SFA O-projection gathers for short prefills. [#17972](https://github.com/vllm-project/vllm-ascend/issues/17972) [#17947](https://github.com/vllm-project/vllm-ascend/issues/17947)
-- Fixed Engram history and lookup timing in Model Runner V2, and fixed multi-node DP node-local head sharding. [#17794](https://github.com/vllm-project/vllm-ascend/issues/17794) [#17427](https://github.com/vllm-project/vllm-ascend/issues/17427)
-- Restored C8 V scales on hybrid cache page reassignment. [#17956](https://github.com/vllm-project/vllm-ascend/issues/17956)
-- Resolved MoE communication methods with MoE config, dropped needexpertscale setup, and supported SiTU and MRV2 in MegaMoe. [#17916](https://github.com/vllm-project/vllm-ascend/issues/17916) [#18024](https://github.com/vllm-project/vllm-ascend/issues/18024) [#17587](https://github.com/vllm-project/vllm-ascend/issues/17587)
-- Restored Mamba block tables before deferred PP postprocessing and avoided full recurrent-state copies on Ascend. [#17954](https://github.com/vllm-project/vllm-ascend/issues/17954) [#17565](https://github.com/vllm-project/vllm-ascend/issues/17565)
-- Passed worldSize explicitly to dispatchffncombine ops and constexpr args to the KDA compiled launcher. [#17914](https://github.com/vllm-project/vllm-ascend/issues/17914) [#17913](https://github.com/vllm-project/vllm-ascend/issues/17913)
-- Avoided ConstraintViolationError under torch.compile in vocab parallel embedding and made non-PA FIA key and value contiguous. [#17903](https://github.com/vllm-project/vllm-ascend/issues/17903) [#17925](https://github.com/vllm-project/vllm-ascend/issues/17925)
-- Fixed DFlash2 eager metadata and QuaRot weight alignment, and aligned hybrid DFlash K/V pages. [#17772](https://github.com/vllm-project/vllm-ascend/issues/17772) [#17683](https://github.com/vllm-project/vllm-ascend/issues/17683)
-- Capped Ascend V2 parallel-draft dummy requests, fixed speculative PP CPU token counts for FIA, and preserved replicated draft dummy metadata during graph capture. [#17746](https://github.com/vllm-project/vllm-ascend/issues/17746) [#17675](https://github.com/vllm-project/vllm-ascend/issues/17675) [#17747](https://github.com/vllm-project/vllm-ascend/issues/17747)
-- Disabled EPLB for PCP-only replicated drafts and corrected the NZ flag with istensornz check for MoE gate weights in xlite. [#17959](https://github.com/vllm-project/vllm-ascend/issues/17959) [#17627](https://github.com/vllm-project/vllm-ascend/issues/17627)
-- Synchronized MemCache init in KV Pool. [#17289](https://github.com/vllm-project/vllm-ascend/issues/17289)
-- Zeroed static KV buffers after cudagraph capture. [#17659](https://github.com/vllm-project/vllm-ascend/issues/17659)
-- Rejected legacy DSA-CP with Model Runner V2. [#18206](https://github.com/vllm-project/vllm-ascend/issues/18206)
-- Fixed E8M0 scale dtype and missing activation kwargs for CANN MegaMoE. [#18157](https://github.com/vllm-project/vllm-ascend/issues/18157) [#18137](https://github.com/vllm-project/vllm-ascend/issues/18137)
-- Handled hybrid cache views in preempt offload. [#18140](https://github.com/vllm-project/vllm-ascend/issues/18140)
-- Defined draft token mapping for full-vocabulary DSpark models and handled DSpark backends without TurboQuant. [#18182](https://github.com/vllm-project/vllm-ascend/issues/18182) [#18183](https://github.com/vllm-project/vllm-ascend/issues/18183)
-- Used a 64-token kernel minimum for MiniMax-M3 FP8 KV. [#18125](https://github.com/vllm-project/vllm-ascend/issues/18125)
-- Sized DFlash query buffers for ACL graph padding. [#17379](https://github.com/vllm-project/vllm-ascend/issues/17379)
-- Removed a leftover debug log in QSFA tiling. [#18110](https://github.com/vllm-project/vllm-ascend/issues/18110)
-- Pointed users at the recipe fix when oproj capacity is exceeded. [#18126](https://github.com/vllm-project/vllm-ascend/issues/18126)
-- Made the DSA block size a Triton constexpr object. [#18079](https://github.com/vllm-project/vllm-ascend/issues/18079)
-- Preserved PIECEWISE dummy query widths with DP and MTP. [#18038](https://github.com/vllm-project/vllm-ascend/issues/18038)
-- Supported encoder-decoder model state on MRV2. [#17979](https://github.com/vllm-project/vllm-ascend/issues/17979)
-- Avoided a current-config lookup in MiniMax-M3 MRV2 forward. [#17994](https://github.com/vllm-project/vllm-ascend/issues/17994)
-- Normalized GQA tuples and registered strided cache spans in KV cache. [#17934](https://github.com/vllm-project/vllm-ascend/issues/17934)
-- Aligned MLA DCP DSpark draft metadata. [#17580](https://github.com/vllm-project/vllm-ascend/issues/17580)
-- Dropped MRV1 routed-experts capture and kept MRV2 startable. [#17315](https://github.com/vllm-project/vllm-ascend/issues/17315)
-- Marked tilingData as const in CompressorMetadataKernel. [#17463](https://github.com/vllm-project/vllm-ascend/issues/17463)
+- 支持非均匀的 KV cache 页大小。 [#16966](https://github.com/vllm-project/vllm-ascend/issues/16966)
+- 在禁用前缀缓存的情况下保留私有缓存组。 [#17569](https://github.com/vllm-project/vllm-ascend/issues/17569)
+- 在各设备适配器中保留 SFA 与 indexer 缓存写入，并使 DP 填充的 SFA 输入与 attention 元数据对齐。 [#17594](https://github.com/vllm-project/vllm-ascend/issues/17594) [#16768](https://github.com/vllm-project/vllm-ascend/issues/16768)
+- 基于传入的索引为 MTP draft 重建稀疏 MLA 计划。 [#17535](https://github.com/vllm-project/vllm-ascend/issues/17535)
+- 重载时原地刷新 MLA/SFA 运行时权重。 [#16717](https://github.com/vllm-project/vllm-ascend/issues/16717)
+- 修复仅 decode 的 DCP 下 Mooncake 空接收问题，并修复前缀缓存查找前被截断的 Mooncake 混合 prefill。 [#17497](https://github.com/vllm-project/vllm-ascend/issues/17497) [#17407](https://github.com/vllm-project/vllm-ascend/issues/17407)
+- 修复 MRV2 P/D 问题： registerkvcaches 仅处理首个张量的 bug、重计算调度器跳过 prepareprefillinputs ，以及抢占卸载 multi-D2H 时的 mamba 对齐恢复索引。 [#17522](https://github.com/vllm-project/vllm-ascend/issues/17522) [#17445](https://github.com/vllm-project/vllm-ascend/issues/17445) [#16729](https://github.com/vllm-project/vllm-ascend/issues/16729)
+- 在 MoE 中于 GMM1 之前释放重定量化后的 W4A4 MXFP4 激活值。 [#16968](https://github.com/vllm-project/vllm-ascend/issues/16968)
+- 通过共享 Mamba 组 slot 恢复 310P 上的混合 KV cache 容量；修复 310P 图模式下的 LoRA，并开放 MRV2 LoRA。 [#17416](https://github.com/vllm-project/vllm-ascend/issues/17416) [#16457](https://github.com/vllm-project/vllm-ascend/issues/16457)
+- 修正 MRV1 中被拒绝 token 的 seqlens，并在跳过 draft 时保留张量状态。 [#14883](https://github.com/vllm-project/vllm-ascend/issues/14883) [#17274](https://github.com/vllm-project/vllm-ascend/issues/17274)
+- 修复 PP 下 KV Pool 的分层缓存组索引，以及分层状态准备/分配的取整问题。 [#17246](https://github.com/vllm-project/vllm-ascend/issues/17246) [#17487](https://github.com/vllm-project/vllm-ascend/issues/17487)
+- 在 sleep 模式下保留专用的 1 MiB HCCL 生命周期锚点；在权重传输关闭时销毁原生 HCCL 通信器。 [#15340](https://github.com/vllm-project/vllm-ascend/issues/15340) [#17154](https://github.com/vllm-project/vllm-ascend/issues/17154)
+- 根据绑定的 NPU 选择本地通信端点。 [#16249](https://github.com/vllm-project/vllm-ascend/issues/16249)
+- 修复无隐式量化的 Engram BF16 checkpoint、CPU 绑定期间的 HOSTUVA 页迁移，以及同节点外部 DP 启动问题。 [#17513](https://github.com/vllm-project/vllm-ascend/issues/17513) [#17348](https://github.com/vllm-project/vllm-ascend/issues/17348) [#17248](https://github.com/vllm-project/vllm-ascend/issues/17248)
+- 遵循逐层 KV cache dtype，并为分页 attention 保持 KV cache 连续。 [#18003](https://github.com/vllm-project/vllm-ascend/issues/18003) [#17924](https://github.com/vllm-project/vllm-ascend/issues/17924)
+- 修复 scatterndupdatesk 在非连续输入下静默丢失行的问题，并在 transpose 算子中支持块跨步 KV cache。 [#17647](https://github.com/vllm-project/vllm-ascend/issues/17647) [#17868](https://github.com/vllm-project/vllm-ascend/issues/17868)
+- 修复自定义推测模型下的 GLM C8，保留 packed C8 KPool 混合块对齐，并保留首个 packed 因果卷积状态。 [#17919](https://github.com/vllm-project/vllm-ascend/issues/17919) [#17922](https://github.com/vllm-project/vllm-ascend/issues/17922) [#17828](https://github.com/vllm-project/vllm-ascend/issues/17828)
+- 修复 DSA CP FULL 图重放元数据，并使 DSpark SAS 元数据与共享可见 KV 对齐。 [#17750](https://github.com/vllm-project/vllm-ascend/issues/17750) [#17911](https://github.com/vllm-project/vllm-ascend/issues/17911)
+- 修复 MXFP8 O-proj TP 与 MRV2 DSACP serving，并在 AscendApplyRotaryEmb 中支持交错 RoPE。 [#17961](https://github.com/vllm-project/vllm-ascend/issues/17961) [#17825](https://github.com/vllm-project/vllm-ascend/issues/17825)
+- 修复 MooncakeConnectorV1 组合 attention 缓存归一化，并在稀疏 KV 卸载中重置请求级状态。 [#17867](https://github.com/vllm-project/vllm-ascend/issues/17867) [#17708](https://github.com/vllm-project/vllm-ascend/issues/17708)
+- 修复 310P 内核块大小，使其与物理 KV cache 块保持兼容。 [#17964](https://github.com/vllm-project/vllm-ascend/issues/17964)
+- 修复 MLA 空 PCP prefill rank 以及短 prefill 的 SFA O 投影 gather。 [#17972](https://github.com/vllm-project/vllm-ascend/issues/17972) [#17947](https://github.com/vllm-project/vllm-ascend/issues/17947)
+- 修复 Model Runner V2 中 Engram 历史与查找时序，并修复多节点 DP 节点本地 head 分片。 [#17794](https://github.com/vllm-project/vllm-ascend/issues/17794) [#17427](https://github.com/vllm-project/vllm-ascend/issues/17427)
+- 在混合缓存页重新分配时恢复 C8 V scales。 [#17956](https://github.com/vllm-project/vllm-ascend/issues/17956)
+- 基于 MoE 配置解析 MoE 通信方法，移除 needexpertscale 设置，并在 MegaMoe 中支持 SiTU 与 MRV2。 [#17916](https://github.com/vllm-project/vllm-ascend/issues/17916) [#18024](https://github.com/vllm-project/vllm-ascend/issues/18024) [#17587](https://github.com/vllm-project/vllm-ascend/issues/17587)
+- 在延迟 PP 后处理前恢复 Mamba 块表，并在昇腾上避免完整循环状态拷贝。 [#17954](https://github.com/vllm-project/vllm-ascend/issues/17954) [#17565](https://github.com/vllm-project/vllm-ascend/issues/17565)
+- 向 dispatchffncombine 算子显式传入 worldSize ，并向 KDA 编译启动器传入 constexpr 参数。 [#17914](https://github.com/vllm-project/vllm-ascend/issues/17914) [#17913](https://github.com/vllm-project/vllm-ascend/issues/17913)
+- 避免 torch.compile 下 vocab 并行 embedding 中的 ConstraintViolationError，并使非 PA 的 FIA key 和 value 连续。 [#17903](https://github.com/vllm-project/vllm-ascend/issues/17903) [#17925](https://github.com/vllm-project/vllm-ascend/issues/17925)
+- 修复 DFlash2 eager 元数据与 QuaRot 权重对齐，并对齐混合 DFlash K/V 页。 [#17772](https://github.com/vllm-project/vllm-ascend/issues/17772) [#17683](https://github.com/vllm-project/vllm-ascend/issues/17683)
+- 限制昇腾 V2 并行 draft 虚拟请求数量，修复 FIA 的推测 PP CPU token 计数，并在图捕获期间保留复制的 draft 虚拟元数据。 [#17746](https://github.com/vllm-project/vllm-ascend/issues/17746) [#17675](https://github.com/vllm-project/vllm-ascend/issues/17675) [#17747](https://github.com/vllm-project/vllm-ascend/issues/17747)
+- 对仅 PCP 的复制 draft 禁用 EPLB，并通过 istensornz 检查修正 xlite 中 MoE gate 权重的 NZ 标志。 [#17959](https://github.com/vllm-project/vllm-ascend/issues/17959) [#17627](https://github.com/vllm-project/vllm-ascend/issues/17627)
+- 在 KV Pool 中同步 MemCache 初始化。 [#17289](https://github.com/vllm-project/vllm-ascend/issues/17289)
+- 在 cudagraph 捕获后将静态 KV 缓冲区清零。 [#17659](https://github.com/vllm-project/vllm-ascend/issues/17659)
+- 在 Model Runner V2 中拒绝使用遗留 DSA-CP。 [#18206](https://github.com/vllm-project/vllm-ascend/issues/18206)
+- 修复 CANN MegaMoE 的 E8M0 scale dtype 以及缺失的激活 kwargs。 [#18157](https://github.com/vllm-project/vllm-ascend/issues/18157) [#18137](https://github.com/vllm-project/vllm-ascend/issues/18137)
+- 在抢占卸载中处理混合缓存视图。 [#18140](https://github.com/vllm-project/vllm-ascend/issues/18140)
+- 为全词表 DSpark 模型定义 draft token 映射，并处理不支持 TurboQuant 的 DSpark 后端。 [#18182](https://github.com/vllm-project/vllm-ascend/issues/18182) [#18183](https://github.com/vllm-project/vllm-ascend/issues/18183)
+- 为 MiniMax-M3 FP8 KV 使用 64 token 的内核最小值。 [#18125](https://github.com/vllm-project/vllm-ascend/issues/18125)
+- 按 ACL 图填充大小设置 DFlash 查询缓冲区。 [#17379](https://github.com/vllm-project/vllm-ascend/issues/17379)
+- 移除 QSFA tiling 中遗留的调试日志。 [#18110](https://github.com/vllm-project/vllm-ascend/issues/18110)
+- 当超出 oproj 容量时，向用户提示 recipe 修复方案。 [#18126](https://github.com/vllm-project/vllm-ascend/issues/18126)
+- 将 DSA 块大小设为 Triton constexpr 对象。 [#18079](https://github.com/vllm-project/vllm-ascend/issues/18079)
+- 在 DP 和 MTP 下保留 PIECEWISE 虚拟查询宽度。 [#18038](https://github.com/vllm-project/vllm-ascend/issues/18038)
+- 在 MRV2 上支持编码器-解码器模型状态。 [#17979](https://github.com/vllm-project/vllm-ascend/issues/17979)
+- 在 MiniMax-M3 MRV2 前向中避免查找当前配置。 [#17994](https://github.com/vllm-project/vllm-ascend/issues/17994)
+- 归一化 GQA 元组，并在 KV cache 中注册跨步缓存区间。 [#17934](https://github.com/vllm-project/vllm-ascend/issues/17934)
+- 对齐 MLA DCP DSpark draft 元数据。 [#17580](https://github.com/vllm-project/vllm-ascend/issues/17580)
+- 移除 MRV1 的 routed-experts 捕获并保持 MRV2 可启动。 [#17315](https://github.com/vllm-project/vllm-ascend/issues/17315)
+- 在 CompressorMetadataKernel 中将 tilingData 标记为 const。 [#17463](https://github.com/vllm-project/vllm-ascend/issues/17463)
 - 在 EPLB 中保留了专家缓冲区的 NPU 格式。 [#18015](https://github.com/vllm-project/vllm-ascend/issues/18015)
 - 更新了 CPP 中在线校准模型的线性项。 [#18303](https://github.com/vllm-project/vllm-ascend/issues/18303)
 - 在 TP>1 时将 EC 缓存加载设备固定到正确的 NPU 索引。 [#18291](https://github.com/vllm-project/vllm-ascend/issues/18291)
@@ -4779,6 +4785,12 @@
 
 - 在某些情况下，当启用 aclgraph 时，vLLM 进程可能会因 GatherV3 错误而崩溃。我们正在处理此问题，并将在下一个版本中修复。 [#1038](https://github.com/vllm-project/vllm-ascend/issues/1038)
 - 前缀缓存功能在启用 Ascend Scheduler 但未启用分块预填充时无法正常工作。此问题将在下一个版本中修复。 [#1350](https://github.com/vllm-project/vllm-ascend/issues/1350)
+
+#### v0.9.0rc2 · 2025.06.10（英文原文）
+
+##### 亮点
+
+- Fix the import error when vllm-ascend is installed without editable way. [#1152](https://github.com/vllm-project/vllm-ascend/issues/1152)
 
 #### v0.9.0rc1 · 2025.06.09（中文）
 
