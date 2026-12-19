@@ -1,0 +1,228 @@
+{
+  "day": "2026-12-20",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "glm-5",
+      "name": "GLM-5",
+      "family": "GLM",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 27244,
+          "title": "[BugFix][Triton] Use int64 token offsets and 65535 grid-stride cap in fused_eh_norm",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27244",
+          "author": "pbhfcycssjlmm",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-19T19:39:14Z",
+          "updatedAt": "2026-12-19T21:14:18Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Fixes three long-context / edge-case bugs in vllm ascend/ops/triton/linearnorm/fused eh norm.py (used by GLM5Next MTP and HY4 DFly): 1. Signed int32 pointer-offset overflow : fused eh norm kernel kept tok = tl.program id(0) in signed int32 ",
+          "modelIds": [
+            "glm-5"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[BugFix][Triton] Use int64 token offsets and 65535 grid-stride cap in fused_eh_norm",
+          "excerptZh": "Fixes three long-context / edge-case bugs in vllm ascend/ops/triton/linearnorm/融合 eh norm.py (used by GLM5Next MTP and HY4 DFly): 1. Signed int32 pointer-offset overflow : 融合 eh norm 内核 kept tok = tl.program id(0) in signed int32"
+        },
+        {
+          "kind": "issue",
+          "number": 25189,
+          "title": "[Bug]: A5单机混部GLM5.2拉起失败",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/25189",
+          "author": "ij4ust",
+          "labels": [
+            "bug",
+            "glm5",
+            "llm-model"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-08T13:37:36Z",
+          "updatedAt": "2026-12-19T18:19:41Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 2,
+          "excerpt": "",
+          "modelIds": [
+            "glm-5.2",
+            "glm-5"
+          ],
+          "action": "updated",
+          "score": 6,
+          "titleZh": "[Bug]: A5单机混部GLM5.2拉起失败",
+          "excerptZh": ""
+        },
+        {
+          "kind": "issue",
+          "number": 25642,
+          "title": "[Bug]: A5单机使用0.34.0rc1混部GLM5.3拉起失败:NameError: name 'PythonMod' is not defined",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/25642",
+          "author": "zdlzglzll",
+          "labels": [
+            "bug",
+            "glm5",
+            "llm-model"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-11T06:54:04Z",
+          "updatedAt": "2026-12-19T18:19:42Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 1,
+          "excerpt": "",
+          "modelIds": [
+            "glm-5"
+          ],
+          "action": "updated",
+          "score": 5,
+          "titleZh": "[Bug] A5单机使用0.34.0rc1混部GLM5.3拉起失败:NameError: name 'PythonMod' is not defined",
+          "excerptZh": ""
+        }
+      ]
+    },
+    {
+      "id": "glm-5.2",
+      "name": "GLM-5.2",
+      "family": "GLM",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 25189,
+          "title": "[Bug]: A5单机混部GLM5.2拉起失败",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/25189",
+          "author": "ij4ust",
+          "labels": [
+            "bug",
+            "glm5",
+            "llm-model"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-08T13:37:36Z",
+          "updatedAt": "2026-12-19T18:19:41Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 2,
+          "excerpt": "",
+          "modelIds": [
+            "glm-5.2",
+            "glm-5"
+          ],
+          "action": "updated",
+          "score": 6,
+          "titleZh": "[Bug]: A5单机混部GLM5.2拉起失败",
+          "excerptZh": ""
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "name": "平台与通用",
+      "family": "平台与通用",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 23201,
+          "title": "[Bug] draft_model speculative decoding crashes at engine init: 'function' object has no attribute 'update_draft_model_metadata'",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/23201",
+          "author": "waterxyj",
+          "labels": [
+            "bug",
+            "stale",
+            "resolved"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-11-25T07:15:16Z",
+          "updatedAt": "2026-12-19T17:57:08Z",
+          "closedAt": "2026-12-19T17:57:08Z",
+          "mergedAt": null,
+          "comments": 4,
+          "excerpt": "",
+          "modelIds": [],
+          "action": "closed",
+          "score": 5,
+          "titleZh": "[Bug] draft_model 投机解码 crashes at engine init: 'function' object has no attribute 'update_draft_model_metadata'",
+          "excerptZh": ""
+        }
+      ]
+    },
+    {
+      "id": "ds-v4.1",
+      "name": "DeepSeek V4.1",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23405,
+          "title": "[Performance][Model] Run DeepSeek-V4.1 decoder replay layers in ACL graphs and trim them in PIECEWISE graphs",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23405",
+          "author": "xiaohaifeng1999",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-26T09:41:11Z",
+          "updatedAt": "2026-12-19T16:53:23Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Ports vLLM's DeepSeek-V4.1 decoder replay graph work (vllm-project/vllm 59532) to Ascend: run the decoder replay layers in graphs of their own, and trim the replay batch inside PIECEWISE graphs. DeepSeek-V4.1's tail layers only read each re",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][模型] 在 ACL 图中运行 DeepSeek-V4.1 解码器重放层，并在分段图中对其进行修剪",
+          "excerptZh": "Ports vLLM's DeepSeek-V4.1 decoder replay graph work (vllm-project/vllm 59532) to Ascend: run the decoder replay layers in graphs of their own, and trim the replay batch inside PIECEWISE graphs. DeepSeek-V4.1's tail layers only read each re"
+        }
+      ]
+    },
+    {
+      "id": "qwen3",
+      "name": "Qwen3",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23718,
+          "title": "[BugFix][SpecDecode] Reuse vocab-parallel TopK in AscendLogitsProcessor for DFlash2",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23718",
+          "author": "Liuchenbing-2026",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-28T16:25:34Z",
+          "updatedAt": "2026-12-19T16:08:54Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Refs 21719. DFlash2Qwen3ForCausalLM.compute candidates() previously duplicated candidate selection and distributed TopK gathering logic on Ascend, and only masked num org vocab padding - when sharing a larger target model LM head whose voca",
+          "modelIds": [
+            "qwen3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][SpecDecode] 在 AscendLogitsProcessor 中为 DFlash2 重用词汇并行 TopK",
+          "excerptZh": "Refs 21719. DFlash2Qwen3ForCausalLM.compute candidates() previously duplicated candidate selection and distributed TopK gathering logic on Ascend, and only masked num org vocab padding - when sharing a larger target model LM head whose voca"
+        }
+      ]
+    }
+  ]
+}

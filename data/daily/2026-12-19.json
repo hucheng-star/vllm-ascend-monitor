@@ -3,35 +3,393 @@
   "timezone": "Asia/Shanghai",
   "groups": [
     {
-      "id": "qwen3.5",
-      "name": "Qwen3.5",
+      "id": "glm-5",
+      "name": "GLM-5",
+      "family": "GLM",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 27148,
+          "title": "[Bug]: GLM-5.3-Flash can profile fewer video tokens than preprocessing emits",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27148",
+          "author": "doubinfx",
+          "labels": [
+            "glm5",
+            "llm-model"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-19T04:40:54Z",
+          "updatedAt": "2026-12-19T04:41:11Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "",
+          "modelIds": [
+            "glm-5"
+          ],
+          "action": "opened",
+          "score": 8,
+          "titleZh": "[Bug] GLM-5.3-Flash can profile fewer video tokens than preprocessing emits",
+          "excerptZh": ""
+        },
+        {
+          "kind": "issue",
+          "number": 27146,
+          "title": "[Bug]: GLM-5.3-Flash ignores max_frame_count_dynamic on video requests",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27146",
+          "author": "doubinfx",
+          "labels": [
+            "glm5",
+            "llm-model"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-19T04:40:34Z",
+          "updatedAt": "2026-12-19T04:40:51Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "",
+          "modelIds": [
+            "glm-5"
+          ],
+          "action": "opened",
+          "score": 8,
+          "titleZh": "[Bug] GLM-5.3-Flash ignores max_frame_count_dynamic on video requests",
+          "excerptZh": ""
+        },
+        {
+          "kind": "issue",
+          "number": 27144,
+          "title": "[Bug]: GLM-5.3-Flash opens a Hub model ID as a local processor directory",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27144",
+          "author": "doubinfx",
+          "labels": [
+            "glm5",
+            "llm-model"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-19T04:40:14Z",
+          "updatedAt": "2026-12-19T04:40:32Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "",
+          "modelIds": [
+            "glm-5"
+          ],
+          "action": "opened",
+          "score": 8,
+          "titleZh": "[Bug] GLM-5.3-Flash opens a Hub model ID as a local processor directory",
+          "excerptZh": ""
+        },
+        {
+          "kind": "pr",
+          "number": 22691,
+          "title": "[Refactor][Model] Share GLM5Next last-stage target embedding with MTP",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22691",
+          "author": "Liuchenbing-2026",
+          "labels": [
+            "module:tests",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-20T16:21:31Z",
+          "updatedAt": "2026-12-19T03:42:05Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Summary Enable last-PP-stage target input embedding sharing for Glm5NextMTP and move unused target embedding cleanup back into speculator free unused weights(target model) : - vllm ascend/models/glm5next/mtp.py : - Declare has own embed tok",
+          "modelIds": [
+            "glm-5"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Refactor][模型] 将 GLM5Next 最后阶段的目标嵌入与 MTP 共享",
+          "excerptZh": "Summary 启用 last-PP-stage target input embedding sharing for Glm5NextMTP and move unused target embedding cleanup back into speculator free unused 权重(target model) : - vllm ascend/models/glm5next/mtp.py : - Declare has own embed tok"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8",
+      "name": "Qwen3.8",
       "family": "Qwen",
       "items": [
         {
           "kind": "pr",
-          "number": 27109,
-          "title": "[Ops][Feature] Add Ascend overlay for Qwen/Qwen3.5-397B-A17B",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/27109",
-          "author": "jinersu-06",
+          "number": 27092,
+          "title": "docs: add A2 deployment examples to Qwen3.8-27B tutorial",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27092",
+          "author": "xiaobang2019",
           "labels": [
-            "merge-conflicts",
+            "documentation"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-12-18T14:13:01Z",
+          "updatedAt": "2026-12-19T04:52:47Z",
+          "closedAt": "2026-12-19T04:00:03Z",
+          "mergedAt": "2026-12-19T04:00:03Z",
+          "comments": 0,
+          "excerpt": "Add Atlas 800I A2 examples to the Qwen3.8-27B tutorial: - Section 5.1: split the merged A3/A2 tab into a dedicated A2 tab - Section 5.2.4: add A2 PD disaggregation (1P1D, TP2+TP2) with validated launch scripts (HCCL BUFFSIZE=1024, VLLM ASCE",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "merged",
+          "score": 7,
+          "titleZh": "docs: 新增 A2 deployment examples to Qwen3.8-27B tutorial",
+          "excerptZh": "新增 Atlas 800I A2 examples to the Qwen3.8-27B tutorial: - Section 5.1: 拆分 the merged A3/A2 tab into a dedicated A2 tab - Section 5.2.4: 新增 A2 PD disaggregation (1P1D, TP2+TP2) with validated launch scripts (HCCL BUFFSIZE=1024, VLLM ASCE"
+        },
+        {
+          "kind": "pr",
+          "number": 27125,
+          "title": "[Doc][Recipe] Launch Qwen3.8-27B W8A8 inside an existing Ascend container",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27125",
+          "author": "SOMEONEUNSEEN",
+          "labels": [
+            "recipe"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-12-19T02:35:17Z",
+          "updatedAt": "2026-12-19T04:05:54Z",
+          "closedAt": "2026-12-19T04:05:16Z",
+          "mergedAt": "2026-12-19T04:05:16Z",
+          "comments": 0,
+          "excerpt": "The A2 and A3 W8A8 recipe only offered docker run . Users already inside a provisioned vLLM Ascend container had to strip the Docker flags and convert each -e argument to a shell export. This change enables both launch paths for ascend w8a8",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "merged",
+          "score": 4,
+          "titleZh": "[Doc][Recipe] Launch Qwen3.8-27B W8A8 inside an existing Ascend container",
+          "excerptZh": "The A2 and A3 W8A8 recipe only offered docker run . Users already inside a provisioned vLLM Ascend container had to strip the Docker flags and convert each -e argument to a shell export. This change enables both launch paths for ascend w8a8"
+        },
+        {
+          "kind": "pr",
+          "number": 27091,
+          "title": "docs: add A2 deployment examples to Qwen3.8-27B tutorial",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27091",
+          "author": "xiaobang2019",
+          "labels": [
+            "documentation"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-18T14:12:35Z",
+          "updatedAt": "2026-12-19T04:51:54Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Add Atlas 800I A2 examples to the Qwen3.8-27B tutorial: - Section 5.1: split the merged A3/A2 tab into a dedicated A2 tab - Section 5.2.4: add A2 PD disaggregation (1P1D, TP2+TP2) with validated launch scripts (HCCL BUFFSIZE=1024, VLLM ASCE",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "docs: 新增 A2 deployment examples to Qwen3.8-27B tutorial",
+          "excerptZh": "新增 Atlas 800I A2 examples to the Qwen3.8-27B tutorial: - Section 5.1: 拆分 the merged A3/A2 tab into a dedicated A2 tab - Section 5.2.4: 新增 A2 PD disaggregation (1P1D, TP2+TP2) with validated launch scripts (HCCL BUFFSIZE=1024, VLLM ASCE"
+        },
+        {
+          "kind": "pr",
+          "number": 26888,
+          "title": "[BugFix][Recipe] Scope Qwen3.8-27B presets and emit qwen3_5_mtp on Ascend",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26888",
+          "author": "Li-Jicheng",
+          "labels": [
+            "ci/build",
             "recipe"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-12-18T17:24:42Z",
-          "updatedAt": "2026-12-18T17:26:07Z",
+          "createdAt": "2026-12-18T00:55:40Z",
+          "updatedAt": "2026-12-19T04:38:28Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "Add the Huawei Ascend hardware overlay for Qwen/Qwen3.5-397B-A17B under recipes/overlays/ , carrying the NPU-specific launch arguments, environment, image pin and strategy support captured from a live vLLM-Ascend deployment. Does this PR in",
+          "excerpt": "The Qwen3.8-27B Ascend page exposes three preset definitions on A2 but five variant/preset states. The python presets are hardware-wide, so they also apply to the W8A8, W8A8C8 and MXFP8 variants. Those variants already declare supported fro",
           "modelIds": [
-            "qwen3.5"
+            "qwen3.8",
+            "qwen3.5",
+            "qwen3"
           ],
-          "action": "opened",
-          "score": 6,
-          "titleZh": "[Ops][Feature] 新增 Ascend overlay for Qwen/Qwen3.5-397B-A17B",
-          "excerptZh": "新增 the Huawei Ascend hardware overlay for Qwen/Qwen3.5-397B-A17B under recipes/overlays/ , carrying the NPU-specific launch arguments, environment, image pin and strategy 支持 captured from a live vLLM-Ascend deployment. Does this PR in"
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][Recipe] Scope Qwen3.8-27B presets and emit qwen3_5_mtp on Ascend",
+          "excerptZh": "The Qwen3.8-27B Ascend page exposes three preset definitions on A2 but five variant/preset states. The python presets are hardware-wide, so they also apply to the W8A8, W8A8C8 and MXFP8 variants. Those variants already declare supported fro"
+        },
+        {
+          "kind": "pr",
+          "number": 23115,
+          "title": "[Refactor][MRV2] Use unified KV cache allocation for Qwen4Exp",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23115",
+          "author": "lilillian",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-24T13:56:36Z",
+          "updatedAt": "2026-12-19T04:16:38Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Migrate Qwen3.8-Flash-Next ( qwen4 exp ) onto the unified MRV2 descriptor KV cache allocator and backend runtime view hooks ( get runtime shapes and dtypes + create cache component views ), removing the legacy Qwen4Exp-specific slab allocat",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Refactor][MRV2] 对 Qwen4Exp 使用统一的 KV 缓存分配",
+          "excerptZh": "迁移 Qwen3.8-Flash-Next ( qwen4 exp ) onto the unified MRV2 descriptor KV 缓存 allocator and backend 运行时 view hooks ( get 运行时 shapes and dtypes + create 缓存 component views ), removing the legacy Qwen4Exp-specific slab allocat"
+        }
+      ]
+    },
+    {
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "family": "Kimi",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 26954,
+          "title": "[Doc] Update Kimi K3.1 Pro DSpark and PD examples for A3 and 950DT",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26954",
+          "author": "CuiZ2007",
+          "labels": [
+            "documentation",
+            "ai-review"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-12-18T03:40:06Z",
+          "updatedAt": "2026-12-19T04:21:55Z",
+          "closedAt": "2026-12-19T04:21:55Z",
+          "mergedAt": "2026-12-19T04:21:55Z",
+          "comments": 0,
+          "excerpt": "The A3 1M and 950DT high-throughput deployments each need their own Prefill and Decode settings. The tutorial now points readers to the complete scripts for each deployment. - Section 3.1 adds the DSpark sliding-window draft alongside the p",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "merged",
+          "score": 4,
+          "titleZh": "[Doc] 更新 Kimi K3.1 Pro DSpark and PD examples for A3 and 950DT",
+          "excerptZh": "The A3 1M and 950DT high-吞吐 deployments each need their own 预填充 and 解码 settings. The tutorial now points readers to the complete scripts for each deployment. - Section 3.1 adds the DSpark sliding-window draft alongside the p"
+        },
+        {
+          "kind": "pr",
+          "number": 27010,
+          "title": "[Doc][v0.34.0] Update Kimi K3.1 Pro DSpark and PD examples for A3 and 950DT",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27010",
+          "author": "CuiZ2007",
+          "labels": [
+            "documentation",
+            "ai-review"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-12-18T08:09:25Z",
+          "updatedAt": "2026-12-19T03:56:32Z",
+          "closedAt": "2026-12-19T03:56:32Z",
+          "mergedAt": "2026-12-19T03:56:32Z",
+          "comments": 0,
+          "excerpt": "Backport the tutorial changes from 26954 to releases/v0.34.0 . This keeps the Kimi K3.1 Pro launch templates in sync with the main-branch PR. - Section 3.1 adds the DSpark sliding-window draft alongside the preview checkpoint for both platf",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "merged",
+          "score": 4,
+          "titleZh": "[Doc][v0.34.0] 更新 Kimi K3.1 Pro DSpark and PD examples for A3 and 950DT",
+          "excerptZh": "Backport the tutorial changes from 26954 to releases/v0.34.0 . This keeps the Kimi K3.1 Pro launch templates in sync with the main-branch PR. - Section 3.1 adds the DSpark sliding-window draft alongside the preview 检查点 for both platf"
+        },
+        {
+          "kind": "pr",
+          "number": 27001,
+          "title": "[Doc][Recipe] Align Kimi K3.1 Pro presets with the A3 and 950DT PD tutorial",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27001",
+          "author": "CuiZ2007",
+          "labels": [
+            "recipe"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-18T07:38:06Z",
+          "updatedAt": "2026-12-19T04:19:43Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Align the generated Kimi K3.1 Pro commands with the tutorial updates in 26954 and 27010. All five Ascend presets now use the DSpark sliding-window draft on both Prefill and Decode when speculative decoding is enabled. The draft KV cache dty",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Doc][Recipe] 对齐 Kimi K3.1 Pro presets with the A3 and 950DT PD tutorial",
+          "excerptZh": "对齐 the generated Kimi K3.1 Pro commands with the tutorial 更新 in 26954 and 27010. All five Ascend presets now use the DSpark sliding-window draft on both 预填充 and 解码 when 投机解码 is 启用. The draft KV 缓存 dty"
+        },
+        {
+          "kind": "pr",
+          "number": 27001,
+          "title": "[Doc][Recipe] Align Kimi K3.1 Pro presets with the A3 and 950DT PD tutorial",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27001",
+          "author": "CuiZ2007",
+          "labels": [
+            "recipe"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-18T07:38:06Z",
+          "updatedAt": "2026-12-19T04:19:43Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Align the generated Kimi K3.1 Pro commands with the tutorial updates in 26954 and 27010. All five Ascend presets now use the DSpark sliding-window draft on both Prefill and Decode when speculative decoding is enabled. The draft KV cache dty",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Doc][Recipe] 对齐 Kimi K3.1 Pro presets with the A3 and 950DT PD tutorial",
+          "excerptZh": "对齐 the generated Kimi K3.1 Pro commands with the tutorial 更新 in 26954 and 27010. All five Ascend presets now use the DSpark sliding-window draft on both 预填充 and 解码 when 投机解码 is 启用. The draft KV 缓存 dty"
+        }
+      ]
+    },
+    {
+      "id": "glm-5.2",
+      "name": "GLM-5.2",
+      "family": "GLM",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 27008,
+          "title": "[Doc] Refresh GLM-5.2 and GLM-5.3 A2 PD, MemCache and 1M launch examples",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27008",
+          "author": "panther-zhu",
+          "labels": [
+            "documentation",
+            "ai-review"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-12-18T08:06:43Z",
+          "updatedAt": "2026-12-19T03:58:55Z",
+          "closedAt": "2026-12-19T03:58:55Z",
+          "mergedAt": "2026-12-19T03:58:55Z",
+          "comments": 0,
+          "excerpt": "Bring the GLM-5.2 and GLM-5.3 A2 deployment examples from 26905 to main . The existing pooled guide uses a different Prefill layout from ordinary PD, and the 1M section lacks an A2 example. - Show complete Prefill and Decode commands for th",
+          "modelIds": [
+            "glm-5.2"
+          ],
+          "action": "merged",
+          "score": 4,
+          "titleZh": "[Doc] Refresh GLM-5.2 and GLM-5.3 A2 PD, MemCache and 1M launch examples",
+          "excerptZh": "Bring the GLM-5.2 and GLM-5.3 A2 deployment examples from 26905 to main . The existing pooled guide uses a different 预填充 layout from ordinary PD, and the 1M section lacks an A2 example. - Show complete 预填充 and 解码 commands for th"
         }
       ]
     },
@@ -40,6 +398,63 @@
       "name": "DeepSeek V4.1",
       "family": "DeepSeek",
       "items": [
+        {
+          "kind": "pr",
+          "number": 27130,
+          "title": "[Doc][v0.35.0rc] Backport MindIE-Motor Coordinator examples to eight Ascend recipe guides",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27130",
+          "author": "maocui9527-coder",
+          "labels": [
+            "recipe",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-19T03:09:06Z",
+          "updatedAt": "2026-12-19T04:51:22Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Backport the optional MindIE-Motor Coordinator examples from 27129 (2b972d01a) to releases/v0.35.0rc. Add 20 commands to the existing guides for DeepSeek-V4.1-Flash, GLM-5.3-Flash, Qwen3.5-397B-A17B, Qwen3.6-35B-A3B, Qwen3.8-27B, Kimi-K3.1-",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "opened",
+          "score": 3,
+          "titleZh": "[Doc][v0.35.0rc] Backport MindIE-Motor Coordinator examples to eight Ascend recipe guides",
+          "excerptZh": "Backport the optional MindIE-Motor Coordinator examples from 27129 (2b972d01a) to releases/v0.35.0rc. 新增 20 commands to the existing guides for DeepSeek-V4.1-Flash, GLM-5.3-Flash, Qwen3.5-397B-A17B, Qwen3.6-35B-A3B, Qwen3.8-27B, Kimi-K3.1-"
+        },
+        {
+          "kind": "pr",
+          "number": 15076,
+          "title": "[Feature][LoRA] Support DeepSeek-V4.1 attention and W4A8 MoE LoRA on Ascend",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/15076",
+          "author": "Liuchenbing-2026",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:quantization",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-08-27T05:56:27Z",
+          "updatedAt": "2026-12-19T04:49:20Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Adds end-to-end Ascend NPU support for DeepSeek-V4.1 language-model LoRA (DSA attention, float32 GateLinear workspace, shared experts, and unquantized / W8A8 dynamic / per-channel W4A8 routed MoE) while preserving FULL DECODE ONLY ACLGraph",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][LoRA] 支持 DeepSeek-V4.1 注意力 and W4A8 MoE LoRA on Ascend",
+          "excerptZh": "Adds end-to-end Ascend NPU 支持 for DeepSeek-V4.1 language-model LoRA (DSA 注意力, float32 GateLinear workspace, 共享 experts, and unquantized / W8A8 dynamic / per-channel W4A8 routed MoE) while preserving FULL 解码 ONLY ACLGraph"
+        },
         {
           "kind": "pr",
           "number": 24290,
@@ -51,13 +466,14 @@
             "module:tests",
             "module:core",
             "module:quantization",
+            "ready-a5",
             "ready-precise",
             "ci-run"
           ],
           "state": "open",
           "draft": false,
           "createdAt": "2026-12-02T08:05:30Z",
-          "updatedAt": "2026-12-18T21:02:24Z",
+          "updatedAt": "2026-12-19T04:45:44Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
@@ -72,143 +488,380 @@
         },
         {
           "kind": "pr",
-          "number": 27059,
-          "title": "[Doc][v0.35.0rc] Document 950DT DeepInfer for DeepSeek-V4.1-Flash",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/27059",
-          "author": "pgzddxx",
+          "number": 27131,
+          "title": "[Doc][v0.34.0] Backport MindIE-Motor Coordinator examples to five Ascend recipe guides",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27131",
+          "author": "maocui9527-coder",
           "labels": [
-            "documentation",
-            "ai-review",
-            "ai-review-passed"
+            "recipe",
+            "ci-run"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-12-18T10:29:42Z",
-          "updatedAt": "2026-12-18T18:59:31Z",
+          "createdAt": "2026-12-19T03:09:43Z",
+          "updatedAt": "2026-12-19T04:12:32Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "Port 26734 to releases/v0.35.0rc. Include checkpoint selection, container prerequisites, direct 1P1D and Memcache instructions. Point readers to the matching release A5 build. Does this PR introduce any user-facing change? The release tutor",
+          "excerpt": "Backport the optional MindIE-Motor Coordinator examples from 27129 (2b972d01a) to releases/v0.34.0. Add 11 commands to the existing guides for DeepSeek-V4.1-Flash, GLM-5.3-Flash, Qwen3.5-397B-A17B, Qwen3.6-35B-A3B and Qwen3.8-27B. This bran",
           "modelIds": [
             "ds-v4.1"
           ],
-          "action": "updated",
-          "score": 0,
-          "titleZh": "[Doc][v0.35.0rc] 补充文档 950DT DeepInfer for DeepSeek-V4.1-Flash",
-          "excerptZh": "Port 26734 to releases/v0.35.0rc. Include 检查点 selection, container prerequisites, direct 1P1D and Memcache instructions. Point readers to the matching release A5 build. The release tutor"
+          "action": "opened",
+          "score": 3,
+          "titleZh": "[Doc][v0.34.0] Backport MindIE-Motor Coordinator examples to five Ascend recipe guides",
+          "excerptZh": "Backport the optional MindIE-Motor Coordinator examples from 27129 (2b972d01a) to releases/v0.34.0. 新增 11 commands to the existing guides for DeepSeek-V4.1-Flash, GLM-5.3-Flash, Qwen3.5-397B-A17B, Qwen3.6-35B-A3B and Qwen3.8-27B. This bran"
         },
         {
           "kind": "pr",
-          "number": 26734,
-          "title": "[Docs] Add 950DT DeepInfer 1P1D and Memcache deployment for DeepSeek-V4.1-Flash",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/26734",
-          "author": "pgzddxx",
+          "number": 21536,
+          "title": "[Feature][DeepSeek-V4.1][Mooncake V2] Add Layer-Pruned Global-KV Prefill (P1 -> R -> D) and kv_both Refiner Handoff",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21536",
+          "author": "Liuchenbing-2026",
           "labels": [
             "documentation",
-            "ai-review",
-            "ai-review-passed"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-12-17T08:31:48Z",
-          "updatedAt": "2026-12-18T18:56:20Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "Add a dedicated 950DT DeepInfer tab to the DeepSeek-V4.1-Flash tutorial so users can follow the two-node deployment without mixing its kernel settings with the existing 950DT examples. - Distinguish the first supported version (v0.30.0rc1) ",
-          "modelIds": [
-            "ds-v4.1"
-          ],
-          "action": "updated",
-          "score": 0,
-          "titleZh": "[Docs] 新增 950DT DeepInfer 1P1D and Memcache deployment for DeepSeek-V4.1-Flash",
-          "excerptZh": "新增 a dedicated 950DT DeepInfer tab to the DeepSeek-V4.1-Flash tutorial so users can follow the two-node deployment without mixing its 内核 settings with the existing 950DT examples. - Distinguish the first supported version (v0.30.0rc1)"
-        },
-        {
-          "kind": "pr",
-          "number": 27060,
-          "title": "[Doc][Recipes] Add 950DT DeepInfer presets for DeepSeek-V4.1-Flash-1214",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/27060",
-          "author": "pgzddxx",
-          "labels": [
-            "recipe"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-12-18T10:32:43Z",
-          "updatedAt": "2026-12-18T18:55:20Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "Add separate direct and Memcache 1P1D presets for fp8 1214 based on 26734. Use the daily A5 image, DeepSelect and the role-specific MegaMoE backends. The pooled preset combines MooncakeConnectorV2 and AscendStoreConnector and keeps force ne",
-          "modelIds": [
-            "ds-v4.1"
-          ],
-          "action": "updated",
-          "score": 0,
-          "titleZh": "[Doc][Recipes] 新增 950DT DeepInfer presets for DeepSeek-V4.1-Flash-1214",
-          "excerptZh": "新增 separate direct and Memcache 1P1D presets for fp8 1214 based on 26734. Use the daily A5 image, DeepSelect and the role-specific MegaMoE backends. The pooled preset combines MooncakeConnectorV2 and AscendStoreConnector and keeps force ne"
-        }
-      ]
-    },
-    {
-      "id": "qwen3.8",
-      "name": "Qwen3.8",
-      "family": "Qwen",
-      "items": [
-        {
-          "kind": "pr",
-          "number": 24320,
-          "title": "[BugFix][Communicator] Isolate draft ACL graph HCCL domains",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/24320",
-          "author": "voidAlex",
-          "labels": [
             "module:tests",
             "module:core",
             "ci-run"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-12-02T09:46:33Z",
-          "updatedAt": "2026-12-18T17:44:15Z",
+          "createdAt": "2026-11-11T05:25:48Z",
+          "updatedAt": "2026-12-19T03:42:05Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "Multiple captured draft graphs shared one HCCL communicator. On Atlas A5 (Ascend 950PR) with Qwen3.8-Flash-Next W4A8, TP2, target+draft FULL ACL graphs and qwen3 5 mtp ×3, dynamic batch transitions can fail with: - EI0018 Execution Error UB",
+          "excerpt": "In hybrid global + sliding-window (SWA) models such as 40-layer DeepSeek-V4.1, all shared global KV and sparse-indexer source layers terminate well before the final decoder layer (e.g., L0..L20 on 40-layer checkpoints), whereas post-boundar",
           "modelIds": [
-            "qwen3.8"
+            "ds-v4.1"
           ],
           "action": "updated",
           "score": 3,
-          "titleZh": "[BugFix][Communicator] Isolate draft ACL graph HCCL domains",
-          "excerptZh": "Multiple captured draft graphs 共享 one HCCL communicator. On Atlas A5 (Ascend 950PR) with Qwen3.8-Flash-Next W4A8, TP2, target+draft FULL ACL graphs and qwen3 5 mtp ×3, dynamic batch transitions can fail with: - EI0018 Execution Error UB"
+          "titleZh": "[Feature][DeepSeek-V4.1][Mooncake V2] 新增 Layer-Pruned Global-KV 预填充 (P1 -> R -> D) and kv_both Refiner Handoff",
+          "excerptZh": "In hybrid global + sliding-window (SWA) models such as 40-layer DeepSeek-V4.1, all 共享 global KV and 稀疏-索引器 source layers terminate well before the final decoder layer (e.g., L0..L20 on 40-layer 检查点), whereas post-boundar"
         },
         {
           "kind": "pr",
-          "number": 27094,
-          "title": "[Feature][A5] Warm up TileLang GDN RecoverSSM for Qwen3.8-27B",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/27094",
-          "author": "Wind-177",
+          "number": 23405,
+          "title": "[Performance][Model] Run DeepSeek-V4.1 decoder replay layers in ACL graphs and trim them in PIECEWISE graphs",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23405",
+          "author": "xiaohaifeng1999",
           "labels": [
-            "documentation",
-            "module:tests",
-            "module:ops"
+            "module:tests"
           ],
           "state": "open",
-          "draft": false,
-          "createdAt": "2026-12-18T15:03:58Z",
-          "updatedAt": "2026-12-18T16:58:36Z",
+          "draft": true,
+          "createdAt": "2026-11-26T09:41:11Z",
+          "updatedAt": "2026-12-19T03:34:03Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "Qwen3.8-27B uses the shared V2 Mamba hybrid model state. After 25160 and 25161, the TileLang GDN selector and the call that registers kernels after cache binding were specific to Qwen4. Changing only the selector leaves the 27B worker witho",
+          "excerpt": "Ports vLLM's DeepSeek-V4.1 decoder replay graph work (vllm-project/vllm 59532) to Ascend: run the decoder replay layers in graphs of their own, and trim the replay batch inside PIECEWISE graphs. DeepSeek-V4.1's tail layers only read each re",
           "modelIds": [
-            "qwen3.8"
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Performance][模型] 在 ACL 图中运行 DeepSeek-V4.1 解码器重放层，并在分段图中对其进行修剪",
+          "excerptZh": "Ports vLLM's DeepSeek-V4.1 decoder replay graph work (vllm-project/vllm 59532) to Ascend: run the decoder replay layers in graphs of their own, and trim the replay batch inside PIECEWISE graphs. DeepSeek-V4.1's tail layers only read each re"
+        },
+        {
+          "kind": "pr",
+          "number": 26988,
+          "title": "[Test] Add DeepSeek-V4.1-Flash BF16 A5 and A3-560T performance/accuracy coverage",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26988",
+          "author": "shiyuan680",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-18T06:58:50Z",
+          "updatedAt": "2026-12-19T04:26:42Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Add DeepSeek-V4.1-Flash BF16 performance and accuracy coverage across A5 and A3-560T: - A5 single-node top32 BF16 performance - A5 dual-node full BF16 weekly accuracy - A3-560T single-node 16-card top32 BF16 performance - A3-560T single-nod",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Test] 新增 DeepSeek-V4.1-Flash BF16 A5 and A3-560T performance/精度 coverage",
+          "excerptZh": "新增 DeepSeek-V4.1-Flash BF16 performance and 精度 coverage across A5 and A3-560T: - A5 single-node top32 BF16 performance - A5 dual-node full BF16 每周 精度 - A3-560T single-node 16-card top32 BF16 performance - A3-560T single-nod"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5",
+      "name": "Qwen3.5",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 26888,
+          "title": "[BugFix][Recipe] Scope Qwen3.8-27B presets and emit qwen3_5_mtp on Ascend",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26888",
+          "author": "Li-Jicheng",
+          "labels": [
+            "ci/build",
+            "recipe"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-18T00:55:40Z",
+          "updatedAt": "2026-12-19T04:38:28Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "The Qwen3.8-27B Ascend page exposes three preset definitions on A2 but five variant/preset states. The python presets are hardware-wide, so they also apply to the W8A8, W8A8C8 and MXFP8 variants. Those variants already declare supported fro",
+          "modelIds": [
+            "qwen3.8",
+            "qwen3.5",
+            "qwen3"
           ],
           "action": "updated",
           "score": 3,
-          "titleZh": "[Feature][A5] Warm up TileLang GDN RecoverSSM for Qwen3.8-27B",
-          "excerptZh": "Qwen3.8-27B uses the 共享 V2 Mamba hybrid model state. After 25160 and 25161, the TileLang GDN selector and the call that registers 内核 after 缓存 binding were specific to Qwen4. Changing only the selector leaves the 27B worker witho"
+          "titleZh": "[BugFix][Recipe] Scope Qwen3.8-27B presets and emit qwen3_5_mtp on Ascend",
+          "excerptZh": "The Qwen3.8-27B Ascend page exposes three preset definitions on A2 but five variant/preset states. The python presets are hardware-wide, so they also apply to the W8A8, W8A8C8 and MXFP8 variants. Those variants already declare supported fro"
+        },
+        {
+          "kind": "pr",
+          "number": 27020,
+          "title": "[Doc] Refresh Qwen3.5-397B-A17B A2 launch examples",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27020",
+          "author": "seven443",
+          "labels": [
+            "documentation"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-18T08:28:05Z",
+          "updatedAt": "2026-12-19T04:53:53Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Refresh the Qwen3.5-397B-A17B A2 launch examples in docs/source/tutorials/models/Qwen3.5-397B-A17B.md . - Add the W8A8 launch example to the \"A2 series\" tab of the single-node deployment section. - Rewrite the multi-node MP deployment as on",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Doc] Refresh Qwen3.5-397B-A17B A2 launch examples",
+          "excerptZh": "Refresh the Qwen3.5-397B-A17B A2 launch examples in docs/source/tutorials/models/Qwen3.5-397B-A17B.md . - 新增 the W8A8 launch example to the \"A2 series\" tab of the single-node deployment section. - Rewrite the multi-node MP deployment as on"
+        }
+      ]
+    },
+    {
+      "id": "qwen3",
+      "name": "Qwen3",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 26888,
+          "title": "[BugFix][Recipe] Scope Qwen3.8-27B presets and emit qwen3_5_mtp on Ascend",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26888",
+          "author": "Li-Jicheng",
+          "labels": [
+            "ci/build",
+            "recipe"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-18T00:55:40Z",
+          "updatedAt": "2026-12-19T04:38:28Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "The Qwen3.8-27B Ascend page exposes three preset definitions on A2 but five variant/preset states. The python presets are hardware-wide, so they also apply to the W8A8, W8A8C8 and MXFP8 variants. Those variants already declare supported fro",
+          "modelIds": [
+            "qwen3.8",
+            "qwen3.5",
+            "qwen3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][Recipe] Scope Qwen3.8-27B presets and emit qwen3_5_mtp on Ascend",
+          "excerptZh": "The Qwen3.8-27B Ascend page exposes three preset definitions on A2 but five variant/preset states. The python presets are hardware-wide, so they also apply to the W8A8, W8A8C8 and MXFP8 variants. Those variants already declare supported fro"
+        },
+        {
+          "kind": "pr",
+          "number": 23718,
+          "title": "[BugFix][SpecDecode] Reuse vocab-parallel TopK in AscendLogitsProcessor for DFlash2",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23718",
+          "author": "Liuchenbing-2026",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-28T16:25:34Z",
+          "updatedAt": "2026-12-19T04:03:19Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Refs 21719. DFlash2Qwen3ForCausalLM.compute candidates() previously duplicated candidate selection and distributed TopK gathering logic on Ascend, and only masked num org vocab padding - when sharing a larger target model LM head whose voca",
+          "modelIds": [
+            "qwen3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][SpecDecode] 在 AscendLogitsProcessor 中为 DFlash2 重用词汇并行 TopK",
+          "excerptZh": "Refs 21719. DFlash2Qwen3ForCausalLM.compute candidates() previously duplicated candidate selection and distributed TopK gathering logic on Ascend, and only masked num org vocab padding - when sharing a larger target model LM head whose voca"
+        },
+        {
+          "kind": "pr",
+          "number": 24877,
+          "title": "[Feature][SpecDecode] Support Qwen4Exp DSpark speculative decoding and unified r0-shared draft KV cache",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24877",
+          "author": "Liuchenbing-2026",
+          "labels": [
+            "module:tests",
+            "ci-run",
+            "ai-review"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-07T07:13:08Z",
+          "updatedAt": "2026-12-19T03:56:01Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Enable single-stage Qwen4Exp DSpark speculative decoding ( method=\"dspark\" , Qwen3DSparkModel , aux hidden state=\"block input\" , PP=1 ) on Ascend MRV2 without requiring any upstream vLLM changes , and unify dense Qwen4Exp draft KV cache pla",
+          "modelIds": [
+            "qwen3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][SpecDecode] 支持 Qwen4Exp DSpark 投机解码 and unified r0-共享 draft KV 缓存",
+          "excerptZh": "启用 single-stage Qwen4Exp DSpark 投机解码 ( method=\"dspark\" , Qwen3DSparkModel , aux hidden state=\"block input\" , PP=1 ) on Ascend MRV2 without requiring any upstream vLLM changes , and unify dense Qwen4Exp draft KV 缓存 pla"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4-flash",
+      "name": "DeepSeek V4 Flash",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 26951,
+          "title": "[Test] Add DeepSeek-V4-Flash DSpark BF16 A5 and A3 accuracy and performance cases",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26951",
+          "author": "shiyuan680",
+          "labels": [
+            "module:tests",
+            "nightly",
+            "ready-precise",
+            "nightly-failure"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-18T03:35:07Z",
+          "updatedAt": "2026-12-19T04:46:21Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Add single-node A5 and A3 SIT coverage for the vllm-ascend/DeepSeek-V4-Flash-DSpark-BF16 checkpoint ( Both cases use the validated BF16 DSpark configuration: - DSpark K=5 ( {\"method\":\"dspark\",\"num speculative tokens\":5,\"enforce eager\":false",
+          "modelIds": [
+            "ds-v4-flash"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Test] 新增 DeepSeek-V4-Flash DSpark BF16 A5 and A3 精度 and performance cases",
+          "excerptZh": "新增 single-node A5 and A3 SIT coverage for the vllm-ascend/DeepSeek-V4-Flash-DSpark-BF16 检查点 ( Both cases use the validated BF16 DSpark 配置: - DSpark K=5 ( {\"method\":\"dspark\",\"num 投机 tokens\":5,\"enforce eager\":false"
+        }
+      ]
+    },
+    {
+      "id": "ds-v3.2",
+      "name": "DeepSeek V3.2",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 25116,
+          "title": "[Doc][Recipe] Add DeepSeek-V3.2 Ascend overlay",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25116",
+          "author": "eeeeeio",
+          "labels": [
+            "recipe"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-08T08:28:58Z",
+          "updatedAt": "2026-12-19T04:41:07Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "The base recipe for deepseek-ai/DeepSeek-V3.2 (vllm-project/vllm) carries FP8 / NVFP4 / RedHat NVFP4+FP8 variants targeted at NVIDIA GPUs. No Ascend configuration existed upstream. This PR adds the Ascend overlay with the deployment lanes d",
+          "modelIds": [
+            "ds-v3.2"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Doc][Recipe] 新增 DeepSeek-V3.2 Ascend overlay",
+          "excerptZh": "The base recipe for deepseek-ai/DeepSeek-V3.2 (vllm-project/vllm) carries FP8 / NVFP4 / RedHat NVFP4+FP8 variants targeted at NVIDIA GPUs. No Ascend 配置 existed upstream. This PR adds the Ascend overlay with the deployment lanes d"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.6",
+      "name": "Qwen3.6",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 27085,
+          "title": "[Doc] Add A2 Series deployment examples for Qwen3.6-35B-A3B",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27085",
+          "author": "simon-147258",
+          "labels": [
+            "documentation"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-18T13:04:04Z",
+          "updatedAt": "2026-12-19T04:17:51Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Add the Atlas 800I A2 Series deployment examples to the Qwen3.6-35B-A3B tutorial in docs/source/tutorials/models/Qwen3.6-35B-A3B.md . - Section 4.1: the \"A2 Series\" container tab now requests two NPUs ( ASCEND VISIBLE DEVICES=0,1 ) instead ",
+          "modelIds": [
+            "qwen3.6"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Doc] 新增 A2 Series deployment examples for Qwen3.6-35B-A3B",
+          "excerptZh": "新增 the Atlas 800I A2 Series deployment examples to the Qwen3.6-35B-A3B tutorial in docs/source/tutorials/models/Qwen3.6-35B-A3B.md . - Section 4.1: the \"A2 Series\" container tab now requests two NPUs ( ASCEND 可见 DEVICES=0,1 ) instead"
+        },
+        {
+          "kind": "pr",
+          "number": 27085,
+          "title": "[Doc] Add A2 Series deployment examples for Qwen3.6-35B-A3B",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27085",
+          "author": "simon-147258",
+          "labels": [
+            "documentation"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-18T13:04:04Z",
+          "updatedAt": "2026-12-19T04:17:51Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Add the Atlas 800I A2 Series deployment examples to the Qwen3.6-35B-A3B tutorial in docs/source/tutorials/models/Qwen3.6-35B-A3B.md . - Section 4.1: the \"A2 Series\" container tab now requests two NPUs ( ASCEND VISIBLE DEVICES=0,1 ) instead ",
+          "modelIds": [
+            "qwen3.6"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Doc] 新增 A2 Series deployment examples for Qwen3.6-35B-A3B",
+          "excerptZh": "新增 the Atlas 800I A2 Series deployment examples to the Qwen3.6-35B-A3B tutorial in docs/source/tutorials/models/Qwen3.6-35B-A3B.md . - Section 4.1: the \"A2 Series\" container tab now requests two NPUs ( ASCEND 可见 DEVICES=0,1 ) instead"
         }
       ]
     }
