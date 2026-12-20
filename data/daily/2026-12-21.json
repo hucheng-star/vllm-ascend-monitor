@@ -1,0 +1,319 @@
+{
+  "day": "2026-12-21",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "qwen3",
+      "name": "Qwen3",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 27334,
+          "title": "[Performance][Kimi] Skip host length waits for unsharded GQA DSpark",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27334",
+          "author": "hust17yixuan",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-20T19:59:43Z",
+          "updatedAt": "2026-12-20T20:52:57Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Kimi K3.1 with a Qwen3 GQA DSpark draft can still copy rejection-corrected token counts to the host and wait on the copy event every step when the target has DCP=1. In this case there is no shared device metadata producer, even when every a",
+          "modelIds": [
+            "qwen3",
+            "kimi-k3"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Performance][Kimi] Skip host length waits for unsharded GQA DSpark",
+          "excerptZh": "Kimi K3.1 with a Qwen3 GQA DSpark draft can still copy rejection-corrected token counts to the host and wait on the copy event every step when the target has DCP=1. In this case there is no 共享 device 元数据 producer, even when every a"
+        },
+        {
+          "kind": "pr",
+          "number": 27335,
+          "title": "[Performance][Kimi][v0.34.0] Skip host length waits for unsharded GQA DSpark",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27335",
+          "author": "hust17yixuan",
+          "labels": [
+            "module:tests",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-20T20:01:38Z",
+          "updatedAt": "2026-12-20T20:52:37Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Kimi K3.1 with a Qwen3 GQA DSpark draft can still copy rejection-corrected token counts to the host and wait on the copy event every step when the target has DCP=1. In this case there is no shared device metadata producer, even when every a",
+          "modelIds": [
+            "qwen3",
+            "kimi-k3"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Performance][Kimi][v0.34.0] Skip host length waits for unsharded GQA DSpark",
+          "excerptZh": "Kimi K3.1 with a Qwen3 GQA DSpark draft can still copy rejection-corrected token counts to the host and wait on the copy event every step when the target has DCP=1. In this case there is no 共享 device 元数据 producer, even when every a"
+        }
+      ]
+    },
+    {
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "family": "Kimi",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 27334,
+          "title": "[Performance][Kimi] Skip host length waits for unsharded GQA DSpark",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27334",
+          "author": "hust17yixuan",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-20T19:59:43Z",
+          "updatedAt": "2026-12-20T20:52:57Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Kimi K3.1 with a Qwen3 GQA DSpark draft can still copy rejection-corrected token counts to the host and wait on the copy event every step when the target has DCP=1. In this case there is no shared device metadata producer, even when every a",
+          "modelIds": [
+            "qwen3",
+            "kimi-k3"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Performance][Kimi] Skip host length waits for unsharded GQA DSpark",
+          "excerptZh": "Kimi K3.1 with a Qwen3 GQA DSpark draft can still copy rejection-corrected token counts to the host and wait on the copy event every step when the target has DCP=1. In this case there is no 共享 device 元数据 producer, even when every a"
+        },
+        {
+          "kind": "pr",
+          "number": 27335,
+          "title": "[Performance][Kimi][v0.34.0] Skip host length waits for unsharded GQA DSpark",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27335",
+          "author": "hust17yixuan",
+          "labels": [
+            "module:tests",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-20T20:01:38Z",
+          "updatedAt": "2026-12-20T20:52:37Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Kimi K3.1 with a Qwen3 GQA DSpark draft can still copy rejection-corrected token counts to the host and wait on the copy event every step when the target has DCP=1. In this case there is no shared device metadata producer, even when every a",
+          "modelIds": [
+            "qwen3",
+            "kimi-k3"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Performance][Kimi][v0.34.0] Skip host length waits for unsharded GQA DSpark",
+          "excerptZh": "Kimi K3.1 with a Qwen3 GQA DSpark draft can still copy rejection-corrected token counts to the host and wait on the copy event every step when the target has DCP=1. In this case there is no 共享 device 元数据 producer, even when every a"
+        },
+        {
+          "kind": "pr",
+          "number": 27327,
+          "title": "[Doc] Update Kimi K3.1 Pro A3 PD examples to 16 nodes (8P+8D)",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27327",
+          "author": "CuiZ2007",
+          "labels": [
+            "documentation"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-20T17:35:33Z",
+          "updatedAt": "2026-12-20T17:57:50Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Update the basic, 1M and pooled PD examples in docs/source/tutorials/models/Kimi-K3.1-Pro.md . The previous eight-node example starts only four Decode ranks. The 16-node A3 layout needs two four-node Prefill instances and one shared eight-n",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "opened",
+          "score": 3,
+          "titleZh": "[Doc] 更新 Kimi K3.1 Pro A3 PD examples to 16 nodes (8P+8D)",
+          "excerptZh": "更新 the basic, 1M and pooled PD examples in docs/source/tutorials/models/Kimi-K3.1-Pro.md . The previous eight-node example starts only four 解码 ranks. The 16-node A3 layout needs two four-node 预填充 instances and one 共享 eight-n"
+        },
+        {
+          "kind": "pr",
+          "number": 27329,
+          "title": "[Doc][Recipe] Align Kimi K3.1 Pro A3 presets with the 16-node 8P+8D tutorial",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27329",
+          "author": "CuiZ2007",
+          "labels": [
+            "recipe"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-20T17:35:40Z",
+          "updatedAt": "2026-12-20T17:48:20Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Update the Ascend 910C presets in recipes/overlays/moonshotai/Kimi-K3.1-Pro.yaml to match the 16-node A3 deployment in 27327. Two four-node Prefill instances share one eight-node Decode instance. The previous 4P+4D settings would register t",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "opened",
+          "score": 3,
+          "titleZh": "[Doc][Recipe] 对齐 Kimi K3.1 Pro A3 presets with the 16-node 8P+8D tutorial",
+          "excerptZh": "更新 the Ascend 910C presets in recipes/overlays/moonshotai/Kimi-K3.1-Pro.yaml to match the 16-node A3 deployment in 27327. Two four-node 预填充 instances share one eight-node 解码 instance. The previous 4P+4D settings would register t"
+        },
+        {
+          "kind": "pr",
+          "number": 27328,
+          "title": "[Doc][v0.34.0] Update Kimi K3.1 Pro A3 PD examples to 16 nodes (8P+8D)",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27328",
+          "author": "CuiZ2007",
+          "labels": [
+            "documentation"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-20T17:35:39Z",
+          "updatedAt": "2026-12-20T17:36:58Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Apply the A3 tutorial update from 27327 to releases/v0.34.0 . The previous eight-node example starts only four Decode ranks. The 16-node A3 layout needs two four-node Prefill instances and one shared eight-node Decode instance. - Keep --nno",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "opened",
+          "score": 3,
+          "titleZh": "[Doc][v0.34.0] 更新 Kimi K3.1 Pro A3 PD examples to 16 nodes (8P+8D)",
+          "excerptZh": "Apply the A3 tutorial 更新 from 27327 to releases/v0.34.0 . The previous eight-node example starts only four 解码 ranks. The 16-node A3 layout needs two four-node 预填充 instances and one 共享 eight-node 解码 instance. - Keep --nno"
+        },
+        {
+          "kind": "pr",
+          "number": 27001,
+          "title": "[Doc][Recipe] Align Kimi K3.1 Pro presets with the A3 and 950DT PD tutorial",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27001",
+          "author": "CuiZ2007",
+          "labels": [
+            "recipe"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-12-18T07:38:06Z",
+          "updatedAt": "2026-12-20T16:11:44Z",
+          "closedAt": "2026-12-19T09:50:50Z",
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Align the generated Kimi K3.1 Pro commands with the tutorial updates in 26954 and 27010. All five Ascend presets now use the DSpark sliding-window draft on both Prefill and Decode when speculative decoding is enabled. The draft KV cache dty",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Doc][方案] 根据 A3 和 950DT PD 教程调整 Kimi K3.1 Pro 预设",
+          "excerptZh": "对齐 the generated Kimi K3.1 Pro commands with the tutorial 更新 in 26954 and 27010. All five Ascend presets now use the DSpark sliding-window draft on both 预填充 and 解码 when 投机解码 is 启用. The draft KV 缓存 dty"
+        }
+      ]
+    },
+    {
+      "id": "glm-5.1",
+      "name": "GLM-5.1",
+      "family": "GLM",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 27322,
+          "title": "[Performance] GLM-5.1 W4A8 on Atlas A2 — MRV1 vs MRV2 with and without MTP",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27322",
+          "author": "cn-sys",
+          "labels": [],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-20T16:02:57Z",
+          "updatedAt": "2026-12-20T17:18:07Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "GLM-5.1 W4A8 on eight Ascend 910B3 devices for 9079. The original comparison and 25718 remain linked below. MTP3 retest with a local patch 6/6 sampled pairs and all replays now match with the compatibility option on in both runners. MRV2 ou",
+          "modelIds": [
+            "glm-5.1"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Performance] GLM-5.1 W4A8 on Atlas A2 — MRV1 vs MRV2 with and without MTP",
+          "excerptZh": "GLM-5.1 W4A8 on eight Ascend 910B3 devices for 9079. The original comparison and 25718 remain linked below. MTP3 retest with a local patch 6/6 sampled pairs and all replays now match with the compatibility option on in both runners. MRV2 ou"
+        },
+        {
+          "kind": "pr",
+          "number": 25718,
+          "title": "[Performance] Validate and improve GLM-5.1 MRV1/MRV2 parity on Ascend A2",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25718",
+          "author": "cn-sys",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:tools",
+            "merge-conflicts",
+            "ci-run"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-12-11T12:14:15Z",
+          "updatedAt": "2026-12-20T17:18:12Z",
+          "closedAt": "2026-12-20T17:18:12Z",
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "This addresses the GLM-5.1 W4A8 comparison in 9079. The MRV1/MRV2 comparison uses historical Ascend commit 3307459937f18712d0671f5caa7a3e12e6ad32c7 in the pre-squash archive. Main supports only MRV2. The single-node SIT checks one MRV2 serv",
+          "modelIds": [
+            "glm-5.1"
+          ],
+          "action": "closed",
+          "score": 4,
+          "titleZh": "[Performance] Validate and 改进 GLM-5.1 MRV1/MRV2 parity on Ascend A2",
+          "excerptZh": "This addresses the GLM-5.1 W4A8 comparison in 9079. The MRV1/MRV2 comparison uses historical Ascend commit 3307459937f18712d0671f5caa7a3e12e6ad32c7 in the pre-squash archive. Main supports only MRV2. The single-node SIT checks one MRV2 serv"
+        }
+      ]
+    },
+    {
+      "id": "glm-5",
+      "name": "GLM-5",
+      "family": "GLM",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 21859,
+          "title": "[BugFix][Model] GLM-5.3-Flash: build the multimodal processor with the engine tokenizer",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21859",
+          "author": "HuayuSha",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-13T18:16:38Z",
+          "updatedAt": "2026-12-20T17:18:27Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Glm5NextProcessingInfo builds the vendored Glm5NextProcessor from the model path only: and Glm5NextProcessor.from pretrained then loads a second tokenizer itself with AutoTokenizer.from pretrained(model path) and no kwargs. This ignores sev",
+          "modelIds": [
+            "glm-5"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][Model] GLM-5.3-Flash: build the multimodal processor with the engine tokenizer",
+          "excerptZh": "Glm5NextProcessingInfo builds the vendored Glm5NextProcessor from the model path only: and Glm5NextProcessor.from pretrained then loads a second tokenizer itself with AutoTokenizer.from pretrained(model path) and no kwargs. This ignores sev"
+        }
+      ]
+    }
+  ]
+}

@@ -3,126 +3,91 @@
   "timezone": "Asia/Shanghai",
   "groups": [
     {
-      "id": "glm-5",
-      "name": "GLM-5",
-      "family": "GLM",
+      "id": "qwen3-next",
+      "name": "Qwen3-Next",
+      "family": "Qwen",
       "items": [
         {
           "kind": "pr",
-          "number": 27244,
-          "title": "[BugFix][Triton] Use int64 token offsets and 65535 grid-stride cap in fused_eh_norm",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/27244",
-          "author": "pbhfcycssjlmm",
+          "number": 27294,
+          "title": "[Performance] Speed up the Qwen3-Next q/k norm via a CANN native rms_norm fast path",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27294",
+          "author": "joeqth",
           "labels": [
-            "documentation",
-            "module:tests",
-            "module:ops"
+            "module:tests"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-12-19T19:39:14Z",
-          "updatedAt": "2026-12-19T21:14:18Z",
+          "createdAt": "2026-12-20T09:00:53Z",
+          "updatedAt": "2026-12-20T09:43:06Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "Fixes three long-context / edge-case bugs in vllm ascend/ops/triton/linearnorm/fused eh norm.py (used by GLM5Next MTP and HY4 DFly): 1. Signed int32 pointer-offset overflow : fused eh norm kernel kept tok = tl.program id(0) in signed int32 ",
+          "excerpt": "The Ascend Qwen3-Next attention implementation ( vllm ascend/patch/worker/patch qwen3 5.py , AscendQwen3NextAttention ) applies one RMSNorm each to q and k at the split point ( q norm / k norm ; GemmaRMSNorm math == rms(x)·(1 + w) , the del",
           "modelIds": [
-            "glm-5"
+            "qwen3-next"
           ],
           "action": "opened",
           "score": 6,
-          "titleZh": "[BugFix][Triton] Use int64 token offsets and 65535 grid-stride cap in fused_eh_norm",
-          "excerptZh": "Fixes three long-context / edge-case bugs in vllm ascend/ops/triton/linearnorm/融合 eh norm.py (used by GLM5Next MTP and HY4 DFly): 1. Signed int32 pointer-offset overflow : 融合 eh norm 内核 kept tok = tl.program id(0) in signed int32"
-        },
-        {
-          "kind": "issue",
-          "number": 25189,
-          "title": "[Bug]: A5单机混部GLM5.2拉起失败",
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/25189",
-          "author": "ij4ust",
-          "labels": [
-            "bug",
-            "glm5",
-            "llm-model"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-12-08T13:37:36Z",
-          "updatedAt": "2026-12-19T18:19:41Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 2,
-          "excerpt": "",
-          "modelIds": [
-            "glm-5.2",
-            "glm-5"
-          ],
-          "action": "updated",
-          "score": 6,
-          "titleZh": "[Bug]: A5单机混部GLM5.2拉起失败",
-          "excerptZh": ""
-        },
-        {
-          "kind": "issue",
-          "number": 25642,
-          "title": "[Bug]: A5单机使用0.34.0rc1混部GLM5.3拉起失败:NameError: name 'PythonMod' is not defined",
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/25642",
-          "author": "zdlzglzll",
-          "labels": [
-            "bug",
-            "glm5",
-            "llm-model"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-12-11T06:54:04Z",
-          "updatedAt": "2026-12-19T18:19:42Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 1,
-          "excerpt": "",
-          "modelIds": [
-            "glm-5"
-          ],
-          "action": "updated",
-          "score": 5,
-          "titleZh": "[Bug] A5单机使用0.34.0rc1混部GLM5.3拉起失败:NameError: name 'PythonMod' is not defined",
-          "excerptZh": ""
+          "titleZh": "[Performance] Speed up the Qwen3-Next q/k norm via a CANN native rms_norm fast path",
+          "excerptZh": "The Ascend Qwen3-Next 注意力 implementation ( vllm ascend/patch/worker/patch qwen3 5.py , AscendQwen3NextAttention ) applies one RMSNorm each to q and k at the 拆分 point ( q norm / k norm ; GemmaRMSNorm math == rms(x)·(1 + w) , the del"
         }
       ]
     },
     {
-      "id": "glm-5.2",
-      "name": "GLM-5.2",
-      "family": "GLM",
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "family": "Kimi",
       "items": [
         {
           "kind": "issue",
-          "number": 25189,
-          "title": "[Bug]: A5单机混部GLM5.2拉起失败",
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/25189",
-          "author": "ij4ust",
+          "number": 27288,
+          "title": "[Bug]: A5 MegaMoE routes DP padding during Kimi K3 prefill, causing very high TTFT with enable_fused_mc2=2",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27288",
+          "author": "Esir98",
+          "labels": [],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-20T08:42:03Z",
+          "updatedAt": "2026-12-20T08:42:03Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Bug] A5 MegaMoE routes DP padding during Kimi K3 预填充, causing very high TTFT with enable_fused_mc2=2",
+          "excerptZh": ""
+        },
+        {
+          "kind": "pr",
+          "number": 21903,
+          "title": "[Refactor][MRV2] Reuse unified KV cache allocation for Kimi K3 and K3.1Pro",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21903",
+          "author": "yxk-fdu",
           "labels": [
-            "bug",
-            "glm5",
-            "llm-model"
+            "module:tests",
+            "ready-precise",
+            "ci-run"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-12-08T13:37:36Z",
-          "updatedAt": "2026-12-19T18:19:41Z",
+          "createdAt": "2026-11-15T03:05:21Z",
+          "updatedAt": "2026-12-20T03:55:37Z",
           "closedAt": null,
           "mergedAt": null,
-          "comments": 2,
-          "excerpt": "",
+          "comments": 0,
+          "excerpt": "- Unified allocation — Kimi K3 and K3.1 Pro now use the unified MRV2 KV cache allocator. - MLA backend split — FIA and FlashMLA still share AscendMLABackend in this PR. Follow-up 23913 splits them into separate backends. - Component layout",
           "modelIds": [
-            "glm-5.2",
-            "glm-5"
+            "kimi-k3"
           ],
           "action": "updated",
-          "score": 6,
-          "titleZh": "[Bug]: A5单机混部GLM5.2拉起失败",
-          "excerptZh": ""
+          "score": 3,
+          "titleZh": "[Refactor][MRV2] 为 Kimi K3 和 K3.1Pro 复用统一的 KV 缓存分配",
+          "excerptZh": "Unified allocation — Kimi K3 and K3.1 Pro now use the unified MRV2 KV 缓存 allocator. - MLA backend 拆分 — FIA and FlashMLA still share AscendMLABackend in this PR. Follow-up 23913 splits them into separate backends. - Component layout"
         }
       ]
     },
@@ -133,28 +98,464 @@
       "items": [
         {
           "kind": "issue",
-          "number": 23201,
-          "title": "[Bug] draft_model speculative decoding crashes at engine init: 'function' object has no attribute 'update_draft_model_metadata'",
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/23201",
-          "author": "waterxyj",
+          "number": 27282,
+          "title": "[Bug]: AscendSharedExperts._select_mlp_path() routes ModelSlim W4A8 shared-expert linears to A8_INT_FUSED, bypassing AscendW4A8DynamicLinearMethod",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27282",
+          "author": "bupt-lxc",
+          "labels": [
+            "bug"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-20T07:31:54Z",
+          "updatedAt": "2026-12-20T08:34:48Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "",
+          "modelIds": [],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Bug] AscendSharedExperts._select_mlp_path() routes ModelSlim W4A8 共享-expert linears to A8_INT_FUSED, bypassing AscendW4A8DynamicLinearMethod",
+          "excerptZh": ""
+        },
+        {
+          "kind": "issue",
+          "number": 27285,
+          "title": "[Bug]: 池化场景开启 AscendStoreConnector enable_lookup 后，D 侧池命中请求后触发 `Missing Core save block table` 断言，EngineCore 崩溃并拖垮整个 PD 服务",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27285",
+          "author": "suntongjiang",
+          "labels": [
+            "bug"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-20T08:16:24Z",
+          "updatedAt": "2026-12-20T08:16:24Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "",
+          "modelIds": [],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Bug] 池化场景开启 AscendStoreConnector enable_lookup 后，D 侧池命中请求后触发 `Missing Core save 块表` 断言，EngineCore 崩溃并拖垮整个 PD 服务",
+          "excerptZh": ""
+        },
+        {
+          "kind": "issue",
+          "number": 27278,
+          "title": "[RFC]: Support Extensible KV Cache on Ascend NPU",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27278",
+          "author": "Angazenn",
+          "labels": [
+            "RFC"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-20T07:09:51Z",
+          "updatedAt": "2026-12-20T07:50:29Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Motivation. In vLLM ( v0.34+ ), Extensible KV Cache replaces pre-warmup heuristic KV cache sizing ( gpu memory utilization=0.90/0.92 ) with post-warmup, measured sizing backed by low-level GPU Virtual Memory Management (VMM): 1. During init",
+          "modelIds": [],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[RFC] 支持 Extensible KV 缓存 on Ascend NPU",
+          "excerptZh": "Motivation. In vLLM ( v0.34+ ), Extensible KV 缓存 replaces pre-warmup heuristic KV 缓存 sizing ( gpu 显存 utilization=0.90/0.92 ) with post-warmup, measured sizing backed by low-level GPU Virtual 显存 Management (VMM): 1. During init"
+        },
+        {
+          "kind": "issue",
+          "number": 27280,
+          "title": "[Bug]: swap_blocks_impl uses <= instead of < for block index bounds checks, allowing out-of-bounds memory reads and writes",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27280",
+          "author": "bupt-lxc",
+          "labels": [
+            "bug"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-20T07:26:30Z",
+          "updatedAt": "2026-12-20T07:26:30Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "",
+          "modelIds": [],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Bug] swap_blocks_impl uses <= instead of < for block index bounds checks, allowing out-of-bounds 显存 reads and writes",
+          "excerptZh": ""
+        },
+        {
+          "kind": "issue",
+          "number": 27274,
+          "title": "[Bug]: Batch-invariant Triton addmm propagates NaN and Inf from input when beta is 0",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27274",
+          "author": "bupt-lxc",
+          "labels": [
+            "bug"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-20T07:06:41Z",
+          "updatedAt": "2026-12-20T07:06:41Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "",
+          "modelIds": [],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Bug] Batch-invariant Triton addmm propagates NaN and Inf from input when beta is 0",
+          "excerptZh": ""
+        },
+        {
+          "kind": "issue",
+          "number": 27272,
+          "title": "[Bug]: Batch-invariant Triton matmul drops broadcast batches and bmm skips batch-size and empty-batch validation",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27272",
+          "author": "bupt-lxc",
+          "labels": [
+            "bug"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-20T07:04:59Z",
+          "updatedAt": "2026-12-20T07:05:42Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "",
+          "modelIds": [],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Bug] Batch-invariant Triton matmul drops broadcast batches and bmm skips batch-size and empty-batch validation",
+          "excerptZh": ""
+        },
+        {
+          "kind": "issue",
+          "number": 27270,
+          "title": "[Bug]: Standard (non-block) Entropy Verify accepts draft tokens with zero target probability when threshold * u underflows to zero",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27270",
+          "author": "bupt-lxc",
+          "labels": [
+            "bug"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-20T07:02:47Z",
+          "updatedAt": "2026-12-20T07:02:47Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "",
+          "modelIds": [],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Bug] Standard (non-block) Entropy Verify accepts draft tokens with zero target probability when threshold * u underflows to zero",
+          "excerptZh": ""
+        },
+        {
+          "kind": "issue",
+          "number": 27268,
+          "title": "[Bug]: MRv2 EPLB with redundant experts silently drops or double-executes routed experts on Ascend A2/A6/310P AllGather paths",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27268",
+          "author": "bupt-lxc",
           "labels": [
             "bug",
-            "stale",
-            "resolved"
+            "310p",
+            "advanced-features",
+            "eplb"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-20T06:57:23Z",
+          "updatedAt": "2026-12-20T06:57:41Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "",
+          "modelIds": [],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Bug] MRv2 EPLB with redundant experts silently drops or double-executes routed experts on Ascend A2/A6/310P AllGather paths",
+          "excerptZh": ""
+        }
+      ]
+    },
+    {
+      "id": "qwen3",
+      "name": "Qwen3",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 27284,
+          "title": "[Performance] [MRV2] Qwen3 on 910B4 | Matching top-5 ranks but different seeded outputs vs MRV1",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27284",
+          "author": "TreamTik",
+          "labels": [],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-20T08:12:45Z",
+          "updatedAt": "2026-12-20T08:25:01Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "关联 14206、 18599。主干已通过 22307 移除 MRV1，以下使用同一张 910B4，分别跑旧版 MRV1 和当前主干 MRV2。这里比较的是两个版本，未应用 18599 分支的改动。 想确认 14206 的验收口径。 跨版本时，是否仍要求非贪心采样在相同 seed 下逐 token 复现 MRV1？如果需要兼容旧随机数流，社区希望在 MRV2 中提供怎样的兼容方式？ 补测发现，在 0.30.0 同版本内切换 Runner 也能复现采样差异。三个配置各自重复生成",
+          "modelIds": [
+            "qwen3"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Performance][MRV2] Qwen3 on 910B4 | Matching top-5 ranks but different seeded outputs vs MRV1",
+          "excerptZh": "关联 14206、 18599。主干已通过 22307 移除 MRV1，以下使用同一张 910B4，分别跑旧版 MRV1 和当前主干 MRV2。这里比较的是两个版本，未应用 18599 分支的改动。 想确认 14206 的验收口径。 跨版本时，是否仍要求非贪心采样在相同 seed 下逐 token 复现 MRV1？如果需要兼容旧随机数流，社区希望在 MRV2 中提供怎样的兼容方式？ 补测发现，在 0.30.0 同版本内切换 Runner 也能复现采样差异。三个配置各自重复生成"
+        },
+        {
+          "kind": "pr",
+          "number": 25997,
+          "title": "[BugFix][Test] Reject vLLM benchmark results with failed requests",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25997",
+          "author": "shiftw041",
+          "labels": [
+            "module:tools",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-14T05:27:20Z",
+          "updatedAt": "2026-12-20T09:26:05Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "The Qwen3 performance test uses run vllm bench case to compare output throughput against a baseline. A successful vllm bench serve process can still report failed requests in its result JSON. For example, a synthetic run with 499 completion",
+          "modelIds": [
+            "qwen3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][Test] Reject vLLM benchmark results with failed requests",
+          "excerptZh": "The Qwen3 performance test uses run vllm bench case to compare output 吞吐 against a baseline. A successful vllm bench serve process can still report failed requests in its result JSON. For example, a synthetic run with 499 completion"
+        },
+        {
+          "kind": "pr",
+          "number": 26985,
+          "title": "[Performance][Vision] Optimize Qwen3 ViT with shared RoPE tables and optional native D72 attention",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26985",
+          "author": "Wind-177",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "merge-conflicts"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-18T06:52:39Z",
+          "updatedAt": "2026-12-20T06:23:33Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "This PR combines two Qwen3 vision encoder optimizations for image prefill. It incorporates the D72 changes from 26989. Both paths keep the existing attention scale and leave language-model decode unchanged. Optimization Default What changes",
+          "modelIds": [
+            "qwen3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][Vision] 优化 Qwen3 ViT with 共享 RoPE tables and optional native D72 注意力",
+          "excerptZh": "This PR combines two Qwen3 vision encoder 优化 for image 预填充. It incorporates the D72 changes from 26989. Both paths keep the existing 注意力 scale and leave language-model 解码 unchanged. 优化 Default What changes"
+        },
+        {
+          "kind": "pr",
+          "number": 22520,
+          "title": "[Feature][Specdecode] Support XPress speculative decoding on Ascend",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22520",
+          "author": "shenyunyang",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "ready-precise",
+            "ci-run",
+            "ai-review"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-19T14:55:34Z",
+          "updatedAt": "2026-12-20T06:08:08Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Adds XPress speculative decoding to the Ascend V2 worker for the Qwen3XPressModel and DFlashQwen3XPressModel draft architectures. - Reuses upstream XPress loading, draft execution and greedy Jacobi refinement. On Ascend, the model flattens",
+          "modelIds": [
+            "qwen3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][Specdecode] 在昇腾上支持 XPress 投机性解码",
+          "excerptZh": "Adds XPress 投机解码 to the Ascend V2 worker for the Qwen3XPressModel and DFlashQwen3XPressModel draft architectures. - Reuses upstream XPress 加载, draft execution and greedy Jacobi refinement. On Ascend, the model flattens"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.6",
+      "name": "Qwen3.6",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 27275,
+          "title": "[RFC]: Extend MoE expert weight offload to BF16 on a single Ascend 910B (A2)",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27275",
+          "author": "DiWeQi",
+          "labels": [],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-20T07:07:47Z",
+          "updatedAt": "2026-12-20T07:07:47Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Motivation. Would the community be open to extending 21476 and 18604 to unquantized BF16 on a single 910B , starting with Qwen3.6-35B-A3B on a 64 GiB 910B2? I propose keeping routed expert weights in pinned CPU memory and running all expert",
+          "modelIds": [
+            "qwen3.6"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[RFC] Extend MoE expert 权重 卸载 to BF16 on a single Ascend 910B (A2)",
+          "excerptZh": "Motivation. Would the community be open to extending 21476 and 18604 to unquantized BF16 on a single 910B , starting with Qwen3.6-35B-A3B on a 64 GiB 910B2? I propose keeping routed expert 权重 in pinned CPU 显存 and running all expert"
+        }
+      ]
+    },
+    {
+      "id": "glm-5",
+      "name": "GLM-5",
+      "family": "GLM",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 26920,
+          "title": "[Bug]: GLM-5.3-Flash-w8a8-1013 + RP4(P/D 分离) memcache池化场景D节点启动挂死",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/26920",
+          "author": "suntongjiang",
+          "labels": [
+            "bug",
+            "glm5",
+            "llm-model"
           ],
           "state": "closed",
           "draft": false,
-          "createdAt": "2026-11-25T07:15:16Z",
-          "updatedAt": "2026-12-19T17:57:08Z",
-          "closedAt": "2026-12-19T17:57:08Z",
+          "createdAt": "2026-12-18T01:57:40Z",
+          "updatedAt": "2026-12-20T07:04:38Z",
+          "closedAt": "2026-12-20T07:04:38Z",
           "mergedAt": null,
-          "comments": 4,
+          "comments": 1,
           "excerpt": "",
-          "modelIds": [],
+          "modelIds": [
+            "glm-5"
+          ],
           "action": "closed",
-          "score": 5,
-          "titleZh": "[Bug] draft_model 投机解码 crashes at engine init: 'function' object has no attribute 'update_draft_model_metadata'",
+          "score": 6,
+          "titleZh": "[Bug] GLM-5.3-Flash-w8a8-1013 + RP4(P/D 分离) memcache池化场景D节点启动挂死",
           "excerptZh": ""
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8",
+      "name": "Qwen3.8",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 26888,
+          "title": "[BugFix][Recipe] Scope Qwen3.8-27B Python presets by checkpoint",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26888",
+          "author": "Li-Jicheng",
+          "labels": [
+            "ci/build",
+            "recipe"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-18T00:55:40Z",
+          "updatedAt": "2026-12-20T07:35:29Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Refs 26854. On Qwen3.8-27B, the Python frontend preset matches checkpoints that already require Python. For those checkpoints, choosing it generates the same command as Baseline. This change limits the preset to BF16 on all five Ascend prof",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][Recipe] Scope Qwen3.8-27B Python presets by 检查点",
+          "excerptZh": "Refs 26854. On Qwen3.8-27B, the Python frontend preset matches 检查点 that already require Python. For those 检查点, choosing it generates the same command as Baseline. This change limits the preset to BF16 on all five Ascend prof"
+        },
+        {
+          "kind": "pr",
+          "number": 26904,
+          "title": "[Doc][Recipe] State the Ascend scope of the Qwen3.8-Flash-Next page",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26904",
+          "author": "Li-Jicheng",
+          "labels": [
+            "ci/build",
+            "recipe"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-18T01:34:44Z",
+          "updatedAt": "2026-12-20T07:35:47Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Fixes 26855. The shared recipe builder lists controls and checkpoints beyond the deployments described in the Ascend guide. This change explains how to reproduce the documented presets without changing the builder or any launch arguments. T",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Doc][Recipe] State the Ascend scope of the Qwen3.8-Flash-Next page",
+          "excerptZh": "Fixes 26855. The 共享 recipe builder lists controls and 检查点 beyond the deployments described in the Ascend guide. This change explains how to reproduce the documented presets without changing the builder or any launch arguments. T"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5",
+      "name": "Qwen3.5",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 27214,
+          "title": "[Performance][Qwen3.5] Accelerate TP8 C8 prefill and sequence-parallel MoE routing on Ascend 950",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27214",
+          "author": "kitaikuyo421esfj-hub",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-19T12:25:41Z",
+          "updatedAt": "2026-12-20T06:21:51Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Qwen3.5-397B on TP8 has four query heads and one KV head per rank. With 20,480-token prefill chunks, repeated per-token rotary lookup and full-sequence expert selection add substantial work on every rank. - Tile gated QKV splitting, RMSNorm",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][Qwen3.5] Accelerate TP8 C8 预填充 and 序列-parallel MoE 路由 on Ascend 950",
+          "excerptZh": "Qwen3.5-397B on TP8 has four query heads and one KV head per rank. With 20,480-token 预填充 chunks, repeated per-token rotary lookup and full-序列 expert selection 新增 substantial work on every rank. - Tile gated QKV splitting, RMSNorm"
         }
       ]
     },
@@ -165,62 +566,28 @@
       "items": [
         {
           "kind": "pr",
-          "number": 23405,
-          "title": "[Performance][Model] Run DeepSeek-V4.1 decoder replay layers in ACL graphs and trim them in PIECEWISE graphs",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/23405",
-          "author": "xiaohaifeng1999",
+          "number": 25455,
+          "title": "[BugFix][EPLB] Fix DeepSeek V4.1 DSpark draft registration, expert loading and rebalancing",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25455",
+          "author": "hualimin",
           "labels": [
             "module:tests"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-11-26T09:41:11Z",
-          "updatedAt": "2026-12-19T16:53:23Z",
+          "createdAt": "2026-12-10T03:45:57Z",
+          "updatedAt": "2026-12-20T04:00:49Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "Ports vLLM's DeepSeek-V4.1 decoder replay graph work (vllm-project/vllm 59532) to Ascend: run the decoder replay layers in graphs of their own, and trim the replay batch inside PIECEWISE graphs. DeepSeek-V4.1's tail layers only read each re",
+          "excerpt": "DeepSeek V4.1 Flash with DSpark and dynamic EPLB can skip draft registration, miss local replicas when loading weights, or fail at the first rebalance because the target has 384 logical experts and the draft has 128 ( 21608). - Count local ",
           "modelIds": [
             "ds-v4.1"
           ],
           "action": "updated",
           "score": 3,
-          "titleZh": "[Performance][模型] 在 ACL 图中运行 DeepSeek-V4.1 解码器重放层，并在分段图中对其进行修剪",
-          "excerptZh": "Ports vLLM's DeepSeek-V4.1 decoder replay graph work (vllm-project/vllm 59532) to Ascend: run the decoder replay layers in graphs of their own, and trim the replay batch inside PIECEWISE graphs. DeepSeek-V4.1's tail layers only read each re"
-        }
-      ]
-    },
-    {
-      "id": "qwen3",
-      "name": "Qwen3",
-      "family": "Qwen",
-      "items": [
-        {
-          "kind": "pr",
-          "number": 23718,
-          "title": "[BugFix][SpecDecode] Reuse vocab-parallel TopK in AscendLogitsProcessor for DFlash2",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/23718",
-          "author": "Liuchenbing-2026",
-          "labels": [
-            "module:tests",
-            "module:ops",
-            "ci-run"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-11-28T16:25:34Z",
-          "updatedAt": "2026-12-19T16:08:54Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "Refs 21719. DFlash2Qwen3ForCausalLM.compute candidates() previously duplicated candidate selection and distributed TopK gathering logic on Ascend, and only masked num org vocab padding - when sharing a larger target model LM head whose voca",
-          "modelIds": [
-            "qwen3"
-          ],
-          "action": "updated",
-          "score": 3,
-          "titleZh": "[BugFix][SpecDecode] 在 AscendLogitsProcessor 中为 DFlash2 重用词汇并行 TopK",
-          "excerptZh": "Refs 21719. DFlash2Qwen3ForCausalLM.compute candidates() previously duplicated candidate selection and distributed TopK gathering logic on Ascend, and only masked num org vocab padding - when sharing a larger target model LM head whose voca"
+          "titleZh": "[BugFix][EPLB] 修复 DeepSeek V4.1 DSpark draft registration, expert 加载 and rebalancing",
+          "excerptZh": "DeepSeek V4.1 Flash with DSpark and dynamic EPLB can skip draft registration, miss local replicas when 加载 权重, or fail at the first rebalance because the target has 384 logical experts and the draft has 128 ( 21608). - Count local"
         }
       ]
     }
