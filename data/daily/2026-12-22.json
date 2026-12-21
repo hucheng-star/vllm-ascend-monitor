@@ -1,0 +1,353 @@
+{
+  "day": "2026-12-22",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "family": "Kimi",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 23685,
+          "title": "[Bug]: KimiK3 / KimiLinear — NaN in hidden states when chunked prefill spans multiple chunks: uninitialized block_residual in the attn_res path",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/23685",
+          "author": "terrygl",
+          "labels": [
+            "bug",
+            "triaged",
+            "stale",
+            "llm-model",
+            "wait-feedback",
+            "kimi-k3"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-28T09:29:57Z",
+          "updatedAt": "2026-12-21T21:53:02Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 4,
+          "excerpt": "",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 6,
+          "titleZh": "[Bug] KimiK3 / KimiLinear — NaN in hidden states when chunked 预填充 spans multiple chunks: uninitialized block_residual in the attn_res path",
+          "excerptZh": ""
+        }
+      ]
+    },
+    {
+      "id": "qwen3-vl",
+      "name": "Qwen3-VL",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 27424,
+          "title": "[Bug]: EPLB with redundant experts corrupts all outputs on Qwen3-VL-30B-A3B (A3, native runner)",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27424",
+          "author": "SijieFu",
+          "labels": [
+            "advanced-features",
+            "eplb"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-21T06:37:44Z",
+          "updatedAt": "2026-12-21T16:07:15Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "[Bug]: EPLB with redundant experts corrupts all outputs on Qwen3-VL-30B-A3B (A3, native runner)",
+          "modelIds": [
+            "qwen3-vl"
+          ],
+          "action": "updated",
+          "score": 5,
+          "titleZh": "[Bug] EPLB with redundant experts corrupts all outputs on Qwen3-VL-30B-A3B (A3, native runner)",
+          "excerptZh": "[Bug] EPLB with redundant experts corrupts all outputs on Qwen3-VL-30B-A3B (A3, native runner)"
+        },
+        {
+          "kind": "pr",
+          "number": 27549,
+          "title": "[BugFix][MoE] Fill EPLB redundant expert slots for fused checkpoints",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27549",
+          "author": "SijieFu",
+          "labels": [
+            "module:ops"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-21T13:02:16Z",
+          "updatedAt": "2026-12-21T16:12:50Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "EPLB-enabled serving corrupts every completion (token soup from the first token) for models whose checkpoints store MoE experts as fused tensors — e.g. Qwen3-VL-30B-A3B-Instruct , at any EP size and before any expert rearrangement commits. ",
+          "modelIds": [
+            "qwen3-vl"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][MoE] Fill EPLB redundant expert slots for 融合 检查点",
+          "excerptZh": "EPLB-启用 服务 corrupts every completion (token soup from the first token) for models whose 检查点 store MoE experts as 融合 tensors — e.g. Qwen3-VL-30B-A3B-Instruct , at any EP size and before any expert rearrangement commits."
+        }
+      ]
+    },
+    {
+      "id": "ds-v4.1",
+      "name": "DeepSeek V4.1",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 27408,
+          "title": "[Performance][DeepSeek-V4.1] Bound paged MQA row specializations and warm them before serving",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27408",
+          "author": "dragondream-chen",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "ready-precise"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-21T06:17:52Z",
+          "updatedAt": "2026-12-21T17:35:04Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "One hour of chunked prefill produced 5,610 new paged mqa rows kernel binaries. Retaining the cache still leaves new chunk shapes exposed to first-use compilation. This operator serves the DeepSeek V4.1 paged MQA indexer in models/deepseek v",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][DeepSeek-V4.1] Bound paged MQA row specializations and warm them before 服务",
+          "excerptZh": "One hour of chunked 预填充 produced 5,610 new paged mqa rows 内核 binaries. Retaining the 缓存 still leaves new chunk shapes exposed to first-use compilation. This operator serves the DeepSeek V4.1 paged MQA 索引器 in models/deepseek v"
+        },
+        {
+          "kind": "pr",
+          "number": 15076,
+          "title": "[Feature][LoRA] Support DeepSeek-V4.1 attention and W4A8 MoE LoRA on Ascend",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/15076",
+          "author": "Liuchenbing-2026",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:quantization",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-08-27T05:56:27Z",
+          "updatedAt": "2026-12-21T16:59:56Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Adds end-to-end Ascend NPU support for DeepSeek-V4.1 language-model LoRA (DSA attention, float32 GateLinear router, shared experts, and unquantized / W8A8 dynamic / per-channel W4A8 routed MoE) while preserving FULL DECODE ONLY ACLGraph cap",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][LoRA] 支持 DeepSeek-V4.1 注意力 and W4A8 MoE LoRA on Ascend",
+          "excerptZh": "Adds end-to-end Ascend NPU 支持 for DeepSeek-V4.1 language-model LoRA (DSA 注意力, float32 GateLinear router, 共享 experts, and unquantized / W8A8 dynamic / per-channel W4A8 routed MoE) while preserving FULL 解码 ONLY ACLGraph cap"
+        },
+        {
+          "kind": "issue",
+          "number": 21463,
+          "title": "[RFC]: Sharing and sharding Engram/PLE tables across instances",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/21463",
+          "author": "foraxe",
+          "labels": [],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-10T10:13:32Z",
+          "updatedAt": "2026-12-21T16:24:52Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 1,
+          "excerpt": "Related vLLM RFC: Motivation DeepSeek V4.1 Engram tables / PLE tables can consume substantial host memory. Host offloading reduces HBM usage, but independently launched model instances may still load separate copies of the same immutable ta",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[RFC] Sharing and sharding Engram/PLE tables across instances",
+          "excerptZh": "Related vLLM RFC: Motivation DeepSeek V4.1 Engram tables / PLE tables can consume substantial host 显存. Host offloading reduces HBM usage, but independently launched model instances may still load separate 拷贝 of the same immutable ta"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4",
+      "name": "DeepSeek V4",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 25751,
+          "title": "[Feature][Breakable ACLGraph][2/N] Migrate DeepSeek V4 and V4.1 away from torch.compile",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25751",
+          "author": "shuomaster",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-12T03:23:33Z",
+          "updatedAt": "2026-12-21T17:03:17Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Remove the Ascend import-time default that sets VLLM USE BREAKABLE CUDAGRAPH=0 , along with its startup log. This lets the pinned upstream vLLM choose Breakable ACLGraph for eligible architectures when the environment variable is unset, inc",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][可中断 ACLGraph][2/N] 将 DeepSeek V4 和 V4.1 从 torch.compile 迁移出去",
+          "excerptZh": "移除 the Ascend import-time default that sets VLLM USE BREAKABLE CUDAGRAPH=0 , along with its startup log. This lets the pinned upstream vLLM choose Breakable ACLGraph for eligible architectures when the environment variable is unset, inc"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8",
+      "name": "Qwen3.8",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 27370,
+          "title": "[Feature][HiSparse] Support unequal TP for Qwen3.8-Flash-Next Pull and layerwise Push",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27370",
+          "author": "Esir98",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-21T03:08:06Z",
+          "updatedAt": "2026-12-21T16:53:55Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Enable TP4→TP2 and TP2→TP4 for Qwen3.8-Flash-Next HiSparse with Mooncake MemFabric Pull and layerwise Push. Both TP sizes place one KV head on each rank. TP4 replicates each head across two ranks. - Pull now accepts unequal TP sizes with an",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][HiSparse] 支持 unequal TP for Qwen3.8-Flash-Next Pull and layerwise Push",
+          "excerptZh": "启用 TP4→TP2 and TP2→TP4 for Qwen3.8-Flash-Next HiSparse with Mooncake MemFabric Pull and layerwise Push. Both TP sizes place one KV head on each rank. TP4 replicates each head across two ranks. - Pull now accepts unequal TP sizes with an"
+        },
+        {
+          "kind": "issue",
+          "number": 23931,
+          "title": "[RFC]: Hardware-Tile-Aligned Draft-Tree Speculative Decoding for Hybrid GDN + Full-Attention Models on Ascend",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/23931",
+          "author": "aeytkn",
+          "labels": [],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-30T12:12:41Z",
+          "updatedAt": "2026-12-21T16:11:34Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 1,
+          "excerpt": "Motivation. Built-in Multi-Token Prediction (MTP, e.g., K = 5 ) on hybrid Gated DeltaNet (GDN) + Full-Attention models such as Qwen3.8-27B (48 GDN layers + 16 Full-Attention layers + 1-layer MTP head) currently verifies a single linear spec",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[RFC] Hardware-Tile-Aligned Draft-Tree 投机解码 for Hybrid GDN + Full-注意力 Models on Ascend",
+          "excerptZh": "Motivation. Built-in Multi-Token Prediction (MTP, e.g., K = 5 ) on hybrid Gated DeltaNet (GDN) + Full-注意力 models such as Qwen3.8-27B (48 GDN layers + 16 Full-注意力 layers + 1-layer MTP head) currently verifies a single linear spec"
+        }
+      ]
+    },
+    {
+      "id": "qwen3",
+      "name": "Qwen3",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 22520,
+          "title": "[Feature][Specdecode] Support XPress speculative decoding on Ascend",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22520",
+          "author": "shenyunyang",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "ready-precise",
+            "ci-run",
+            "ai-review"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-19T14:55:34Z",
+          "updatedAt": "2026-12-21T16:24:59Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Adds XPress speculative decoding to the Ascend V2 worker for the Qwen3XPressModel and DFlashQwen3XPressModel draft architectures. - Reuses upstream XPress loading, draft execution and greedy Jacobi refinement. On Ascend, the model flattens",
+          "modelIds": [
+            "qwen3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][Specdecode] 在昇腾上支持 XPress 投机性解码",
+          "excerptZh": "Adds XPress 投机解码 to the Ascend V2 worker for the Qwen3XPressModel and DFlashQwen3XPressModel draft architectures. - Reuses upstream XPress 加载, draft execution and greedy Jacobi refinement. On Ascend, the model flattens"
+        }
+      ]
+    },
+    {
+      "id": "llama",
+      "name": "Llama",
+      "family": "其他",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 19678,
+          "title": "[Test] Add IQuest-Coder-V1-40B-Instruct accuracy config via hf_overrides",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/19678",
+          "author": "yanggg1133",
+          "labels": [
+            "documentation",
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-10-23T16:14:37Z",
+          "updatedAt": "2026-12-21T16:14:45Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Closes 10662. Parent task: 9079. What & Why IQuest-Coder-V1-40B-Instruct is a standard LLaMA backbone behind a custom architecture name ( IQuestCoderForCausalLM , verified against config.json + safetensors key layout: 723 keys, all standard",
+          "modelIds": [
+            "llama"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Test] 新增 IQuest-Coder-V1-40B-Instruct 精度 配置 via hf_overrides",
+          "excerptZh": "Closes 10662. Parent task: 9079. What & Why IQuest-Coder-V1-40B-Instruct is a standard LLaMA backbone behind a custom architecture name ( IQuestCoderForCausalLM , verified against 配置.json + safetensors key layout: 723 keys, all standard"
+        }
+      ]
+    }
+  ]
+}
