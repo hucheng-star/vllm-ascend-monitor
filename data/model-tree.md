@@ -1,6 +1,6 @@
 # vLLM-Ascend 模型版本树
 
-更新时间：2026-12-21T23:00:10.558Z
+更新时间：2026-12-22T23:00:10.194Z
 
 版本按日期由近到远排列。同一条说明若点名多个模型，会同时出现在这些模型下。
 
@@ -10,6 +10,12 @@
 ## DeepSeek
 
 ### DeepSeek V4 Flash
+
+#### v0.35.0rc1 · 2026.12.22（中文）
+
+##### 功能特性
+
+- 在 Model Runner V2 上增加了后缀投机解码（suffix speculative decoding），通过 --speculative-config 中的 "method": "suffix" 启用，无需额外的 draft 模型；它支持可选的自适应验证（ enableadaptiveverification ），并已在 DeepSeek-V4-Flash 上完成端到端验证。参见 投机解码 指南。 [#20854](https://github.com/vllm-project/vllm-ascend/issues/20854)
 
 #### v0.30.0.post2 · 2026.12.08（中文）
 
@@ -109,6 +115,22 @@
 - A3和Ascend 950产品上的DeepSeek V4 Pro在P/D分离和共置部署中均可能显示持续增加的内存使用，最终导致OOM或服务不稳定。 [#12345](https://github.com/vllm-project/vllm-ascend/issues/12345)
 
 ### DeepSeek V4.1
+
+#### v0.35.0rc1 · 2026.12.22（中文）
+
+这是 vLLM Ascend v0.35.0 的首个候选发布版本，与上游 vLLM v0.35.0 对齐。经验证的软件栈升级至 PyTorch 2.13.0 / torchnpu 2.13.0.post1+dev20261216 和 CANN 9.3.020261203200000。本次发布围绕 Ascend 950DT系列产品，以模型为核心： DeepSeek-V4.1-Flash 获得了最大规模的推理优化，新增支持模型 Hy4-Flash 和 Qwen4-35B-A3B ， Qwen3.8-Flash-Next 和 MiniMax-M3.1-Flash 则新增了 KV 缓存和稀疏注意力能力。请按照 官方文档 开始使用。
+
+##### 亮点
+
+- DeepSeek-V4.1-Flash： 提升了昇腾 950DT 的服务吞吐量和长上下文服务能力（请参阅 DeepSeek-V4.1-Flash 指南 ）：新增昇腾 950 上的原生 FlashMLA 注意力，可通过 --attention-backend FLASHMLAMEGAATTNDSV41 选择，并使用打包的 SWA 与 C1/C2 KV 缓存以加快预填充；扩展了 Engram 支持，在昇腾 950 上支持跨 DP 的 HBM Engram 表（ engramconfig.embeddingacrossdp ）、 engramconfig 中的 MemFabric 卸载池（ embeddedpool 或 standalonepool ）、共享主机表的静态多所有者放置，以及在昇腾 950 上为 MXFP8 表自动使用 DeepEP 共享主机存储；扩展了昇腾 950 上的 MRV2 P/D 生产者，支持跨 DCP rank 分片长上下文缓存和索引缓存，并结合逐层 KV 池化、预填充上下文并行和整块交错，提升了生产者 KV 缓存容量。有关实测收益，请参阅性能。 [#24599](https://github.com/vllm-project/vllm-ascend/issues/24599) [#25405](https://github.com/vllm-project/vllm-ascend/issues/25405) [#24606](https://github.com/vllm-project/vllm-ascend/issues/24606) [#23117](https://github.com/vllm-project/vllm-ascend/issues/23117) [#21246](https://github.com/vllm-project/vllm-ascend/issues/21246) [#26025](https://github.com/vllm-project/vllm-ascend/issues/26025) [#25265](https://github.com/vllm-project/vllm-ascend/issues/25265)
+
+##### 性能
+
+- DeepSeek-V4.1-Flash：
+
+##### 文档
+
+- 新增了适用于 A2、A3 和 950DT 的 DeepSeek-V4.1-Flash 部署与调优指南，包括 DSpark 自适应校验和 draft ACL Graph、A3 的 Docker 挂载与 Memcache 容量配置、A2 的 weightnzmode 与启动器参数、移除 A2 的 enablefusedmc2 覆盖项、950DT 的 1P1D 与 Memcache 配置，以及修正后的代理示例。 [#24178](https://github.com/vllm-project/vllm-ascend/issues/24178) [#25633](https://github.com/vllm-project/vllm-ascend/issues/25633) [#25450](https://github.com/vllm-project/vllm-ascend/issues/25450) [#26035](https://github.com/vllm-project/vllm-ascend/issues/26035) [#26037](https://github.com/vllm-project/vllm-ascend/issues/26037) [#26050](https://github.com/vllm-project/vllm-ascend/issues/26050) [#26341](https://github.com/vllm-project/vllm-ascend/issues/26341) [#26372](https://github.com/vllm-project/vllm-ascend/issues/26372)
 
 #### v0.30.0.post2 · 2026.12.08（中文）
 
@@ -211,6 +233,12 @@
 - 新增 DeepSeek V4.1 Flash A3 PD 部署指南，并记录了 DSV4-Flash/Pro 和 GLM-5.2 的 W4A4C8 量化方案。 [#17099](https://github.com/vllm-project/vllm-ascend/issues/17099) [#17226](https://github.com/vllm-project/vllm-ascend/issues/17226)
 
 ### DeepSeek V4
+
+#### v0.35.0rc1 · 2026.12.22（中文）
+
+##### 稳定性与错误修复
+
+- 修复了 DeepSeek V4 LoRA 适配器在压缩器 wkv / wgate 和分组 woa 投影中被静默忽略的问题，以及 --max-lora-rank 为 128 或更高时 LoRA 预填充图捕获失败的问题。 [#22505](https://github.com/vllm-project/vllm-ascend/issues/22505)
 
 #### v0.30.0.post2 · 2026.12.08（中文）
 
@@ -726,6 +754,32 @@
 
 ### Qwen3.8
 
+#### v0.35.0rc1 · 2026.12.22（中文）
+
+这是 vLLM Ascend v0.35.0 的首个候选发布版本，与上游 vLLM v0.35.0 对齐。经验证的软件栈升级至 PyTorch 2.13.0 / torchnpu 2.13.0.post1+dev20261216 和 CANN 9.3.020261203200000。本次发布围绕 Ascend 950DT系列产品，以模型为核心： DeepSeek-V4.1-Flash 获得了最大规模的推理优化，新增支持模型 Hy4-Flash 和 Qwen4-35B-A3B ， Qwen3.8-Flash-Next 和 MiniMax-M3.1-Flash 则新增了 KV 缓存和稀疏注意力能力。请按照 官方文档 开始使用。
+
+##### 亮点
+
+- Qwen3.8-Flash-Next： 为 Qwen3.8-Flash-Next 扩展了长上下文 KV 缓存、上下文并行和流水线并行支持；有关新的缓存与并行配置，请参阅特性。QSA、GDN 前缀缓存和 W8A8 投机解码优化提升了长预填充与解码效率；有关测量结果，请参阅性能。 [#25441](https://github.com/vllm-project/vllm-ascend/issues/25441) [#24381](https://github.com/vllm-project/vllm-ascend/issues/24381) [#25593](https://github.com/vllm-project/vllm-ascend/issues/25593) [#24687](https://github.com/vllm-project/vllm-ascend/issues/24687) [#25316](https://github.com/vllm-project/vllm-ascend/issues/25316) [#22538](https://github.com/vllm-project/vllm-ascend/issues/22538) [#25406](https://github.com/vllm-project/vllm-ascend/issues/25406) [#25839](https://github.com/vllm-project/vllm-ascend/issues/25839)
+
+##### 功能特性
+
+- 扩展了 Qwen3.8-Flash-Next ：在 A2/A3 上支持 INT8 C8 KV cache 与分离式 P/D 传输（适用于 ModelSlim INT8 C8 检查点， --kv-cache-dtype auto ）；在昇腾 950 上支持 D256 MXFP8 KV cache（ --kv-cache-dtype mxfp8 ），用于 P/D 服务，且两个角色需配置一致的 cache 设置。无论使用 INT8 C8 还是 MXFP8，在 48 层配置上设置 --kv-cache-dtype-skip-layers 48 可将 MTP draft KV 保持为 BF16；使用 INT8 时，目标 QSA 层及其压缩 indexer 以 INT8 运行。昇腾 950 还支持 MXFP4 QSA KV cache，在 P 和 D 角色上均设置 --kv-cache-dtype mxfp4 ，适用于包含每个启用层的已校准 fav.scale 的兼容 ModelSlim 检查点。 [#25441](https://github.com/vllm-project/vllm-ascend/issues/25441) [#24381](https://github.com/vllm-project/vllm-ascend/issues/24381) [#25593](https://github.com/vllm-project/vllm-ascend/issues/25593)
+- 扩展了 Qwen3.8-Flash-Next ：面向长上下文 prefill 的 PCP cache 分片，prefill worker 可通过匹配 prefill 与 decode 的上下文并行大小，将未量化的 QSA cache 分片到各 PCP rank 上。逐层 KV cache 池化现已支持大于 1 的流水线并行度；首次启用 PP 逐层池化时请从空池开始，因为 PP 命名空间会使旧版 PP 逐层部署的条目失效。 [#24687](https://github.com/vllm-project/vllm-ascend/issues/24687) [#25316](https://github.com/vllm-project/vllm-ascend/issues/25316)
+- 在昇腾 Model Runner V2 上为 Qwen/Qwen3.8-27B 目标模型增加了 DSpine 投机解码，需搭配对应的 DSpineDraftModel 检查点（例如 tencent/Qwen3.8-27B-DSpine-b16 ），使用现有的 DFlash 服务路径（ --speculative-config 中的 "method": "dflash" ）。将 numspeculativetokens 设为检查点 block size 减一；支持 Tencent 和 Speculators 检查点布局以及自适应验证。精确的转移打分要求使用未量化的 LM head 以及 ND 格式的未量化 refinement projection；关于 draft 采样与并行度限制，请参见 投机解码 指南。 [#21738](https://github.com/vllm-project/vllm-ascend/issues/21738)
+
+##### 性能
+
+- Qwen3.8-Flash-Next： 在 A2 和 A3 上，对于 512 行或更多的批次，长预填充 HyperConnections 快 1.117 倍到 1.131 倍（平均输出吞吐量提升 1.26%）；GDN 的前缀缓存写时复制仅访问所属缓存组（在 50% PMU128 命中率下提前 25.8% 到 33.4%）；在四块 Atlas A5 NPU 上，以每步三个草稿 token 的推测解码进行 W8A8 服务，在 GSM8K 上实现了 13.7% 到 31.5% 的输出吞吐量提升。参见 Qwen3.8-Flash-Next 指南 。 [#22538](https://github.com/vllm-project/vllm-ascend/issues/22538) [#25406](https://github.com/vllm-project/vllm-ascend/issues/25406) [#25839](https://github.com/vllm-project/vllm-ascend/issues/25839)
+
+##### 文档
+
+- 修正了 Qwen3.8-Flash-Next 的推理字段、prefill 模式、JSON 示例与上下文长度指南，明确了 PLE host-offload 配置，并更新了 950DT 的 P/D 示例，使其使用已安装的 vLLM 版本。 [#25672](https://github.com/vllm-project/vllm-ascend/issues/25672) [#22266](https://github.com/vllm-project/vllm-ascend/issues/22266) [#24974](https://github.com/vllm-project/vllm-ascend/issues/24974) [#26516](https://github.com/vllm-project/vllm-ascend/issues/26516)
+
+##### 已知问题
+
+- 对于 Qwen4-35B-A3B 和 Qwen3.8-Flash-Next，解码侧 KV 缓存池化与禁用前缀缓存不兼容。 [#27316](https://github.com/vllm-project/vllm-ascend/issues/27316)
+
 #### v0.34.0rc1 · 2026.12.03（中文）
 
 ##### 功能特性
@@ -782,6 +836,12 @@
 - Qwen3.8-27B ：支持混合线性注意力模型中的非连续 KV cache，遵循逐层 KV cache dtype 并保持 KV cache 连续以用于 paged attention，在混合 cache page 重新分配时恢复 C8 V scales，在延迟 PP 后处理前恢复 Mamba block tables，为 GDN prefill 新增 FLA NPU 后端，并修复了 310P 在量化部署下的性能和 kernel 兼容性问题。 [#14340](https://github.com/vllm-project/vllm-ascend/issues/14340) [#17924](https://github.com/vllm-project/vllm-ascend/issues/17924) [#18003](https://github.com/vllm-project/vllm-ascend/issues/18003) [#17956](https://github.com/vllm-project/vllm-ascend/issues/17956) [#17954](https://github.com/vllm-project/vllm-ascend/issues/17954) [#17565](https://github.com/vllm-project/vllm-ascend/issues/17565) [#17534](https://github.com/vllm-project/vllm-ascend/issues/17534) [#16420](https://github.com/vllm-project/vllm-ascend/issues/16420) [#17964](https://github.com/vllm-project/vllm-ascend/issues/17964) [#17278](https://github.com/vllm-project/vllm-ascend/issues/17278)
 
 ### Qwen3.6
+
+#### v0.35.0rc1 · 2026.12.22（中文）
+
+##### 已知问题
+
+- Qwen3.6-27B W8A8C8 在 A5 上启动失败，原因是 ops-transformer 与 tiling sinking 不兼容。 [#27318](https://github.com/vllm-project/vllm-ascend/issues/27318)
 
 #### v0.30.0.post2 · 2026.12.08（中文）
 
@@ -2394,6 +2454,12 @@
 
 ### Step3
 
+#### v0.35.0rc1 · 2026.12.22（中文）
+
+##### 已知问题
+
+- Step3.7 Flash W8A8 在单个 A5 节点上挂起；原因疑似为 ops-transformer/HCCL 的 tiling 版本不匹配。 [#27319](https://github.com/vllm-project/vllm-ascend/issues/27319)
+
 #### v0.26.0rc1 · 2026.09.03（中文）
 
 ##### 功能特性
@@ -2491,6 +2557,81 @@
 ## 平台与通用
 
 ### 平台与通用
+
+#### v0.35.0rc1 · 2026.12.22（中文）
+
+##### 亮点
+
+- Qwen4-35B-A3B： 新增对 Qwen4-35B-A3B 的支持：在 A2/A3 上支持 W4A8，在 950DT 上支持 W4A8-MXFP，并提供原生对话渲染、推理与工具解析、1M token 上下文、MTP，以及共置和 P/D 部署。 [#24922](https://github.com/vllm-project/vllm-ascend/issues/24922)
+- MiniMax-M3.1-Flash： 为 MiniMax-M3.1-Flash 扩展了稀疏注意力和 KV 缓存支持；有关新配置，请参阅特性。融合 INT8 缓存量化与索引 TopK 提升了生成吞吐量并减少了每步设备时间；在 950DT 上，FP8 MegaMoe 权重以 FRACTALNZ 加载，在输出逐位一致的同时缩短了 MiniMax-M3.1-Flash 每个解码步的 kernel 时间，且 MX 量化的 MoE 调用可跳过单独的 AICPU 填充操作；Union 预填充与共享专家 SwiGLU 融合减少了其余开销。 [#24194](https://github.com/vllm-project/vllm-ascend/issues/24194) [#24090](https://github.com/vllm-project/vllm-ascend/issues/24090) [#22283](https://github.com/vllm-project/vllm-ascend/issues/22283) [#25420](https://github.com/vllm-project/vllm-ascend/issues/25420) [#25124](https://github.com/vllm-project/vllm-ascend/issues/25124) [#24990](https://github.com/vllm-project/vllm-ascend/issues/24990) [#24871](https://github.com/vllm-project/vllm-ascend/issues/24871) [#24799](https://github.com/vllm-project/vllm-ascend/issues/24799)
+- Hy4-Flash： 新增 Hy4-Flash 在 950DT 上的文本执行支持，支持 block-FP8 或 ModelSlim W4A8/W4A4 权重、BF16 KV 缓存和 Model Runner V2、使用 FULLDECODEONLY 目标 ACLGraph 的 eager 预填充以及解码用 FP8 KV、五 token 的 DFly 投机解码和拉取模式 P/D 服务；请禁用图像和视频输入，并为 ModelSlim 权重选择 --quantization ascend 。BF16、FP8 和分组 INT8 Engram 表支持 CPU 卸载，同一节点上的数据并行副本可通过 --engram-config '{"cpuoffload":true,"dpsharedmemory":true}' 共享主机表。 [#25711](https://github.com/vllm-project/vllm-ascend/issues/25711)
+- 容错： 通过 --enable-fault-tolerance 为上游容错框架新增 NPU 支持，包括 additionalconfig.npuoptimeoutseconds 、协同重试、缩容恢复以及受支持的 KV 缓存 HBM UCE 故障；当启用带冗余专家的 EPLB 时，缩容也可在 enablefusedmc2=2 下工作。 [#16145](https://github.com/vllm-project/vllm-ascend/issues/16145) [#22274](https://github.com/vllm-project/vllm-ascend/issues/22274) [#24393](https://github.com/vllm-project/vllm-ascend/issues/24393)
+
+##### 功能特性
+
+- 当模型启用 indexerdecodecp 时，支持 MiniMax-M3.1-Flash indexer 页在 TP rank 间分片，要求使用 TP2 或 TP4 并配合 --block-size 128 和 --cp-kv-cache-interleave-size 128 ；此时每个 rank 仅存储该页中属于自己的那部分。昇腾 950DT 通过现有的 indexerkvdtype=mxfp4 设置和 CANN msaindexscore API 支持 MXFP4 indexer。参见 MiniMax-M3.1-Flash 指南 。 [#24194](https://github.com/vllm-project/vllm-ascend/issues/24194) [#22283](https://github.com/vllm-project/vllm-ascend/issues/22283)
+- 为 A2/A3 上的 MiniMax-M3.1-Flash 增加了 INT8 C8 稀疏 KV 与 indexer cache 支持（在 310P 和 A5 上禁用），其中包括 P/D 传输；稀疏 KV cache 在每个物理页中打包 INT8 K、INT8 V 以及 FP32 的逐 token K scale，DSpark draft 则保持 BF16 cache。使用 C8 检查点时，在两个角色上均设置 --kv-cache-dtype int8 ；如需禁用 C8，可使用 --kv-cache-dtype bfloat16 ，对于没有 C8 V 校准的 W4A8 检查点也是如此。参见 MiniMax-M3.1-Flash 指南 。 [#24090](https://github.com/vllm-project/vllm-ascend/issues/24090)
+- 为 A2 和 A3 上的 GQA attention 增加了 INT8 KV cache（ --kv-cache-dtype int8 ），包括 P/D 分离，适用于声明 QKINT8DYNAMICVINT8 quanttype 的检查点。 [#21570](https://github.com/vllm-project/vllm-ascend/issues/21570)
+- 扩展了 KV Cache Pool 与 P/D 工具：当部署了支持会话亲和性的 memcachehybrid 客户端时，Memcache KV 池可以将某个请求的所有 block 放置在同一存储节点上（会话亲和性）； LayerwisePoolConnector 将 storetpsize 默认设为本地 TP，并按请求选择生产者布局，因此一个 TP2 decode 实例可以在同一批次中同时接收 TP2 和 TP4 的 prefill 移交；此外，在专用消费端设置 kvconnectorextraconfig.localdecodebenchmark=true 可在跳过 prompt KV 传输的情况下，以虚拟 prefill 运行 decode 基准测试。参见 KV Cache Pool 和 逐层 KV 卸载 指南。 [#22143](https://github.com/vllm-project/vllm-ascend/issues/22143) [#25343](https://github.com/vllm-project/vllm-ascend/issues/25343) [#26085](https://github.com/vllm-project/vllm-ascend/issues/26085)
+
+##### 性能
+
+- FlashMLA 预填充。 在昇腾 950DT 上，原生 FlashMLA 预填充使页描述符主机到设备事件从 268 个减少到 0 个，并在 131,072 token 工作负载、并发 64、约 90% 前缀缓存命中的情况下，将未开启性能分析的 TTFT P95 从 7.294 s 降至 5.601 s。 [#25405](https://github.com/vllm-project/vllm-ascend/issues/25405) 在预填充索引块之间复用请求和 KV 缓冲区偏移量，还将索引合并 kernel 时间从 2,051.76 µs 降至 62.72 µs（32,768 个查询行、9 个请求），并在所报告的 8 × 昇腾 950DT 长前缀运行中，于并发 512 时使整轮预填充吞吐量提升 1.68%。 [#26090](https://github.com/vllm-project/vllm-ascend/issues/26090)
+- 有界 SWA 重放。 使用 --swa-bounded-replay 时，非最终预填充块会跳过解码器层，并在 128K 输入、2K 到 32K token 预算下使预填充吞吐量提升 1.75% 到 5.25%。 [#26129](https://github.com/vllm-project/vllm-ascend/issues/26129)
+- DeepSelect 索引器。 DeepSelect 后端（ --sparse-indexer-topk-backend deepselect ）覆盖解码以及 eager、因果预填充，在批大小 64 时将 128K 解码索引 P50 从 471.87 µs 降至 143.79 µs，并在 2K 到 32K token 预算下使未命中缓存的预填充吞吐量提升 2.17% 到 9.37%。 [#24482](https://github.com/vllm-project/vllm-ascend/issues/24482) [#25663](https://github.com/vllm-project/vllm-ascend/issues/25663)
+- POD W4A4 解码。 使用可选启用的 POD W4A4 DeepGEMM MegaMoE 后端（ --kernel-config '{"moebackend":"deepgemmmegamoeopt"}' ）时，使用虚拟预填充（ localdecodebenchmark: true ）的八节点 DP64/EP64 解码基准测试，将吞吐量从每 rank 批大小 8 时的每设备 2,507.60 tok/s 提升到批大小 256 时的每设备 11,163.37 tok/s（64 台昇腾 950DT 设备合计 714,456 tok/s）。131K token 提示使用 DSpark 合成接受长度 3.25，扫描结果显示 0 个 NaN 和 0 个错误。A5 镜像现已包含对应的预构建 deepgemmpod wheel。 [#25709](https://github.com/vllm-project/vllm-ascend/issues/25709) [#26085](https://github.com/vllm-project/vllm-ascend/issues/26085) [#26146](https://github.com/vllm-project/vllm-ascend/issues/26146)
+- DSpark 草稿。 DSpark 草稿模型复用目标模型的打包 QKV 投影以及融合的 norm/RoPE/KV 写入路径，将每个草稿层的 kernel 数量从 7 个减少到 3 个。 [#25746](https://github.com/vllm-project/vllm-ascend/issues/25746)
+- 解码元数据。 FULL 解码会缓存持久化的元数据视图，而不是在每个步骤重新创建约 125 个主机侧张量视图并发出冗余的主机到设备拷贝。 [#25588](https://github.com/vllm-project/vllm-ascend/issues/25588)
+- 打包缓存槽映射。 在兼容的 KV 组之间批量化打包缓存槽映射，将每个重放步骤的启动次数从 13 次减少到 2 次，并将映射器设备时间降低 78% 到 80%（批大小 128 时从 122.6 µs 降至 26.4 µs）。经性能分析的端到端吞吐量变化小于 0.4%。 [#25662](https://github.com/vllm-project/vllm-ascend/issues/25662)
+- 融合计算路径。 在昇腾 950DT 上，通过专家并行和 deepgemmmegamoe 后端启用融合的 MegaMHC/MegaGate/MegaMoE 路径。复制的 BF16 词表投影可以使用 DeepGEMM（ --linear-backend deepgemm ）。 [#24148](https://github.com/vllm-project/vllm-ascend/issues/24148) [#24151](https://github.com/vllm-project/vllm-ascend/issues/24151) [#24480](https://github.com/vllm-project/vllm-ascend/issues/24480)
+- Qwen4-35B-A3B： QSA 运行时和元数据复用使并发 32 时的输出吞吐量提升 4.34%（并发 64 时基本持平），并且原地 Triton sigmoid 门控在 4096 行时最高快 1.83 倍；结合缓存存储的打包位置/键收集将传输/重排序/存储子链缩短 14% 到 18%；带有联合 QKV/Indexer 准备的分段缓存写入，在 16K 输入/并发 110 时使 P/D 输出吞吐量提升 3.30%，在 128K 输入/并发 128 时提升 9.02%，同时 TTFT 分别下降 33.14% 和 5.05%。参见 Qwen4-35B-A3B 指南 。 [#24887](https://github.com/vllm-project/vllm-ascend/issues/24887) [#24538](https://github.com/vllm-project/vllm-ascend/issues/24538) [#25152](https://github.com/vllm-project/vllm-ascend/issues/25152)
+- MiniMax-M3.1-Flash： 融合 INT8 缓存量化和索引 TopK 将生成吞吐量从 953 tokens/s 提升到 1209 tokens/s（+26.9%），并将每步设备时间从 69.77 ms 降低到 56.27 ms（-19.3%）。在 950DT 上，以 FRACTALNZ 格式加载 FP8 MegaMoe 专家权重可将每解码步 kernel 时间减少 5.5% 到 6.0%，且输出逐位一致；符合条件的 MX 量化 MoE 模型会跳过单独的 AICPU 填充初始化步骤。Union 预填充在受支持的 CANN 融合 TopK 批次上避免了重复的逐层计数和排序，并且 MXFP8 共享专家以及前三个稠密 MLP 层使用单次 SwigluMxQuant 调用。在启用序列并行的 A3 (910C) 上，可复用的 AllGather-Matmul 路径对每个序列并行分片仅量化一次，并将 INT8 AllGather 与打包的 Q/K/V/index-Q/index-K 投影重叠执行，从而将不包括缩放因子的聚合激活负载减半，并在所报告的 TP4/DP1 测量中降低了中位预填充延迟（TP2/TP4/TP8，每 rank 至少 512 行）。参见 MiniMax-M3.1-Flash 指南 。 [#25420](https://github.com/vllm-project/vllm-ascend/issues/25420) [#25124](https://github.com/vllm-project/vllm-ascend/issues/25124) [#24990](https://github.com/vllm-project/vllm-ascend/issues/24990) [#24871](https://github.com/vllm-project/vllm-ascend/issues/24871) [#24799](https://github.com/vllm-project/vllm-ascend/issues/24799) [#25481](https://github.com/vllm-project/vllm-ascend/issues/25481)
+
+##### 依赖项
+
+- 上游 vLLM ：v0.35.0。
+- CANN ：9.3.020261203200000（已预装于 v0.35.0rc1 发布镜像和 CANN 基础镜像 swr.cn-north-12.myhuaweicloud.com/atlasinference/cann:9.3.020261203200000- 中）。
+- PyTorch / TorchNPU ：2.13.0 / 2.13.0.post1+dev20261216，并搭配 TorchVision 0.28.0 和 TorchAudio 2.11.0。重新构建昇腾扩展前，请先重新安装固定版本的运行时。 [#23961](https://github.com/vllm-project/vllm-ascend/issues/23961)
+- Triton Ascend ：3.6.0+dev20261215（从昇腾 nightly PyPI 源 https://repo.huaweicloud.com/ascend/repos/pypi/nightly 安装 triton-ascend==3.6.0+dev20261215 ）。 [#26397](https://github.com/vllm-project/vllm-ascend/issues/26397)
+- mooncake-transfer-engine-npu ：0.3.14.post1。
+- flash-linear-attention-npu ：26.11.0.dev20261210（从昇腾 nightly PyPI 源 https://repo.huaweicloud.com/ascend/repos/pypi/nightly 安装 flash-linear-attention-npu-{a2,a3,a5}==26.11.0.dev20261210 ）。 [#25682](https://github.com/vllm-project/vllm-ascend/issues/25682)
+- flash-attn-npu ：0.6.0.post2。 [#25325](https://github.com/vllm-project/vllm-ascend/issues/25325)
+- memfabric-hybrid / memcache-hybrid ：1.3.1 / 1.3.1。 [#26837](https://github.com/vllm-project/vllm-ascend/issues/26837)
+- ray ：>= 2.47.1, <= 2.48.0。
+- Python ：3.12（发布镜像基础版本）。
+
+##### 弃用与配置变更
+
+- 将 rejectionsample 算子的第二个参数名从 draftlogits 重命名为 draftlogitscache ；以关键字方式传递 draftlogits= 的调用必须改为 draftlogitscache= ，否则会抛出 TypeError 。 [#19153](https://github.com/vllm-project/vllm-ascend/issues/19153)
+- 内置的 Sparse Flash MLA 算子已重命名为 sparseflashmlavllm 和 sparseflashmlametadatavllm ，以避免其 ACLNN 符号与 CANN 冲突。 torch.ops.Cascend 接口保持不变，但直接调用 ACLNN 的用户必须引入新的头文件并重新构建自定义算子。 [#23836](https://github.com/vllm-project/vllm-ascend/issues/23836) [#25050](https://github.com/vllm-project/vllm-ascend/issues/25050)
+- 已移除遗留的 mlapreprocess 自定义算子；使用 Sparse Flash Attention 的静态 W8A8 模型会自动切换到原生预处理。 [#24219](https://github.com/vllm-project/vllm-ascend/issues/24219)
+- 逐层 KV 保存现在默认将最后一次等待推迟到 KV 缓冲区复用之前；请从部署配置中移除 VLLMASCENDLWDEFERLASTSAVE 。请参阅 逐层 KV 卸载 指南。 [#24768](https://github.com/vllm-project/vllm-ascend/issues/24768)
+- 两个 P/D 示例代理现在默认使用端口 9000 ；如需保留已有的端点，请显式设置 --port 。触发重计算的请求会返回 HTTP 503 （非流式），或返回 SSE 错误后跟 [DONE] （流式）。请参阅 P/D 分离 指南。 [#24940](https://github.com/vllm-project/vllm-ascend/issues/24940)
+- 在昇腾 A3 上，通过 AscendStoreConnector 配置的 MemCache KV 池不再接受来自各 worker 内嵌 LocalService 的容量；升级前请启动独立的 LocalService，并将 worker 本地的 DRAM、HBM 和存储设置置为零。请参阅 KV Cache 池 指南。 [#25068](https://github.com/vllm-project/vllm-ascend/issues/25068)
+- 昇腾模型级 torch.compile 路径现在会在启动时输出弃用警告，并计划在下一个版本中移除；对于受支持的工作负载，可设置 VLLMUSEBREAKABLECUDAGRAPH=1 以尝试 Breakable ACLGraph。请参阅 图模式 指南。 [#25342](https://github.com/vllm-project/vllm-ascend/issues/25342)
+- detector.tokenrepeat.consecutivehits 选项现在统计超过阈值的步数，而非超过阈值的 token 数，因此将 consecutivehits > 1 作为防抖动余量的部署应在升级后重新调优。请参阅 运行时防护 指南。 [#24706](https://github.com/vllm-project/vllm-ascend/issues/24706)
+- 已弃用 MooncakeLayerwiseConnector 和 MooncakeHybridConnector ；两者现在都会在启动时记录警告，并在 v0.35.0 中仍然可用。请将 Prefill 和 Decode 均迁移到 MooncakeConnectorV2 ，对 MooncakeLayerwiseConnector 将 kvconnectorextraconfig.uselayerwise 设置为 true ，对 MooncakeHybridConnector 则设置为 false （默认值）。计划在至少一个弃用发布周期之后移除。请参阅 RFC [#24829](https://github.com/vllm-project/vllm-ascend/issues/24829) 和 [#26801](https://github.com/vllm-project/vllm-ascend/issues/26801) 。
+- 已弃用用于共享专家放置的 additionalconfig.mixplacement ；计划在过渡版本之后移除。请迁移到 enablesharedexpertdp 、 multistreamoverlapsharedexpert 、 finegrainedtpconfig.sharedexperttensorparallelsize 或 enablefusedmc2=3 。根据该 RFC 的两阶段计划，过渡版本将拒绝 mixplacement=true ，并在其被显式设置为 false 时发出警告，之后该字段将被移除。请参阅 RFC [#26639](https://github.com/vllm-project/vllm-ascend/issues/26639) 。
+
+##### 文档
+
+- 新增了 Hy4-Flash 指南 和 Qwen4-35B-A3B 教程 ，并更新了 Qwen4 A3 的 P/D 拓扑、按角色区分的序列长度限制、A2 共享专家重叠与术语；修正了 Hy4-Flash 部署与调度指南。 [#25711](https://github.com/vllm-project/vllm-ascend/issues/25711) [#24680](https://github.com/vllm-project/vllm-ascend/issues/24680) [#24962](https://github.com/vllm-project/vllm-ascend/issues/24962) [#25589](https://github.com/vllm-project/vllm-ascend/issues/25589) [#25999](https://github.com/vllm-project/vllm-ascend/issues/25999) [#26040](https://github.com/vllm-project/vllm-ascend/issues/26040) [#26564](https://github.com/vllm-project/vllm-ascend/issues/26564)
+- 更新了 MiniMax-M3.1-Flash 的配置、DP 端口与验证示例、A3 和 950DT 的 KV cache 设置、DSpark 部署示例、图文混合 token 预算，以及 950DT 的池化解码 FlashComm1。 [#24928](https://github.com/vllm-project/vllm-ascend/issues/24928) [#25251](https://github.com/vllm-project/vllm-ascend/issues/25251) [#26134](https://github.com/vllm-project/vllm-ascend/issues/26134) [#26136](https://github.com/vllm-project/vllm-ascend/issues/26136) [#26508](https://github.com/vllm-project/vllm-ascend/issues/26508)
+- 扩充了 KV Cache Pool 与分层卸载文档，新增故障排查指南、 FULLDECODEONLY 图模式常见问题、 MCSTOREUSEHUGEPAGE 使用说明、P/D 要求、分层池化配置，以及昇腾 Store 部署与客户端版本设置。 [#23716](https://github.com/vllm-project/vllm-ascend/issues/23716) [#24973](https://github.com/vllm-project/vllm-ascend/issues/24973) [#25350](https://github.com/vllm-project/vllm-ascend/issues/25350) [#25356](https://github.com/vllm-project/vllm-ascend/issues/25356) [#25933](https://github.com/vllm-project/vllm-ascend/issues/25933) [#26119](https://github.com/vllm-project/vllm-ascend/issues/26119) [#26347](https://github.com/vllm-project/vllm-ascend/issues/26347)
+- 扩充了特性与故障排查指导，涵盖 Runtime Guard 漏检与误报场景、上下文并行路径与交错、LMCache 多进程部署、性能分析开销与 msprof attach 回退、Triton warmup wrapper 注册，以及 TileLang JIT 预热。 [#24488](https://github.com/vllm-project/vllm-ascend/issues/24488) [#25275](https://github.com/vllm-project/vllm-ascend/issues/25275) [#24983](https://github.com/vllm-project/vllm-ascend/issues/24983) [#25809](https://github.com/vllm-project/vllm-ascend/issues/25809) [#25288](https://github.com/vllm-project/vllm-ascend/issues/25288) [#25310](https://github.com/vllm-project/vllm-ascend/issues/25310)
+- 更新了兼容性矩阵、安装指南与支持矩阵：在已验证的技术栈中列出昇腾 Docker Runtime，记录了 GLIBC 的变通方案，刷新了过时的张量并行与特性支持说明，更新了已停止支持的模型文档，并重构了贡献指南。 [#25964](https://github.com/vllm-project/vllm-ascend/issues/25964) [#24985](https://github.com/vllm-project/vllm-ascend/issues/24985) [#25013](https://github.com/vllm-project/vllm-ascend/issues/25013) [#25016](https://github.com/vllm-project/vllm-ascend/issues/25016) [#25520](https://github.com/vllm-project/vllm-ascend/issues/25520) [#25335](https://github.com/vllm-project/vllm-ascend/issues/25335)
+
+##### 稳定性与错误修复
+
+- 修复了概率性 DSpark 采样在 topp 之后分布较陡时可能输出 token 0（ <bos> ）的问题；同时启用预填充与解码上下文并行时稀疏 flash attention 的推理挂起问题；MTP 投机解码在数据并行度大于 1 且一个 DP rank 没有请求时服务器崩溃的问题；以及 DyntraLB 负载均衡器暂停请求时出现的槽位泄漏问题。 [#24719](https://github.com/vllm-project/vllm-ascend/issues/24719) [#25389](https://github.com/vllm-project/vllm-ascend/issues/25389) [#23968](https://github.com/vllm-project/vllm-ascend/issues/23968) [#23675](https://github.com/vllm-project/vllm-ascend/issues/23675)
+- 修复了 KV 缓存边缘情况：分层 KV 池化与 --kv-cache-dtype int8 结合时的挂起（"Layerwise N load not done" 和 HCCL 超时）；过期的前缀缓存对齐导致 MTP 和 GDN 检查点元数据使用与调度器不同的缓存边界（MTP 接受率从 47.77% 提升至 82.66%，吞吐量从 223.74 提升至 282.88 tokens/s）；以及在堆叠 PCP+DCP 布局中 KV Pool 前缀命中在结构上为零的问题，现在每个池键恰好只有一个写入者，使外部池查找命中率从零提升到完全命中，并将约 28.8K token 提示词的 TTFT 从 1.123 s 降至 0.627 s。 [#25614](https://github.com/vllm-project/vllm-ascend/issues/25614) [#24560](https://github.com/vllm-project/vllm-ascend/issues/24560) [#24102](https://github.com/vllm-project/vllm-ascend/issues/24102)
+- 修复了 EPLB 在存在冗余专家时运行导致的 MiniMax-M3 输出乱码问题，以及融合 QK-norm/RoPE-cache 内核中位置参数错位导致的 MiniMax-M3 在 warmupkernels 期间启动崩溃的问题。 [#24500](https://github.com/vllm-project/vllm-ascend/issues/24500) [#25914](https://github.com/vllm-project/vllm-ascend/issues/25914)
+- 修复了内存和启动问题：昇腾 950 InplacePartialRotaryMul 分块路径中的主机堆内存泄漏，该泄漏使 worker RSS 每 1000 个动态形状请求增长约 29 MiB（60000 次请求后的稳态增长现已降低约 92%）； --cpu-distributed-timeout-seconds 对 CPU 进程组超时无效的问题；启用 LoRA 时 V2 Triton 预热导致引擎启动中止的问题；以及 V2 Triton JIT 预热在 token 预算不均衡时多 rank 启动挂起的问题。 [#25776](https://github.com/vllm-project/vllm-ascend/issues/25776) [#25938](https://github.com/vllm-project/vllm-ascend/issues/25938) [#26104](https://github.com/vllm-project/vllm-ascend/issues/26104) [#25904](https://github.com/vllm-project/vllm-ascend/issues/25904)
+
+##### 已知问题
+
+- HY4-Flash 尚未支持 KV 缓存池化。 [#27317](https://github.com/vllm-project/vllm-ascend/issues/27317)
+- GLM-5.3 W4A4C8 搭配 MTP 在单个 A5 节点上挂起，原因为已知的 CANN 问题。 [#27321](https://github.com/vllm-project/vllm-ascend/issues/27321)
 
 #### v0.30.0.post2 · 2026.12.08（中文）
 

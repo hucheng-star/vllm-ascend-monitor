@@ -1,0 +1,263 @@
+{
+  "day": "2026-12-23",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "ds-v4",
+      "name": "DeepSeek V4",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 27817,
+          "title": "[Performance] Reduce DeepSeek V4 RoPE table initialization memory",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27817",
+          "author": "yinxiaoyun-tech",
+          "labels": [
+            "module:tests",
+            "module:ops"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-22T17:58:04Z",
+          "updatedAt": "2026-12-22T22:58:11Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "DeepSeek V4 and V4.1 construct full, interleaved FP32 RoPE tables during model initialization. At long context lengths the full position-angle matrix and trigonometric intermediates increase peak memory. Build the tables directly in contigu",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Performance] 减少 DeepSeek V4 RoPE table initialization 显存",
+          "excerptZh": "DeepSeek V4 and V4.1 construct full, 交错 FP32 RoPE tables during model initialization. At 长上下文 lengths the full position-angle matrix and trigonometric intermediates increase peak 显存. Build the tables directly in contigu"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4.1",
+      "name": "DeepSeek V4.1",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 27815,
+          "title": "[Performance][DeepSeek-V4.1] Fuse native C2 batch lengths on Atlas A2",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27815",
+          "author": "YujianGuo",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-22T16:47:50Z",
+          "updatedAt": "2026-12-22T16:52:23Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Native DeepSeek V4.1 copies the request lengths to a persistent buffer, clears the padded tail, and then separately creates the shared C2 compressed lengths and residuals using floor division and remainder. For the A2 MRV2 batch metadata pa",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "opened",
+          "score": 5,
+          "titleZh": "[Performance][DeepSeek-V4.1] 融合 native C2 batch lengths on Atlas A2",
+          "excerptZh": "Native DeepSeek V4.1 拷贝 the request lengths to a persistent buffer, clears the padded tail, and then separately creates the 共享 C2 compressed lengths and residuals using floor division and remainder. For the A2 MRV2 batch 元数据 pa"
+        },
+        {
+          "kind": "pr",
+          "number": 27795,
+          "title": "[Refactor][DeepSeek-V4.1] Pass replay boundaries only to SWA metadata builders",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27795",
+          "author": "tangdafu",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-22T14:02:19Z",
+          "updatedAt": "2026-12-22T16:04:12Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "DeepSeek V4.1 used to put replay start on every cache group's AscendCommonAttentionMetadata . Only sliding-window attention (SWA) needs that visibility boundary. The builder keyword replay start also had a separate meaning in the default de",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Refactor][DeepSeek-V4.1] Pass replay boundaries only to SWA 元数据 builders",
+          "excerptZh": "DeepSeek V4.1 used to put replay start on every 缓存 group's AscendCommonAttentionMetadata . Only sliding-window 注意力 (SWA) needs that visibility boundary. The builder keyword replay start also had a separate meaning in the default de"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5",
+      "name": "Qwen3.5",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 27812,
+          "title": "[Feature] Support BLHNC mixed KV packing and sliding-window block sizing for Qwen DFlash",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27812",
+          "author": "q664171689",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-22T16:17:34Z",
+          "updatedAt": "2026-12-22T16:42:15Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Opt in with VLLM KV CACHE LAYOUT=BLHNC for local Qwen3.5 DFlash inference on the Ascend attention backend. This follows the mixed packing review on 27470. It shares the one per-layer dtype check needed during layout collection with 27470. T",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "opened",
+          "score": 5,
+          "titleZh": "[Feature] 支持 BLHNC mixed KV packing and sliding-window block sizing for Qwen DFlash",
+          "excerptZh": "Opt in with VLLM KV 缓存 LAYOUT=BLHNC for local Qwen3.5 DFlash inference on the Ascend 注意力 backend. This follows the mixed packing review on 27470. It shares the one per-layer dtype check needed during layout collection with 27470. T"
+        },
+        {
+          "kind": "pr",
+          "number": 27769,
+          "title": "[Doc][Recipe] Align Qwen3.5-397B-A17B A3 recipe with validated config",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27769",
+          "author": "nicokickcpython",
+          "labels": [
+            "recipe"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-22T11:51:55Z",
+          "updatedAt": "2026-12-22T16:17:18Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Updates the Qwen3.5-397B-A17B recipe overlay for the validated A3 (910C) W4A8/W4A8C8-MTP and MemCache PD configurations: - adds --allowed-local-media-path / and the A3 W4A8C8 launch environment overrides/removals under hardware overrides.as",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[Doc][Recipe] 对齐 Qwen3.5-397B-A17B A3 recipe with validated 配置",
+          "excerptZh": "更新 the Qwen3.5-397B-A17B recipe overlay for the validated A3 (910C) W4A8/W4A8C8-MTP and MemCache PD configurations: - adds --allowed-local-media-path / and the A3 W4A8C8 launch environment overrides/removals under hardware overrides.as"
+        }
+      ]
+    },
+    {
+      "id": "qwen3",
+      "name": "Qwen3",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 24877,
+          "title": "[Feature][SpecDecode] Support Qwen4Exp DSpark speculative decoding and unified r0-shared draft KV cache",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24877",
+          "author": "Liuchenbing-2026",
+          "labels": [
+            "module:tests",
+            "ci-run",
+            "ai-review"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-07T07:13:08Z",
+          "updatedAt": "2026-12-22T16:33:37Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Enable single-stage Qwen4Exp DSpark speculative decoding ( method=\"dspark\" , Qwen3DSparkModel , aux hidden state=\"block input\" or \"hc mix\" , PP=1 ) on Ascend MRV2 across both pinned vllm@v0.35.0 and vllm@main , and unify dense Qwen4Exp draf",
+          "modelIds": [
+            "qwen3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][SpecDecode] 支持 Qwen4Exp DSpark 推测性解码和统一的 r0-shared draft KV 缓存",
+          "excerptZh": "启用 single-stage Qwen4Exp DSpark 投机解码 ( method=\"dspark\" , Qwen3DSparkModel , aux hidden state=\"block input\" or \"hc mix\" , PP=1 ) on Ascend MRV2 across both pinned vllm@v0.35.0 and vllm@main , and unify dense Qwen4Exp draf"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.6",
+      "name": "Qwen3.6",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 25848,
+          "title": "[Feature][Attention] Support MXFP4 C4A4 GQA for Qwen3.6 on Ascend 950",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25848",
+          "author": "JustQJ",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:quantization",
+            "merge-conflicts"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-13T03:49:22Z",
+          "updatedAt": "2026-12-22T16:16:45Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "This PR adds MXFP4 grouped-query attention (C4A4) for Qwen3.6 on Ascend 950. It quantizes Q, K and V to four bits and packs two KV values per byte. In the long-context test, vLLM allocated 67.8% more KV cache capacity per card with C4A4-OSC",
+          "modelIds": [
+            "qwen3.6"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][Attention] 支持 MXFP4 C4A4 GQA for Qwen3.6 on Ascend 950",
+          "excerptZh": "This PR adds MXFP4 grouped-query 注意力 (C4A4) for Qwen3.6 on Ascend 950. It quantizes Q, K and V to four bits and packs two KV values per byte. In the long-context test, vLLM allocated 67.8% more KV 缓存 capacity per card with C4A4-OSC"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4-flash",
+      "name": "DeepSeek V4 Flash",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23650,
+          "title": "[CI] Cover DeepSeek-V4-Flash BF16 direct reload over unpacked NPU IPC on A5",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23650",
+          "author": "Davida1999",
+          "labels": [
+            "module:tests",
+            "ready-a5",
+            "ready-precise",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-28T07:31:09Z",
+          "updatedAt": "2026-12-22T18:30:21Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "This PR adds one unpacked NPU IPC regression test for DeepSeek-V4-Flash BF16 direct reload on Ascend 950 (A5). It removes the obsolete skip reason from the shared model fixture and uses the existing TP2 IPC helper with reload mode=\"direct\"",
+          "modelIds": [
+            "ds-v4-flash"
+          ],
+          "action": "updated",
+          "score": 0,
+          "titleZh": "[CI] Cover DeepSeek-V4-Flash BF16 direct reload over unpacked NPU IPC on A5",
+          "excerptZh": "This PR adds one unpacked NPU IPC 回退 test for DeepSeek-V4-Flash BF16 direct reload on Ascend 950 (A5). It removes the obsolete skip reason from the 共享 model fixture and uses the existing TP2 IPC helper with reload mode=\"direct\""
+        }
+      ]
+    }
+  ]
+}
