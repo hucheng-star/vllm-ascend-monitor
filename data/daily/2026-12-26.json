@@ -3,269 +3,65 @@
   "timezone": "Asia/Shanghai",
   "groups": [
     {
-      "id": "gemma4",
-      "name": "Gemma4",
-      "family": "Gemma",
-      "items": [
-        {
-          "kind": "issue",
-          "number": 28546,
-          "title": "[RFC]: Paged-verify backend for head_dim=512 MTP layers (Gemma4 on A2/A3)",
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28546",
-          "author": "JinGuoju001",
-          "labels": [
-            "RFC"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-12-25T16:23:08Z",
-          "updatedAt": "2026-12-25T16:23:25Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "Motivation. Gemma4 is a hybrid-attention model: the global (non-sliding) layers use head dim=512, the sliding layers use head dim=256. With MTP speculative decoding the target model verifies k+1 tokens per request in one step, so the 512-di",
-          "modelIds": [
-            "gemma4"
-          ],
-          "action": "opened",
-          "score": 8,
-          "titleZh": "[RFC] Paged-verify backend for head_dim=512 MTP layers (Gemma4 on A2/A3)",
-          "excerptZh": "Motivation. Gemma4 is a hybrid-注意力 model: the global (non-sliding) layers use head dim=512, the sliding layers use head dim=256. With MTP 投机解码 the target model verifies k+1 tokens per request in one step, so the 512-di"
-        },
-        {
-          "kind": "pr",
-          "number": 27823,
-          "title": "[Feature] Add hybrid paged-verify backend for head_dim=512 MTP layers",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/27823",
-          "author": "JinGuoju001",
-          "labels": [
-            "documentation",
-            "module:tests",
-            "module:core"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-12-23T00:03:48Z",
-          "updatedAt": "2026-12-25T16:17:33Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "Summary Add a hybrid paged-verify attention backend for Gemma4-style head dim=512 MTP layers. The MTP verify step runs k+1 queries per request on head dim=512 global-attention layers; the shared FIA TND path rejects this head dimension and ",
-          "modelIds": [
-            "gemma4"
-          ],
-          "action": "updated",
-          "score": 3,
-          "titleZh": "[Feature] 新增 hybrid paged-verify backend for head_dim=512 MTP layers",
-          "excerptZh": "Summary 新增 a hybrid paged-verify 注意力 backend for Gemma4-style head dim=512 MTP layers. The MTP verify step runs k+1 queries per request on head dim=512 global-注意力 layers; the 共享 FIA TND path rejects this head dimension and"
-        }
-      ]
-    },
-    {
-      "id": "ds-v4",
-      "name": "DeepSeek V4",
-      "family": "DeepSeek",
-      "items": [
-        {
-          "kind": "issue",
-          "number": 28550,
-          "title": "[Bug][CI] DeepSeek V4 MTP acceptance regressed from 0.709 to 0.452 on main (a3-4 dsv4_pcp2 pool case fails for every PR that selects it)",
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28550",
-          "author": "jixuanlu",
-          "labels": [],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-12-25T17:25:29Z",
-          "updatedAt": "2026-12-25T17:25:29Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "tests/e2e/pull request/four card/context parallel/pool/test deepseek v4 pool.py::test deepseek v4 dsa pcp mtp pool watch (started from PR e2e, a3-4 card partition, main vLLM lane cd32c411 ) now fails on current main at draft position 0: The",
-          "modelIds": [
-            "ds-v4"
-          ],
-          "action": "opened",
-          "score": 6,
-          "titleZh": "[Bug][CI] DeepSeek V4 MTP acceptance regressed from 0.709 to 0.452 on main (a3-4 dsv4_pcp2 pool case fails for every PR that selects it)",
-          "excerptZh": "tests/e2e/pull request/four card/上下文并行/pool/test deepseek v4 pool.py::test deepseek v4 dsa pcp mtp pool watch (started from PR e2e, a3-4 card partition, main vLLM lane cd32c411 ) now fails on current main at draft position 0: The"
-        }
-      ]
-    },
-    {
-      "id": "qwen3.6",
-      "name": "Qwen3.6",
+      "id": "qwen3-next",
+      "name": "Qwen3-Next",
       "family": "Qwen",
       "items": [
         {
           "kind": "pr",
-          "number": 28548,
-          "title": "[Performance][GDN][1/4] Add periodic-checkpoint ReplaySSM standard decode operators on Ascend A3 (RSI v3)",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/28548",
-          "author": "yanghaocsg",
+          "number": 28580,
+          "title": "[Refactor] Deprecate enable_kv_nz (remove internal NZ paths) and remove unmaintained Qwen3-Next / MLA tests",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28580",
+          "author": "Angazenn",
           "labels": [
             "documentation",
             "module:tests",
-            "module:ops"
+            "module:core",
+            "ready-precise"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-12-25T16:41:02Z",
-          "updatedAt": "2026-12-25T16:54:20Z",
+          "createdAt": "2026-12-26T03:11:29Z",
+          "updatedAt": "2026-12-26T10:04:53Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "- RFC: 28547 (related: 19987, 20485, 21753) Part 1/4 of the Qwen3.5 / Qwen3.6 / Qwen4 Gated DeltaNet (GDN) Periodic-Checkpoint ReplaySSM series on Ascend (incorporating full PR 1 operator implementation + four rounds of Ascend A3 hardware-g",
+          "excerpt": "- Purpose : Remove all internal MLA KV-cache NZ layout execution paths (no supported models use KV-cache NZ anymore) while keeping additional config.enable kv nz temporarily accepted as a deprecated no-op with a startup warning announcing r",
           "modelIds": [
-            "qwen3.6",
-            "qwen3.5"
+            "qwen3-next"
           ],
           "action": "opened",
           "score": 6,
-          "titleZh": "[Performance][GDN][1/4] 新增 periodic-检查点 ReplaySSM standard 解码 operators on Ascend A3 (RSI v3)",
-          "excerptZh": "RFC: 28547 (related: 19987, 20485, 21753) Part 1/4 of the Qwen3.5 / Qwen3.6 / Qwen4 Gated DeltaNet (GDN) Periodic-检查点 ReplaySSM series on Ascend (incorporating full PR 1 operator implementation + four rounds of Ascend A3 hardware-g"
-        }
-      ]
-    },
-    {
-      "id": "qwen3.5",
-      "name": "Qwen3.5",
-      "family": "Qwen",
-      "items": [
+          "titleZh": "[Refactor] Deprecate enable_kv_nz (移除 internal NZ paths) and 移除 unmaintained Qwen3-Next / MLA tests",
+          "excerptZh": "Purpose : 移除 all internal MLA KV-缓存 NZ layout execution paths (no supported models use KV-缓存 NZ anymore) while keeping additional 配置.启用 kv nz temporarily accepted as a deprecated no-op with a startup warning announcing r"
+        },
         {
           "kind": "pr",
-          "number": 28548,
-          "title": "[Performance][GDN][1/4] Add periodic-checkpoint ReplaySSM standard decode operators on Ascend A3 (RSI v3)",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/28548",
-          "author": "yanghaocsg",
+          "number": 28580,
+          "title": "[Refactor] Deprecate enable_kv_nz (remove internal NZ paths) and remove unmaintained Qwen3-Next / MLA tests",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28580",
+          "author": "Angazenn",
           "labels": [
             "documentation",
             "module:tests",
-            "module:ops"
+            "module:core",
+            "ready-precise"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-12-25T16:41:02Z",
-          "updatedAt": "2026-12-25T16:54:20Z",
+          "createdAt": "2026-12-26T03:11:29Z",
+          "updatedAt": "2026-12-26T10:04:53Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "- RFC: 28547 (related: 19987, 20485, 21753) Part 1/4 of the Qwen3.5 / Qwen3.6 / Qwen4 Gated DeltaNet (GDN) Periodic-Checkpoint ReplaySSM series on Ascend (incorporating full PR 1 operator implementation + four rounds of Ascend A3 hardware-g",
+          "excerpt": "- Purpose : Remove all internal MLA KV-cache NZ layout execution paths (no supported models use KV-cache NZ anymore) while keeping additional config.enable kv nz temporarily accepted as a deprecated no-op with a startup warning announcing r",
           "modelIds": [
-            "qwen3.6",
-            "qwen3.5"
+            "qwen3-next"
           ],
           "action": "opened",
           "score": 6,
-          "titleZh": "[Performance][GDN][1/4] 新增 periodic-检查点 ReplaySSM standard 解码 operators on Ascend A3 (RSI v3)",
-          "excerptZh": "RFC: 28547 (related: 19987, 20485, 21753) Part 1/4 of the Qwen3.5 / Qwen3.6 / Qwen4 Gated DeltaNet (GDN) Periodic-检查点 ReplaySSM series on Ascend (incorporating full PR 1 operator implementation + four rounds of Ascend A3 hardware-g"
-        },
-        {
-          "kind": "pr",
-          "number": 22941,
-          "title": "[BugFix] Fix MXFP8 weight reload and add Qwen3.5 HCCL and NPU IPC E2E tests",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/22941",
-          "author": "wang2001-hust",
-          "labels": [
-            "module:tests",
-            "module:quantization",
-            "ready-precise",
-            "ci-run"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-11-23T11:10:53Z",
-          "updatedAt": "2026-12-25T22:49:32Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "MXFP8 Linear used a private post-load flag that survived a weight update. This could leave new weights in checkpoint layout. The base MXFP8 Linear method now uses already called process weights after loading , which vLLM resets on reload. L",
-          "modelIds": [
-            "qwen3.5"
-          ],
-          "action": "updated",
-          "score": 3,
-          "titleZh": "[BugFix] 修复 MXFP8 权重 reload and 新增 Qwen3.5 HCCL and NPU IPC E2E tests",
-          "excerptZh": "MXFP8 Linear used a private post-load flag that survived a 权重 更新. This could leave new 权重 in 检查点 layout. The base MXFP8 Linear method now uses already called process 权重 after 加载 , which vLLM resets on reload. L"
-        },
-        {
-          "kind": "pr",
-          "number": 28544,
-          "title": "[Doc][Recipe] Omit inherited DeepGEMM and SSM layout overrides for Qwen3.5-397B-A17B on A2, A3 and A5",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/28544",
-          "author": "mamashengde",
-          "labels": [
-            "recipe"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-12-25T16:03:38Z",
-          "updatedAt": "2026-12-25T16:09:41Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "The base Qwen3.5-397B-A17B recipe sets two DeepGEMM variables globally and a convolution state layout for both PD roles. Some Ascend variants and presets already remove a subset. Apply a shared remove env list to ascend 910b , ascend 910c a",
-          "modelIds": [
-            "qwen3.5"
-          ],
-          "action": "opened",
-          "score": 3,
-          "titleZh": "[Doc][Recipe] Omit inherited DeepGEMM and SSM layout overrides for Qwen3.5-397B-A17B on A2, A3 and A5",
-          "excerptZh": "The base Qwen3.5-397B-A17B recipe sets two DeepGEMM variables globally and a convolution state layout for both PD roles. Some Ascend variants and presets already 移除 a subset. Apply a 共享 移除 env list to ascend 910b , ascend 910c a"
-        },
-        {
-          "kind": "pr",
-          "number": 28543,
-          "title": "[Doc][v0.34.0] Remove the forced DS layout from Qwen3.5-397B-A17B A3 PD examples",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/28543",
-          "author": "mamashengde",
-          "labels": [
-            "documentation"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-12-25T16:03:20Z",
-          "updatedAt": "2026-12-25T16:05:41Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "Remove export VLLM SSM CONV STATE LAYOUT=DS from the A3 W4A8C8 Prefill and Decode scripts in sections 5.4.4 and 5.4.5. Both roles now use the runtime default in a clean environment. Section 5.9.4 reuses these launchers. The A2 and 950DT scr",
-          "modelIds": [
-            "qwen3.5"
-          ],
-          "action": "opened",
-          "score": 3,
-          "titleZh": "[Doc][v0.34.0] 移除 the forced DS layout from Qwen3.5-397B-A17B A3 PD examples",
-          "excerptZh": "移除 export VLLM SSM CONV STATE LAYOUT=DS from the A3 W4A8C8 预填充 and 解码 scripts in sections 5.4.4 and 5.4.5. Both roles now use the 运行时 default in a clean environment. Section 5.9.4 reuses these launchers. The A2 and 950DT scr"
-        }
-      ]
-    },
-    {
-      "id": "platform",
-      "name": "平台与通用",
-      "family": "平台与通用",
-      "items": [
-        {
-          "kind": "issue",
-          "number": 28547,
-          "title": "[RFC]: Support Periodic-Checkpoint ReplaySSM Standard Decode Operators for GDN on Ascend",
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28547",
-          "author": "yanghaocsg",
-          "labels": [
-            "RFC"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-12-25T16:38:08Z",
-          "updatedAt": "2026-12-25T16:38:26Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "Motivation. Hybrid linear-attention models based on Gated DeltaNet (GDN) — such as Qwen3.5 , Qwen3.6 , Qwen3-Next , and Qwen4 — are increasingly deployed on Ascend NPUs. Currently, vllm-ascend supports RecoverSSM for GDN only under speculat",
-          "modelIds": [],
-          "action": "opened",
-          "score": 6,
-          "titleZh": "[RFC] 支持 Periodic-检查点 ReplaySSM Standard 解码 Operators for GDN on Ascend",
-          "excerptZh": "Motivation. Hybrid linear-注意力 models based on Gated DeltaNet (GDN) — such as Qwen3.5 , Qwen3.6 , Qwen3-Next , and Qwen4 — are increasingly deployed on Ascend NPUs. Currently, vllm-ascend supports RecoverSSM for GDN only under speculat"
+          "titleZh": "[Refactor] Deprecate enable_kv_nz (移除 internal NZ paths) and 移除 unmaintained Qwen3-Next / MLA tests",
+          "excerptZh": "Purpose : 移除 all internal MLA KV-缓存 NZ layout execution paths (no supported models use KV-缓存 NZ anymore) while keeping additional 配置.启用 kv nz temporarily accepted as a deprecated no-op with a startup warning announcing r"
         }
       ]
     },
@@ -276,116 +72,79 @@
       "items": [
         {
           "kind": "pr",
-          "number": 28551,
-          "title": "[Feature][A5] Support 28-core DeepSeek V4.1 FlashInfer 3-op MLA, MegaMHC, and MegaMoE",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/28551",
-          "author": "zyz111222",
+          "number": 28688,
+          "title": "[BugFix] Reject DeepSeek V4.1 TP>1 at startup on packed-cache hardware",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28688",
+          "author": "tanjiangshan",
           "labels": [
-            "module:tests",
-            "module:ops"
+            "module:tests"
           ],
           "state": "open",
-          "draft": true,
-          "createdAt": "2026-12-25T18:21:34Z",
-          "updatedAt": "2026-12-25T18:58:10Z",
+          "draft": false,
+          "createdAt": "2026-12-26T08:52:22Z",
+          "updatedAt": "2026-12-26T10:01:05Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "- vLLM main:",
+          "excerpt": "DeepSeek-V4.1-Flash cannot run prefill with tensor parallel size 1 on A5 (950DT): wq b shards the 64 query heads across TP ranks, but the packaged QSMLA operator only accepts the full 64-head query tensor. Startup validation accepts TP up t",
           "modelIds": [
             "ds-v4.1"
           ],
           "action": "opened",
-          "score": 5,
-          "titleZh": "[Feature][A5] 支持 28-core DeepSeek V4.1 FlashInfer 3-op MLA, MegaMHC, and MegaMoE",
-          "excerptZh": "vLLM main:"
+          "score": 6,
+          "titleZh": "[BugFix] Reject DeepSeek V4.1 TP>1 at startup on packed-缓存 hardware",
+          "excerptZh": "DeepSeek-V4.1-Flash cannot run 预填充 with 张量并行 size 1 on A5 (950DT): wq b shards the 64 query heads across TP ranks, but the packaged QSMLA operator only accepts the full 64-head query tensor. Startup validation accepts TP up t"
         },
         {
           "kind": "pr",
-          "number": 15076,
-          "title": "[Feature][LoRA] Support DeepSeek-V4.1 attention and W4A8 MoE LoRA on Ascend",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/15076",
-          "author": "Liuchenbing-2026",
-          "labels": [
-            "documentation",
-            "module:tests",
-            "module:ops",
-            "module:core",
-            "module:quantization",
-            "ready-precise",
-            "ci-run",
-            "ai-review"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-08-27T05:56:27Z",
-          "updatedAt": "2026-12-25T17:14:52Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "Adds end-to-end Ascend NPU support for DeepSeek-V4.1 language-model LoRA (DSA attention, float32 GateLinear router, shared experts, and unquantized / W8A8 dynamic / per-channel W4A8 routed MoE) while preserving FULL DECODE ONLY ACLGraph cap",
-          "modelIds": [
-            "ds-v4.1"
-          ],
-          "action": "updated",
-          "score": 3,
-          "titleZh": "[Feature][LoRA] 支持 DeepSeek-V4.1 注意力 and W4A8 MoE LoRA on Ascend",
-          "excerptZh": "Adds end-to-end Ascend NPU 支持 for DeepSeek-V4.1 language-model LoRA (DSA 注意力, float32 GateLinear router, 共享 experts, and unquantized / W8A8 dynamic / per-channel W4A8 routed MoE) while preserving FULL 解码 ONLY ACLGraph cap"
-        },
-        {
-          "kind": "pr",
-          "number": 25737,
-          "title": "[Performance][DeepSeek-V4.1] Enable W4A8 owner-routing for DP=EP (PCP=1) AllGather MoE",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/25737",
-          "author": "QwertyJack",
+          "number": 28687,
+          "title": "[Performance][A5] Reuse DeepSeek V4.1 PCP replay window indices across cache groups",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28687",
+          "author": "FengkunYang1999",
           "labels": [
             "module:tests",
-            "module:ops",
             "ready-precise"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-12-11T18:58:17Z",
-          "updatedAt": "2026-12-25T17:01:19Z",
+          "createdAt": "2026-12-26T08:49:57Z",
+          "updatedAt": "2026-12-26T10:00:33Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "PR 24351 added owner-side W4A8 routing and INT8 pre-quantization ( prepare owner routes ) for PrepareAndFinalizeWithAllGather , gated by can use flat ep() . Because can use flat ep() requires pcp size 1 (for flattening DP + PCP), dp size ==",
+          "excerpt": "Purpose. On Ascend A5, DeepSeek V4.1 prefill context parallelism (PCP) can replay the same sliding window across many physical cache groups. The builder already caches visibility by replay coordinates ( 20508) and respects the replay floor ",
           "modelIds": [
             "ds-v4.1"
           ],
-          "action": "updated",
-          "score": 3,
-          "titleZh": "[Performance][DeepSeek-V4.1] 为 DP=EP (PCP=1) 启用 W4A8 所有者路由 AllGather MoE",
-          "excerptZh": "PR 24351 新增 owner-side W4A8 路由 and INT8 pre-量化 ( prepare owner routes ) for PrepareAndFinalizeWithAllGather , gated by can use flat ep() . Because can use flat ep() requires pcp size 1 (for flattening DP + PCP), dp size =="
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Performance][A5] Reuse DeepSeek V4.1 PCP replay window indices across 缓存 groups",
+          "excerptZh": "Purpose. On Ascend A5, DeepSeek V4.1 预填充 context parallelism (PCP) can replay the same sliding window across many physical 缓存 groups. The builder already caches visibility by replay coordinates ( 20508) and respects the replay floor"
         },
         {
           "kind": "pr",
-          "number": 25738,
-          "title": "[Performance][DeepSeek-V4.1] Enable BF16 rotated Engram fused gate on Ascend A2",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/25738",
-          "author": "QwertyJack",
+          "number": 28649,
+          "title": "[Doc] Group DeepSeek-V4.1-Flash PD and Memcache examples by operator on Ascend 950",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28649",
+          "author": "pgzddxx",
           "labels": [
-            "documentation",
-            "module:tests",
-            "module:ops",
-            "ready-precise"
+            "documentation"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-12-11T19:16:37Z",
-          "updatedAt": "2026-12-25T16:23:29Z",
+          "createdAt": "2026-12-26T07:18:11Z",
+          "updatedAt": "2026-12-26T10:17:25Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "On Ascend A2, DeepSeek-V4.1-Flash uses a rotated Engram checkpoint whose global rotation is a shared 2D [32, 32] block. Previously, HardwareCapability.ENGRAM ROTATED GATE was only enabled on A3, so A2 fell through to unfused PyTorch engram ",
+          "excerpt": "- Purpose — Restore the Default (CANN) examples alongside FlashMLA so that readers can run either configuration without editing a FlashMLA command by hand. - Implementation — In the 950DT&950PR products tab for 1P1D and Memcache, show a thr",
           "modelIds": [
             "ds-v4.1"
           ],
-          "action": "updated",
+          "action": "opened",
           "score": 3,
-          "titleZh": "[Performance][DeepSeek-V4.1] 在 Ascend A2 上启用 BF16 旋转 Engram 融合门",
-          "excerptZh": "[32, 32] On Ascend A2, DeepSeek-V4.1-Flash uses a rotated Engram 检查点 whose global rotation is a 共享 2D block. Previously, HardwareCapability.ENGRAM ROTATED GATE was only 启用 on A3, so A2 fell through to unfused PyTorch engram"
+          "titleZh": "[Doc] Group DeepSeek-V4.1-Flash PD and Memcache examples by operator on Ascend 950",
+          "excerptZh": "Purpose — 恢复 the Default (CANN) examples alongside FlashMLA so that readers can run either 配置 without editing a FlashMLA command by hand. - Implementation — In the 950DT&950PR products tab for 1P1D and Memcache, show a thr"
         },
         {
           "kind": "pr",
@@ -394,6 +153,7 @@
           "url": "https://github.com/vllm-project/vllm-ascend/pull/23405",
           "author": "xiaohaifeng1999",
           "labels": [
+            "documentation",
             "module:tests",
             "module:core",
             "ready-precise",
@@ -402,7 +162,7 @@
           "state": "open",
           "draft": false,
           "createdAt": "2026-11-26T09:41:11Z",
-          "updatedAt": "2026-12-25T16:02:30Z",
+          "updatedAt": "2026-12-26T10:16:52Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
@@ -414,6 +174,384 @@
           "score": 3,
           "titleZh": "[Performance][模型] 在 ACL 图中运行 DeepSeek-V4.1 解码器重放层，并在分段图中对其进行修剪",
           "excerptZh": "Ports vLLM's DeepSeek-V4.1 decoder replay graph work (vllm-project/vllm 59532) to Ascend: run the decoder replay layers in graphs of their own, and trim the replay batch inside PIECEWISE graphs. DeepSeek-V4.1's tail layers only read each re"
+        },
+        {
+          "kind": "pr",
+          "number": 27170,
+          "title": "[Performance][DeepSeek-V4.1] Use int32 slot math and power-of-two shifts in packed cache slot mapping",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27170",
+          "author": "CJYLZS",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "ready-precise",
+            "first-time-contributor"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-19T07:30:00Z",
+          "updatedAt": "2026-12-26T09:59:50Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "In build packed cache slot mapping kernel and its batched decode-replay wrapper build packed cache slot mapping batch kernel (introduced in 25662), slot and page arithmetic unconditionally widens to tl.int64 and uses integer division/modulo",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][DeepSeek-V4.1] Use int32 slot math and power-of-two shifts in packed 缓存 slot mapping",
+          "excerptZh": "In build packed 缓存 slot mapping 内核 and its batched 解码-replay wrapper build packed 缓存 slot mapping batch 内核 (introduced in 25662), slot and page arithmetic unconditionally widens to tl.int64 and uses integer division/modulo"
+        },
+        {
+          "kind": "pr",
+          "number": 27171,
+          "title": "[Performance][DeepSeek-V4.1] Use index_select for 1D positions in get_cos_and_sin_dsa",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27171",
+          "author": "CJYLZS",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "ready-precise",
+            "first-time-contributor"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-19T07:57:26Z",
+          "updatedAt": "2026-12-26T09:59:43Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "In get cos and sin dsa(..., use cache=True) , looking up RoPE cos / sin rows currently expands pos tensor into a [T, 1, 1, rotary dim] index tensor and calls torch.gather(..., dim=0, out=views[...]) . On Ascend NPU, this emits BroadcastTo +",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][DeepSeek-V4.1] Use index_select for 1D positions in get_cos_and_sin_dsa",
+          "excerptZh": "[T, 1, 1, rotary dim][...] In get cos and sin dsa(..., use 缓存=True) , looking up RoPE cos / sin rows currently expands pos tensor into a index tensor and calls torch.gather(..., dim=0, out=views ) . On Ascend NPU, this emits BroadcastTo +"
+        },
+        {
+          "kind": "pr",
+          "number": 27168,
+          "title": "[Performance][DeepSeek-V4.1] Cache sentinel tensors and config reads in DSA V4.1 metadata builder",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27168",
+          "author": "CJYLZS",
+          "labels": [
+            "module:tests",
+            "first-time-contributor"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-19T06:46:03Z",
+          "updatedAt": "2026-12-26T09:59:29Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "AscendDSAV41MetadataBuilder runs on every forward step per KV cache group, previously repeating static hf text config lookups via get config value() and materializing temporary 0-d device tensors from Python scalars inside torch.where() (as",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][DeepSeek-V4.1] 缓存 sentinel tensors and 配置 reads in DSA V4.1 元数据 builder",
+          "excerptZh": "AscendDSAV41MetadataBuilder runs on every forward step per KV 缓存 group, previously repeating static hf text 配置 lookups via get 配置 value() and materializing temporary 0-d device tensors from Python scalars inside torch.where() (as"
+        },
+        {
+          "kind": "pr",
+          "number": 25579,
+          "title": "[Test] Add A5 DeepSeek-V4.1 DP8 KV pool watch case (P2 split from #24033)",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25579",
+          "author": "xiapeih628-bit",
+          "labels": [
+            "module:tests",
+            "ready-precise"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-11T02:11:06Z",
+          "updatedAt": "2026-12-26T09:57:42Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Adds the P2 KV-pool A/B watch for DeepSeek-V4.1-Flash (DP8 x TP1, DSpark with 5 speculative tokens, Mooncake backend) on eight A5 dies. It is an independent change split out from 24033 so that this one case can be debugged end to end on an ",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": -1,
+          "titleZh": "[Test] 新增 A5 DeepSeek-V4.1 DP8 KV pool watch case (P2 拆分 from #24033)",
+          "excerptZh": "Adds the P2 KV-pool A/B watch for DeepSeek-V4.1-Flash (DP8 x TP1, DSpark with 5 投机 tokens, Mooncake backend) on eight A5 dies. It is an independent change 拆分 out from 24033 so that this one case can be debugged end to end on an"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4",
+      "name": "DeepSeek V4",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 28662,
+          "title": "[BugFix][Attention] Clamp DeepSeek V4 MTP query offsets and reuse PCP tiling",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28662",
+          "author": "faceItCalmly",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-26T07:32:00Z",
+          "updatedAt": "2026-12-26T09:52:07Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Follow-up to 28550 and 28572. DeepSeek V4 MTP draft acceptance remained low on A3 with sharded PCP even after 28572 restored the residual clones. In our local four-prompt test, first-token acceptance rose from 68.36% on the PR base to 95.33",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[BugFix][Attention] Clamp DeepSeek V4 MTP query offsets and reuse PCP tiling",
+          "excerptZh": "Follow-up to 28550 and 28572. DeepSeek V4 MTP draft acceptance remained low on A3 with sharded PCP even after 28572 恢复 the residual clones. In our local four-prompt test, first-token acceptance rose from 68.36% on the PR base to 95.33"
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "name": "平台与通用",
+      "family": "平台与通用",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 28629,
+          "title": "[Revert] Revert \"[CI] Refresh A2/A3/A5 ops-transformer packages to December 24\"",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28629",
+          "author": "LQDLove",
+          "labels": [
+            "skip_ci",
+            "fast-track"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-12-26T06:37:11Z",
+          "updatedAt": "2026-12-26T09:54:39Z",
+          "closedAt": "2026-12-26T09:54:39Z",
+          "mergedAt": "2026-12-26T09:54:39Z",
+          "comments": 0,
+          "excerpt": "Reverts vllm-project/vllm-ascend 28512 - vLLM main:",
+          "modelIds": [],
+          "action": "merged",
+          "score": 5,
+          "titleZh": "[Revert][CI] Revert \" Refresh A2/A3/A5 ops-transformer packages to December 24\"",
+          "excerptZh": "Reverts vllm-project/vllm-ascend 28512 - vLLM main:"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5",
+      "name": "Qwen3.5",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 28696,
+          "title": "[Doc] Remove the forced DS layout from Qwen3.5-397B-A17B A3 PD examples",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28696",
+          "author": "mamashengde",
+          "labels": [
+            "documentation"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-26T09:25:24Z",
+          "updatedAt": "2026-12-26T10:21:09Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "- Purpose — Keep the Qwen3.5-397B-A17B tutorial on main consistent with the proposed v0.34.0 change in 28543 and the Ascend recipe update in 28544. - Implementation — Remove export VLLM SSM CONV STATE LAYOUT=DS from the A3 W4A8C8 Prefill an",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "opened",
+          "score": 3,
+          "titleZh": "[Doc] 移除 the forced DS layout from Qwen3.5-397B-A17B A3 PD examples",
+          "excerptZh": "Purpose — Keep the Qwen3.5-397B-A17B tutorial on main consistent with the proposed v0.34.0 change in 28543 and the Ascend recipe 更新 in 28544. - Implementation — 移除 export VLLM SSM CONV STATE LAYOUT=DS from the A3 W4A8C8 预填充 an"
+        },
+        {
+          "kind": "pr",
+          "number": 26894,
+          "title": "[BugFix][GDN] Avoid the BF16-only recurrent op for FP16 decode",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26894",
+          "author": "yinxiaoyun-tech",
+          "labels": [
+            "module:tests",
+            "ready-precise",
+            "first-time-contributor"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-18T01:19:18Z",
+          "updatedAt": "2026-12-26T10:01:53Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "vLLM 68620 lets a BF16 DFlash draft keep its own dtype beside an FP16 target. On Qwen3.5-9B the target still fails in GDN decode on A3. Disabling fused preprocessing leaves a call to aclnnRecurrentGatedDeltaRuleV2 , which rejects FP16 query",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][GDN] 避免使用仅限 BF16 的循环运算进行 FP16 解码",
+          "excerptZh": "vLLM 68620 lets a BF16 DFlash draft keep its own dtype beside an FP16 target. On Qwen3.5-9B the target still fails in GDN 解码 on A3. Disabling 融合 preprocessing leaves a call to aclnnRecurrentGatedDeltaRuleV2 , which rejects FP16 query"
+        }
+      ]
+    },
+    {
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "family": "Kimi",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 27781,
+          "title": "[Refactor][PR #61452 8] Migrate Kimi K3 and K3.1 cache planners to native KVCacheLayerConfig and KVCacheGroup",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27781",
+          "author": "Angazenn",
+          "labels": [
+            "module:tests",
+            "ready-precise",
+            "fast-track"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-22T12:35:42Z",
+          "updatedAt": "2026-12-26T10:17:43Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Part of 26398 (Stage C — PR 8; reference PoC: 26394). Migrates the Kimi K3 and Kimi K3.1 KV cache planners ( vllm ascend/models/kimi k3/cache config.py and vllm ascend/models/kimi k3/paired sfa cache.py ) and their AscendKVCacheConfigBuilde",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Refactor][PR #61452 8] 迁移 Kimi K3 and K3.1 缓存 planners to native KVCacheLayerConfig and KVCacheGroup",
+          "excerptZh": "Part of 26398 (Stage C — PR 8; reference PoC: 26394). Migrates the Kimi K3 and Kimi K3.1 KV 缓存 planners ( vllm ascend/models/kimi k3/缓存 配置.py and vllm ascend/models/kimi k3/paired sfa 缓存.py ) and their AscendKVCacheConfigBuilde"
+        },
+        {
+          "kind": "pr",
+          "number": 27832,
+          "title": "[Performance][SpecDecode] Use device lengths for GLM-5.2 and Kimi-K3.1-Pro MLA DSpark with DCP",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27832",
+          "author": "wzx0726",
+          "labels": [
+            "module:tests",
+            "ready-precise",
+            "ai-review"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-23T02:01:08Z",
+          "updatedAt": "2026-12-26T10:14:44Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "For 24277, remove the per-step CPU snapshot of corrected token counts when both the target and the DSpark draft can read device lengths under DCP. Three changes connect draft loading, backend selection and the runner's decision to copy. - L",
+          "modelIds": [
+            "glm-5.2",
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][SpecDecode] Use device lengths for GLM-5.2 and Kimi-K3.1-Pro MLA DSpark with DCP",
+          "excerptZh": "For 24277, 移除 the 每步 CPU snapshot of corrected token counts when both the target and the DSpark draft can read device lengths under DCP. Three changes connect draft 加载, backend selection and the runner's decision to copy. - L"
+        },
+        {
+          "kind": "pr",
+          "number": 28669,
+          "title": "[Test][Nightly] Check APC reuse, DSpark activity and latency in Kimi K3.1 Pro A3 1P1D",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28669",
+          "author": "Dwight2458",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-26T07:45:35Z",
+          "updatedAt": "2026-12-26T10:12:54Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "The dedicated Kimi K3.1 Pro APC jobs moved to weekly in 28586. This PR adds daily checks to the existing A3 1P1D job, reusing its five performance workloads and service launches. - Cold windows (S1, S3) require positive Prefill cache querie",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "opened",
+          "score": 2,
+          "titleZh": "[Test][Nightly] Check APC reuse, DSpark activity and latency in Kimi K3.1 Pro A3 1P1D",
+          "excerptZh": "The dedicated Kimi K3.1 Pro APC jobs moved to 每周 in 28586. This PR adds daily checks to the existing A3 1P1D job, reusing its five performance workloads and service launches. - Cold windows (S1, S3) require positive 预填充 缓存 querie"
+        },
+        {
+          "kind": "pr",
+          "number": 28330,
+          "title": "[Feature][KV Pool] Adapt and validate layerwise buffer reuse for Kimi K3.1 Pro",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28330",
+          "author": "hechengkai",
+          "labels": [
+            "documentation",
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-24T14:04:03Z",
+          "updatedAt": "2026-12-26T09:50:41Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Follow-up to 23618 for Kimi K3.1 Pro. Purpose — K3.1 uses the same kimi linear text model as K3. Its sparse attention layers also have separate indexer pages. With shared buffers enabled, the previous policy rotated main KV and KDA state wh",
+          "modelIds": [
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Feature][KV Pool] Adapt and validate layerwise buffer reuse for Kimi K3.1 Pro",
+          "excerptZh": "Follow-up to 23618 for Kimi K3.1 Pro. Purpose — K3.1 uses the same kimi linear text model as K3. Its 稀疏 注意力 layers also have separate 索引器 pages. With 共享 buffers 启用, the previous policy rotated main KV and KDA state wh"
+        }
+      ]
+    },
+    {
+      "id": "glm-5.2",
+      "name": "GLM-5.2",
+      "family": "GLM",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 27832,
+          "title": "[Performance][SpecDecode] Use device lengths for GLM-5.2 and Kimi-K3.1-Pro MLA DSpark with DCP",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27832",
+          "author": "wzx0726",
+          "labels": [
+            "module:tests",
+            "ready-precise",
+            "ai-review"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-23T02:01:08Z",
+          "updatedAt": "2026-12-26T10:14:44Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "For 24277, remove the per-step CPU snapshot of corrected token counts when both the target and the DSpark draft can read device lengths under DCP. Three changes connect draft loading, backend selection and the runner's decision to copy. - L",
+          "modelIds": [
+            "glm-5.2",
+            "kimi-k3"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][SpecDecode] Use device lengths for GLM-5.2 and Kimi-K3.1-Pro MLA DSpark with DCP",
+          "excerptZh": "For 24277, 移除 the 每步 CPU snapshot of corrected token counts when both the target and the DSpark draft can read device lengths under DCP. Three changes connect draft 加载, backend selection and the runner's decision to copy. - L"
         }
       ]
     },
@@ -431,12 +569,13 @@
           "labels": [
             "documentation",
             "module:tests",
-            "module:ops"
+            "module:ops",
+            "ready-precise"
           ],
           "state": "open",
           "draft": false,
           "createdAt": "2026-12-16T06:39:28Z",
-          "updatedAt": "2026-12-25T17:02:55Z",
+          "updatedAt": "2026-12-26T10:11:05Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
@@ -452,70 +591,34 @@
       ]
     },
     {
-      "id": "qwen3",
-      "name": "Qwen3",
+      "id": "qwen3-vl",
+      "name": "Qwen3-VL",
       "family": "Qwen",
       "items": [
         {
           "kind": "pr",
-          "number": 24877,
-          "title": "[Feature][SpecDecode] Support Qwen4Exp DSpark speculative decoding and unified r0-shared draft KV cache",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/24877",
-          "author": "Liuchenbing-2026",
+          "number": 27549,
+          "title": "[BugFix][MoE] Fill EPLB redundant expert slots for fused checkpoints",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27549",
+          "author": "SijieFu",
           "labels": [
-            "module:tests",
-            "ci-run",
-            "ai-review"
+            "module:ops"
           ],
           "state": "open",
           "draft": false,
-          "createdAt": "2026-12-07T07:13:08Z",
-          "updatedAt": "2026-12-25T16:43:15Z",
+          "createdAt": "2026-12-21T13:02:16Z",
+          "updatedAt": "2026-12-26T09:56:00Z",
           "closedAt": null,
           "mergedAt": null,
           "comments": 0,
-          "excerpt": "Enable single-stage Qwen4Exp DSpark speculative decoding ( method=\"dspark\" , Qwen3DSparkModel , aux hidden state=\"hc mix\" , PP=1 ) on Ascend MRV2 across both pinned vllm@v0.35.0 and vllm@main , and unify dense Qwen4Exp draft KV cache planni",
+          "excerpt": "EPLB-enabled serving corrupts every completion (token soup from the first token) for models whose checkpoints store MoE experts as fused tensors — e.g. Qwen3-VL-30B-A3B-Instruct , at any EP size and before any expert rearrangement commits. ",
           "modelIds": [
-            "qwen3"
+            "qwen3-vl"
           ],
           "action": "updated",
           "score": 3,
-          "titleZh": "[Feature][SpecDecode] 支持 Qwen4Exp DSpark 推测性解码和统一的 r0-shared draft KV 缓存",
-          "excerptZh": "启用 single-stage Qwen4Exp DSpark 投机解码 ( method=\"dspark\" , Qwen3DSparkModel , aux hidden state=\"hc mix\" , PP=1 ) on Ascend MRV2 across both pinned vllm@v0.35.0 and vllm@main , and unify dense Qwen4Exp draft KV 缓存 planni"
-        }
-      ]
-    },
-    {
-      "id": "llama",
-      "name": "Llama",
-      "family": "其他",
-      "items": [
-        {
-          "kind": "pr",
-          "number": 19678,
-          "title": "[Test] Add IQuest-Coder-V1-40B-Instruct accuracy config via hf_overrides",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/19678",
-          "author": "yanggg1133",
-          "labels": [
-            "documentation",
-            "module:tests",
-            "merge-conflicts"
-          ],
-          "state": "open",
-          "draft": false,
-          "createdAt": "2026-10-23T16:14:37Z",
-          "updatedAt": "2026-12-25T19:33:29Z",
-          "closedAt": null,
-          "mergedAt": null,
-          "comments": 0,
-          "excerpt": "Closes 10662. Parent task: 9079. What & Why IQuest-Coder-V1-40B-Instruct is a standard LLaMA backbone behind a custom architecture name ( IQuestCoderForCausalLM , verified against config.json + safetensors key layout: 723 keys, all standard",
-          "modelIds": [
-            "llama"
-          ],
-          "action": "updated",
-          "score": 0,
-          "titleZh": "[Test] 新增 IQuest-Coder-V1-40B-Instruct 精度 配置 via hf_overrides",
-          "excerptZh": "Closes 10662. Parent task: 9079. What & Why IQuest-Coder-V1-40B-Instruct is a standard LLaMA backbone behind a custom architecture name ( IQuestCoderForCausalLM , verified against 配置.json + safetensors key layout: 723 keys, all standard"
+          "titleZh": "[BugFix][MoE] Fill EPLB redundant expert slots for 融合 检查点",
+          "excerptZh": "EPLB-启用 服务 corrupts every completion (token soup from the first token) for models whose 检查点 store MoE experts as 融合 tensors — e.g. Qwen3-VL-30B-A3B-Instruct , at any EP size and before any expert rearrangement commits."
         }
       ]
     }
