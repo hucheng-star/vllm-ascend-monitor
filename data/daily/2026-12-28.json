@@ -1,0 +1,300 @@
+{
+  "day": "2026-12-28",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "platform",
+      "name": "平台与通用",
+      "family": "平台与通用",
+      "items": [
+        {
+          "kind": "issue",
+          "number": 28867,
+          "title": "[Bug]: Preempt offload restores the wrong Mamba state slot for hybrid models with MTP under synchronous scheduling",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28867",
+          "author": "jairitAge",
+          "labels": [
+            "advanced-features",
+            "mtp/speculative-decode"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-27T19:43:29Z",
+          "updatedAt": "2026-12-27T19:43:47Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "",
+          "modelIds": [],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Bug] Preempt 卸载 restores the wrong Mamba state slot for hybrid models with MTP under synchronous scheduling",
+          "excerptZh": ""
+        },
+        {
+          "kind": "issue",
+          "number": 28861,
+          "title": "[Bug]: Consecutive TPipe::FetchEventID calls return aliased EVENT_ID0 in add_rms_norm_bias_single_n.h and lightning_indexer_service_vector.h",
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28861",
+          "author": "lialittis",
+          "labels": [
+            "bug"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-27T18:19:42Z",
+          "updatedAt": "2026-12-27T18:19:42Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "",
+          "modelIds": [],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Bug] Consecutive TPipe::FetchEventID calls return aliased EVENT_ID0 in add_rms_norm_bias_single_n.h and lightning_indexer_service_vector.h",
+          "excerptZh": ""
+        }
+      ]
+    },
+    {
+      "id": "ds-v4.1",
+      "name": "DeepSeek V4.1",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23405,
+          "title": "[Performance][Model] Run DeepSeek-V4.1 decoder replay layers in ACL graphs and trim them in PIECEWISE graphs",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23405",
+          "author": "xiaohaifeng1999",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:core",
+            "merge-conflicts",
+            "ready-precise",
+            "ai-review"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-26T09:41:11Z",
+          "updatedAt": "2026-12-27T19:38:41Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Ports vLLM's DeepSeek-V4.1 decoder replay graph work (vllm-project/vllm 59532) to Ascend: run the decoder replay layers in graphs of their own, and trim the replay batch inside PIECEWISE graphs. DeepSeek-V4.1's tail layers only read each re",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][模型] 在 ACL 图中运行 DeepSeek-V4.1 解码器重放层，并在分段图中对其进行修剪",
+          "excerptZh": "Ports vLLM's DeepSeek-V4.1 decoder replay graph work (vllm-project/vllm 59532) to Ascend: run the decoder replay layers in graphs of their own, and trim the replay batch inside PIECEWISE graphs. DeepSeek-V4.1's tail layers only read each re"
+        },
+        {
+          "kind": "pr",
+          "number": 15076,
+          "title": "[Feature][LoRA] Support DeepSeek-V4.1 attention and W4A8 MoE LoRA on Ascend",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/15076",
+          "author": "Liuchenbing-2026",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:quantization",
+            "ready-precise",
+            "ci-run",
+            "ai-review"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-08-27T05:56:27Z",
+          "updatedAt": "2026-12-27T16:44:08Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Adds end-to-end Ascend NPU support for DeepSeek-V4.1 language-model LoRA on Atlas A3 (DSA attention, float32 GateLinear router, shared experts, and unquantized / W8A8 dynamic / per-channel W4A8 routed MoE) while preserving FULL DECODE ONLY",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][LoRA] 支持 DeepSeek-V4.1 注意力 and W4A8 MoE LoRA on Ascend",
+          "excerptZh": "Adds end-to-end Ascend NPU 支持 for DeepSeek-V4.1 language-model LoRA on Atlas A3 (DSA 注意力, float32 GateLinear router, 共享 experts, and unquantized / W8A8 dynamic / per-channel W4A8 routed MoE) while preserving FULL 解码 ONLY"
+        },
+        {
+          "kind": "pr",
+          "number": 28551,
+          "title": "[Feature][A5] Support 28-core DeepSeek V4.1 FlashInfer 3-op MLA, MegaMHC, and MegaMoE",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28551",
+          "author": "zyz111222",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:quantization"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-25T18:21:34Z",
+          "updatedAt": "2026-12-27T16:59:32Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "DeepSeek V4.1 fast paths on Ascend 950 ( FLASHMLA MEGA ATTN DSV41 , MegaMHC, and MegaMoE) currently block or fail on 28-core Ascend 950PR ( cube core num == 28 ) devices: - vllm ascend/third party/deepgemm.py ( supports deepgemm mega mhc ) ",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Feature][A5] 支持 28-core DeepSeek V4.1 FlashInfer 3-op MLA, MegaMHC, and MegaMoE",
+          "excerptZh": "DeepSeek V4.1 fast paths on Ascend 950 ( FLASHMLA MEGA ATTN DSV41 , MegaMHC, and MegaMoE) currently block or fail on 28-core Ascend 950PR ( cube core num == 28 ) devices: - vllm ascend/third party/deepgemm.py ( supports deepgemm mega mhc )"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5",
+      "name": "Qwen3.5",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 22688,
+          "title": "[BugFix][Quantization] Use ceil scaling for Qwen3.5 MXFP8 quantization",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22688",
+          "author": "CZT0",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:quantization",
+            "first-time-contributor"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-20T16:05:18Z",
+          "updatedAt": "2026-12-27T18:22:10Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Use ceil scaling ( scale alg=1 ) for Qwen3.5 MXFP8 weights and activations on Ascend 950 while preserving the existing MC2 communication mode ( mode=4 ). With floor/max-exponent scaling ( scale alg=0 ), DynamicMxQuantV3 clamps values in [44",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][Quantization] Use ceil scaling for Qwen3.5 MXFP8 量化",
+          "excerptZh": "Use ceil scaling ( scale alg=1 ) for Qwen3.5 MXFP8 权重 and activations on Ascend 950 while preserving the existing MC2 通信 mode ( mode=4 ). With floor/max-exponent scaling ( scale alg=0 ), DynamicMxQuantV3 clamps values in [44"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.6",
+      "name": "Qwen3.6",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 26180,
+          "title": "[Feature] Add FlashInfer Mega GDN prefill on Ascend A3",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26180",
+          "author": "Wangbei25",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "ready-precise",
+            "fast-track"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-15T02:10:21Z",
+          "updatedAt": "2026-12-27T17:48:18Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Enable FlashInfer Mega GDN by default for eligible Qwen3.6-35B pure-prefill batches on Ascend A3 with TP1, RecoverSSM, FP32 SSM state, and a compatible FlashInfer A3 wheel. The integration supports the model-scoped operator and AOT package ",
+          "modelIds": [
+            "qwen3.6"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature] 新增 FlashInfer Mega GDN 预填充 on Ascend A3",
+          "excerptZh": "启用 FlashInfer Mega GDN by default for eligible Qwen3.6-35B pure-预填充 batches on Ascend A3 with TP1, RecoverSSM, FP32 SSM state, and a compatible FlashInfer A3 wheel. The integration supports the model-scoped operator and AOT package"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8",
+      "name": "Qwen3.8",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 28778,
+          "title": "[Performance][Qwen4Exp] Fuse INT8 C8 QSA preparation, Union input broadcast, and direct output gating",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28778",
+          "author": "dypforever",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-26T18:09:02Z",
+          "updatedAt": "2026-12-27T16:20:14Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "1. Purpose : On Atlas A2/A3 INT8 C8 deployments of Qwen4Exp ( Qwen4-35B-A3B ) and Qwen3.8-Flash-Next , each QSA attention layer previously executed 5 separate pre-attention operators on prefill ( split qkv rmsnorm mrope kernel , compress qs",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][Qwen4Exp] 融合 INT8 C8 QSA preparation, Union input broadcast, and direct output gating",
+          "excerptZh": "1. Purpose : On Atlas A2/A3 INT8 C8 deployments of Qwen4Exp ( Qwen4-35B-A3B ) and Qwen3.8-Flash-Next , each QSA 注意力 layer previously executed 5 separate pre-注意力 operators on 预填充 ( 拆分 qkv rmsnorm mrope 内核 , compress qs"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4",
+      "name": "DeepSeek V4",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 27451,
+          "title": "[Perf][DSV4.1] Add opt-in TP8 low-latency decode integration (5 commits)",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27451",
+          "author": "linfeng-yuan",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:quantization",
+            "merge-conflicts"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-21T07:26:05Z",
+          "updatedAt": "2026-12-27T19:30:56Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Summary This draft PR introduces an opt-in TP8 low-latency decode integration for DeepSeek-V4.1-Flash on Ascend 950DT ( additional config.dsv41 low latency tp8: true ), delegating NPU-specific fused kernels to the standalone external packag",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Perf][DSV4.1] 新增 opt-in TP8 low-latency 解码 integration (5 commits)",
+          "excerptZh": "Summary This draft PR introduces an opt-in TP8 low-latency 解码 integration for DeepSeek-V4.1-Flash on Ascend 950DT ( additional 配置.dsv41 low latency tp8: true ), delegating NPU-specific 融合 内核 to the standalone external packag"
+        }
+      ]
+    }
+  ]
+}
