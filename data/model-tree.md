@@ -1,6 +1,6 @@
 # vLLM-Ascend 模型版本树
 
-更新时间：2026-12-28T23:00:10.425Z
+更新时间：2026-12-29T23:00:10.231Z
 
 版本按日期由近到远排列。同一条说明若点名多个模型，会同时出现在这些模型下。
 
@@ -1715,7 +1715,7 @@
 
 ##### 亮点
 
-- GLM-5.3 ：为 GLM-5.3-Flash 启用稀疏 SFA C8（INT8 打包 KV cache），为 GLM-5.2 启用 indexer MXFP4，为 GLM-5.&[#8534](https://github.com/vllm-project/vllm-ascend/issues/8534);.3 SFA 新增 TurboQuant 4-bit 潜在 KV cache（仅 A2/A3），修复 GLM MRV2 问题以及 GLM-5.2 DSpark 序列长度/每请求 FIA 边界，修复 GLM-5.3-Flash 小 slot 页膨胀问题，并为 GLM-5.3 回合移植始终开启的推理功能。 [#17115](https://github.com/vllm-project/vllm-ascend/issues/17115) [#17949](https://github.com/vllm-project/vllm-ascend/issues/17949) [#18060](https://github.com/vllm-project/vllm-ascend/issues/18060) [#17613](https://github.com/vllm-project/vllm-ascend/issues/17613) [#17571](https://github.com/vllm-project/vllm-ascend/issues/17571) [#17545](https://github.com/vllm-project/vllm-ascend/issues/17545) [#17876](https://github.com/vllm-project/vllm-ascend/issues/17876) †
+- GLM-5.3 ：为 GLM-5.3-Flash 启用稀疏 SFA C8（INT8 打包 KV cache），为 GLM-5.2 启用 indexer MXFP4，为 GLM-5.2/5.3 SFA 新增 TurboQuant 4-bit 潜在 KV cache（仅 A2/A3），修复 GLM MRV2 问题以及 GLM-5.2 DSpark 序列长度/每请求 FIA 边界，修复 GLM-5.3-Flash 小 slot 页膨胀问题，并为 GLM-5.3 回合移植始终开启的推理功能。 [#17115](https://github.com/vllm-project/vllm-ascend/issues/17115) [#17949](https://github.com/vllm-project/vllm-ascend/issues/17949) [#18060](https://github.com/vllm-project/vllm-ascend/issues/18060) [#17613](https://github.com/vllm-project/vllm-ascend/issues/17613) [#17571](https://github.com/vllm-project/vllm-ascend/issues/17571) [#17545](https://github.com/vllm-project/vllm-ascend/issues/17545) [#17876](https://github.com/vllm-project/vllm-ascend/issues/17876) †
 - GLM-5.2 / DeepSeek V4 Flash 0731 / DeepSeek V4 Pro 0813 精度与性能 ：解决 GLM-5.2 DSpark 接受率回退问题以及 DeepSeek V4 Flash-0731 / Pro-0813 精度问题（推理强度对齐、routed SwiGLU 限制和前端行为），并跨层复用 DSV4 compressor 元数据以提升性能。 [#12262](https://github.com/vllm-project/vllm-ascend/issues/12262) [#13531](https://github.com/vllm-project/vllm-ascend/issues/13531) [#13993](https://github.com/vllm-project/vllm-ascend/issues/13993) [#14074](https://github.com/vllm-project/vllm-ascend/issues/14074) [#14397](https://github.com/vllm-project/vllm-ascend/issues/14397) [#14624](https://github.com/vllm-project/vllm-ascend/issues/14624) [#14994](https://github.com/vllm-project/vllm-ascend/issues/14994) †
 
 #### v0.30.0rc1 · 2026.10.11（中文）
@@ -1870,10 +1870,6 @@
 ### GLM-5
 
 #### v0.30.0 · 2026.10.29（中文）
-
-##### 亮点
-
-- GLM-5.3 ：为 GLM-5.3-Flash 启用稀疏 SFA C8（INT8 打包 KV cache），为 GLM-5.2 启用 indexer MXFP4，为 GLM-5.&[#8534](https://github.com/vllm-project/vllm-ascend/issues/8534);.3 SFA 新增 TurboQuant 4-bit 潜在 KV cache（仅 A2/A3），修复 GLM MRV2 问题以及 GLM-5.2 DSpark 序列长度/每请求 FIA 边界，修复 GLM-5.3-Flash 小 slot 页膨胀问题，并为 GLM-5.3 回合移植始终开启的推理功能。 [#17115](https://github.com/vllm-project/vllm-ascend/issues/17115) [#17949](https://github.com/vllm-project/vllm-ascend/issues/17949) [#18060](https://github.com/vllm-project/vllm-ascend/issues/18060) [#17613](https://github.com/vllm-project/vllm-ascend/issues/17613) [#17571](https://github.com/vllm-project/vllm-ascend/issues/17571) [#17545](https://github.com/vllm-project/vllm-ascend/issues/17545) [#17876](https://github.com/vllm-project/vllm-ascend/issues/17876) †
 
 ##### 文档
 

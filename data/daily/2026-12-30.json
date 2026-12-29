@@ -1,0 +1,346 @@
+{
+  "day": "2026-12-30",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "glm-5",
+      "name": "GLM-5",
+      "family": "GLM",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 29220,
+          "title": "[Refactor][PR #61452 5] Migrate Step5, MiniMax-M3, HY-V4-Flash, GLM-5-Next, and Qwen4-Exp caches to native KVCacheLayerConfig and KVCacheGroup",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/29220",
+          "author": "Angazenn",
+          "labels": [
+            "module:tests",
+            "ready-precise"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-29T06:57:13Z",
+          "updatedAt": "2026-12-29T19:58:56Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Part of 26398 (Stage C, PR 5 — combined with PR 9; supersedes 29217). 1. Purpose : Migrate five model families — Step5 , MiniMax-M3 , HY-V4-Flash , GLM-5-Next , and Qwen4-Exp — off vllm ascend.core.kv cache compat shims ( FullAttentionSpec ",
+          "modelIds": [
+            "glm-5"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Refactor][PR #61452 5] 迁移 Step5, MiniMax-M3, HY-V4-Flash, GLM-5-Next, and Qwen4-Exp caches to native KVCacheLayerConfig and KVCacheGroup",
+          "excerptZh": "Part of 26398 (Stage C, PR 5 — combined with PR 9; supersedes 29217). 1. Purpose : 迁移 five model families — Step5 , MiniMax-M3 , HY-V4-Flash , GLM-5-Next , and Qwen4-Exp — off vllm ascend.core.KV 缓存 compat shims ( FullAttentionSpec"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8",
+      "name": "Qwen3.8",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 29017,
+          "title": "[Performance][Qwen4Exp] Fuse INT8 C8 QSA main Q/Gate split, query quantization, and KV page writes",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/29017",
+          "author": "dypforever",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "ready-precise"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-28T09:08:35Z",
+          "updatedAt": "2026-12-29T18:10:37Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "�� 1. Purpose : On Atlas A2/A3 Qwen4Exp ( Qwen4-35B-A3B ) and Qwen3.8-Flash-Next INT8 C8 QSA deployments, main attention Q/K/V/Gate preparation ( split qkv rmsnorm mrope ), INT8 C8 main query dynamic quantization ( quantize qsa query ), and",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][Qwen4Exp] 融合 INT8 C8 QSA main Q/Gate 拆分, query 量化, and KV page writes",
+          "excerptZh": "�� 1. Purpose : On Atlas A2/A3 Qwen4Exp ( Qwen4-35B-A3B ) and Qwen3.8-Flash-Next INT8 C8 QSA deployments, main 注意力 Q/K/V/Gate preparation ( 拆分 qkv rmsnorm mrope ), INT8 C8 main query dynamic 量化 ( quantize qsa query ), and"
+        },
+        {
+          "kind": "pr",
+          "number": 29078,
+          "title": "[Performance][Qwen4Exp] Fuse INT8/FP8 QSA Indexer QLI query preparation and 4:1 key group compression",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/29078",
+          "author": "dypforever",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "ready-precise"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-28T12:21:45Z",
+          "updatedAt": "2026-12-29T17:58:27Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "�� 1. Purpose : On Atlas A2/A3/A5 Qwen4Exp ( Qwen4-35B-A3B ) and Qwen3.8-Flash-Next QSA layers, Indexer QLIv2 query preparation ( triton qsa rmsnorm mrope + prepare qli query ) and 4:1 raw-key group compression with ring-buffer state update",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][Qwen4Exp] 融合 INT8/FP8 QSA 索引器 QLI query preparation and 4:1 key group compression",
+          "excerptZh": "�� 1. Purpose : On Atlas A2/A3/A5 Qwen4Exp ( Qwen4-35B-A3B ) and Qwen3.8-Flash-Next QSA layers, 索引器 QLIv2 query preparation ( triton qsa rmsnorm mrope + prepare qli query ) and 4:1 raw-key group compression with ring-buffer state 更新"
+        },
+        {
+          "kind": "pr",
+          "number": 29016,
+          "title": "[Performance][Qwen4Exp] Fuse Union GBSA input broadcast and direct output sigmoid gating",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/29016",
+          "author": "dypforever",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "ready-precise"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-28T09:08:32Z",
+          "updatedAt": "2026-12-29T17:47:03Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "�� 1. Purpose : - On upstream/main , unmerged INT8 C8 Qwen4Exp ( Qwen4-35B-A3B ) / Qwen3.8-Flash-Next QSA layers ( self.fuse indexer projection == False ) exited early to super().forward , running unshared input DynamicQuantV2 launches plus",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][Qwen4Exp] 融合 Union GBSA input broadcast and direct output sigmoid gating",
+          "excerptZh": "�� 1. Purpose : - On upstream/main , unmerged INT8 C8 Qwen4Exp ( Qwen4-35B-A3B ) / Qwen3.8-Flash-Next QSA layers ( self.融合 索引器 projection == False ) exited early to super().forward , running unshared input DynamicQuantV2 launches plus"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4.1",
+      "name": "DeepSeek V4.1",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23405,
+          "title": "[Performance][Model] Run DeepSeek-V4.1 decoder replay layers in ACL graphs and trim them in PIECEWISE graphs",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23405",
+          "author": "xiaohaifeng1999",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:core",
+            "ready-precise",
+            "ai-review"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-26T09:41:11Z",
+          "updatedAt": "2026-12-29T17:23:40Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Ports vLLM's DeepSeek-V4.1 decoder replay graph work (vllm-project/vllm 59532) to Ascend. Problem. DeepSeek-V4.1's decoder tail still attends to the long-context shared KV cache; bounded replay is an approximation that recomputes the tail f",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][模型] 在 ACL 图中运行 DeepSeek-V4.1 解码器重放层，并在分段图中对其进行修剪",
+          "excerptZh": "Ports vLLM's DeepSeek-V4.1 decoder replay graph work (vllm-project/vllm 59532) to Ascend. Problem. DeepSeek-V4.1's decoder tail still attends to the long-context 共享 KV 缓存; bounded replay is an approximation that recomputes the tail f"
+        },
+        {
+          "kind": "pr",
+          "number": 29180,
+          "title": "[Feature][Attention] Support prefill context parallelism for native DeepSeek V4.1 FlashMLA on Ascend 950",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/29180",
+          "author": "LXX1122",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:core",
+            "fast-track"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-29T03:25:30Z",
+          "updatedAt": "2026-12-29T16:58:06Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "- Purpose . Run DeepSeek V4.1 Flash on Ascend 950 with the native FLASHMLA MEGA ATTN DSV41 backend when prefill spans a PCP group. Preserve the PCP1 implementation and the existing DSA path for other configurations. Related work on generic ",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][Attention] 支持 预填充 context parallelism for native DeepSeek V4.1 FlashMLA on Ascend 950",
+          "excerptZh": "Purpose . Run DeepSeek V4.1 Flash on Ascend 950 with the native FLASHMLA MEGA ATTN DSV41 backend when 预填充 spans a PCP group. Preserve the PCP1 implementation and the existing DSA path for other configurations. Related work on generic"
+        },
+        {
+          "kind": "pr",
+          "number": 29093,
+          "title": "[Performance][Engram] Accelerate SharedUvaBuffer allocation and MXFP8 loading with memfd THP and parallel pread",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/29093",
+          "author": "YLlllllllllll",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-28T13:25:23Z",
+          "updatedAt": "2026-12-29T16:20:16Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "1. Purpose — Accelerates cold-boot startup and removes /dev/shm tmpfs quota requirements for host-offloaded DeepSeek-V4.1 Engram tables on Ascend NPUs: - Previously, SharedUvaBuffer allocated shared tables via multiprocessing.shared memory.",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][Engram] Accelerate SharedUvaBuffer allocation and MXFP8 加载 with memfd THP and parallel pread",
+          "excerptZh": "1. Purpose — Accelerates cold-boot startup and removes /dev/shm tmpfs quota requirements for host-offloaded DeepSeek-V4.1 Engram tables on Ascend NPUs: - Previously, SharedUvaBuffer allocated 共享 tables via multiprocessing.共享 显存."
+        }
+      ]
+    },
+    {
+      "id": "qwen3.6",
+      "name": "Qwen3.6",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 29037,
+          "title": "[Performance][KV Cache] Isolate Qwen3.6 DSpark draft blocks and compact hybrid KV pages",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/29037",
+          "author": "Wangbei25",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:core"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-28T09:51:38Z",
+          "updatedAt": "2026-12-29T17:15:01Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "On Qwen3.6-35B-A3B with INT8 QFA and GDN states, a 128-token BF16 DSpark draft block can occupy an entire target slot. Most of that space goes to padding. This change gives the draft sliding window two optional ways to use less KV space whi",
+          "modelIds": [
+            "qwen3.6"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][KV Cache] Isolate Qwen3.6 DSpark draft blocks and compact hybrid KV pages",
+          "excerptZh": "On Qwen3.6-35B-A3B with INT8 QFA and GDN states, a 128-token BF16 DSpark draft block can occupy an entire target slot. Most of that space goes to padding. This change gives the draft sliding window two optional ways to use less KV space whi"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4",
+      "name": "DeepSeek V4",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 21142,
+          "title": "[Attention][Feature] Add prefill indexer row sharding for DeepSeek-V4 on pure-TP deployments",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21142",
+          "author": "boes129",
+          "labels": [
+            "module:tests",
+            "ci-run"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-06T02:45:05Z",
+          "updatedAt": "2026-12-29T16:46:09Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "On pure-TP deployments every tensor-parallel rank runs the DeepSeek V4 C4 lightning indexer over all prefill rows with the same replicated projections, so the scoring and TopK work is repeated tensor parallel size times. This PR gives each",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[注意][Feature] 为纯 TP 部署的 DeepSeek-V4 添加预填充索引器行分片",
+          "excerptZh": "On pure-TP deployments every tensor-parallel rank runs the DeepSeek V4 C4 lightning 索引器 over all 预填充 rows with the same replicated projections, so the scoring and TopK work is repeated 张量并行 size times. This PR gives each"
+        },
+        {
+          "kind": "pr",
+          "number": 29302,
+          "title": "[Feature][DSV4.1] Add FlashInfer QLI and QSLI on Ascend 950",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/29302",
+          "author": "xiaogan1998-dafeiyu",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:core"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-29T11:29:50Z",
+          "updatedAt": "2026-12-29T19:11:53Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Part of 28718 (WS-3). This draft includes 28955 at aae496162 to exercise the shared backend. Review the WS-3 changes only or view the backend dispatch commit. The dependency should land first. Refresh this branch against main before merging",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Feature][DSV4.1] 新增 FlashInfer QLI and QSLI on Ascend 950",
+          "excerptZh": "Part of 28718 (WS-3). This draft includes 28955 at aae496162 to exercise the 共享 backend. Review the WS-3 changes only or view the backend dispatch commit. The dependency should land first. Refresh this branch against main before merging"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5",
+      "name": "Qwen3.5",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 29193,
+          "title": "[Performance][Qwen3.5] Fuse non-packed GDN qkvz/ba input projections into one GEMM",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/29193",
+          "author": "zhang-hj01",
+          "labels": [
+            "module:tests",
+            "first-time-contributor"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-29T04:35:01Z",
+          "updatedAt": "2026-12-29T16:07:07Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "[Performance][Qwen3.5] Fuse non-packed GDN qkvz/ba input projections into one GEMM Fixes 29192 Qwen3.5-2B (and other non-packed Qwen3.5 dense checkpoints) runs two BF16 GEMMs on the same hidden states in every GDN layer: in proj qkvz (8192 ",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][Qwen3.5] 融合 non-packed GDN qkvz/ba input projections into one GEMM",
+          "excerptZh": "[Performance][Qwen3.5] 融合 non-packed GDN qkvz/ba input projections into one GEMM Fixes 29192 Qwen3.5-2B (and other non-packed Qwen3.5 dense 检查点) runs two BF16 GEMMs on the same hidden states in every GDN layer: in proj qkvz (8192"
+        }
+      ]
+    }
+  ]
+}
