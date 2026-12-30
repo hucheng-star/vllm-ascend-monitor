@@ -1,0 +1,419 @@
+{
+  "day": "2026-12-31",
+  "timezone": "Asia/Shanghai",
+  "groups": [
+    {
+      "id": "ds-v4.1",
+      "name": "DeepSeek V4.1",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 29526,
+          "title": "[Feature][Engram] Allow DeepEP host offload on L0 mesh topologies",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/29526",
+          "author": "zyz111222",
+          "labels": [
+            "module:tests",
+            "fast-track"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-30T19:44:04Z",
+          "updatedAt": "2026-12-30T20:03:24Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "- Purpose : Allow DeepSeek V4.1 Engram CPU offload to use deep ep.EngramBuffer on single-domain L0 mesh topologies (e.g., Atlas 850 / 650E without a layer-1 CLOS) when the installed deep ep wheel advertises EngramBuffer.SUPPORTS L0 MESH = T",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "opened",
+          "score": 6,
+          "titleZh": "[Feature][Engram] Allow DeepEP host 卸载 on L0 mesh topologies",
+          "excerptZh": "Purpose : Allow DeepSeek V4.1 Engram CPU 卸载 to use deep ep.EngramBuffer on single-domain L0 mesh topologies (e.g., Atlas 850 / 650E without a layer-1 CLOS) when the installed deep ep wheel advertises EngramBuffer.SUPPORTS L0 MESH = T"
+        },
+        {
+          "kind": "pr",
+          "number": 28947,
+          "title": "[Performance][PCP] Skip unused local C2 token metadata in DeepSeek V4.1 prefill",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28947",
+          "author": "delabench",
+          "labels": [
+            "module:tests"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-28T06:46:49Z",
+          "updatedAt": "2026-12-30T22:07:42Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Purpose Related to 27567. DeepSeek V4.1 PCP prefill builds C2 compressor state for both local chunks and the global batch. Local pooling only reads the ring. The cache writer uses the global source positions and RoPE tables. Computing both ",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][PCP] Skip unused local C2 token 元数据 in DeepSeek V4.1 预填充",
+          "excerptZh": "Purpose Related to 27567. DeepSeek V4.1 PCP 预填充 builds C2 压缩器 state for both local chunks and the global batch. Local 池化 only reads the ring. The 缓存 writer uses the global source positions and RoPE tables. Computing both"
+        },
+        {
+          "kind": "pr",
+          "number": 23405,
+          "title": "[Performance][Model] Run DeepSeek-V4.1 decoder replay layers in ACL graphs and trim them in PIECEWISE graphs",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23405",
+          "author": "xiaohaifeng1999",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:core",
+            "ready-precise",
+            "ai-review"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-11-26T09:41:11Z",
+          "updatedAt": "2026-12-30T17:23:42Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Ports vLLM's DeepSeek-V4.1 decoder replay graph work (vllm-project/vllm 59532) to Ascend. Problem. DeepSeek-V4.1's decoder tail still attends to the long-context shared KV cache; bounded replay is an approximation that recomputes the tail f",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][模型] 在 ACL 图中运行 DeepSeek-V4.1 解码器重放层，并在分段图中对其进行修剪",
+          "excerptZh": "Ports vLLM's DeepSeek-V4.1 decoder replay graph work (vllm-project/vllm 59532) to Ascend. Problem. DeepSeek-V4.1's decoder tail still attends to the long-context 共享 KV 缓存; bounded replay is an approximation that recomputes the tail f"
+        },
+        {
+          "kind": "pr",
+          "number": 29180,
+          "title": "[Feature][Attention] Support prefill context parallelism for native DeepSeek V4.1 FlashMLA on Ascend 950",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/29180",
+          "author": "LXX1122",
+          "labels": [
+            "module:tests",
+            "module:core",
+            "merge-conflicts"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-29T03:25:30Z",
+          "updatedAt": "2026-12-30T16:42:19Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "- Purpose . Run DeepSeek V4.1 Flash on Ascend 950 with the native FLASHMLA MEGA ATTN DSV41 backend when prefill spans a PCP group. Preserve the PCP1 implementation and the existing DSA path for other configurations. Related work on generic ",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][Attention] 支持 预填充 context parallelism for native DeepSeek V4.1 FlashMLA on Ascend 950",
+          "excerptZh": "Purpose . Run DeepSeek V4.1 Flash on Ascend 950 with the native FLASHMLA MEGA ATTN DSV41 backend when 预填充 spans a PCP group. Preserve the PCP1 implementation and the existing DSA path for other configurations. Related work on generic"
+        },
+        {
+          "kind": "pr",
+          "number": 29189,
+          "title": "[Feature][A5] Add peer DeepEP MegaMoE and FlashInfer MegaMHC backends for Ascend 950",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/29189",
+          "author": "zyz111222",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:quantization"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-29T04:00:05Z",
+          "updatedAt": "2026-12-30T20:43:23Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Closes part of 28746 (Stage 1: Peer Non-Attention Operator Stack for DeepSeek V4.1 on Ascend 950). Modeled directly on the peer-backend architecture of 28718, this PR introduces explicit DeepEP MegaMoE and FlashInfer-Ascend MegaMHC peer bac",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Feature][A5] 新增 peer DeepEP MegaMoE and FlashInfer MegaMHC backends for Ascend 950",
+          "excerptZh": "Closes part of 28746 (Stage 1: Peer Non-注意力 Operator Stack for DeepSeek V4.1 on Ascend 950). Modeled directly on the peer-backend architecture of 28718, this PR introduces explicit DeepEP MegaMoE and FlashInfer-Ascend MegaMHC peer bac"
+        },
+        {
+          "kind": "pr",
+          "number": 28551,
+          "title": "[Feature][A5] Support 28-core DeepSeek V4.1 FlashInfer 3-op MLA, MegaMHC, and MegaMoE",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28551",
+          "author": "zyz111222",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "module:core",
+            "module:quantization"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-25T18:21:34Z",
+          "updatedAt": "2026-12-30T20:08:51Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "DeepSeek V4.1 fast paths on Ascend 950 ( FLASHMLA MEGA ATTN DSV41 , MegaMHC, and MegaMoE) currently restrict execution to (32, 36) Cube cores and fail on 28-core Ascend 950 devices ( cube core num == 28 ). This Draft PR focuses strictly on ",
+          "modelIds": [
+            "ds-v4.1"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Feature][A5] 支持 28-core DeepSeek V4.1 FlashInfer 3-op MLA, MegaMHC, and MegaMoE",
+          "excerptZh": "DeepSeek V4.1 fast paths on Ascend 950 ( FLASHMLA MEGA ATTN DSV41 , MegaMHC, and MegaMoE) currently restrict execution to (32, 36) Cube cores and fail on 28-core Ascend 950 devices ( cube core num == 28 ). This Draft PR focuses strictly on"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.8",
+      "name": "Qwen3.8",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 23760,
+          "title": "[Performance][Qwen4Exp] Optimize QSA decode preparation, compression, and rotary paths",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23760",
+          "author": "Nothing-98",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "merge-conflicts"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-11-29T13:12:05Z",
+          "updatedAt": "2026-12-30T16:06:57Z",
+          "closedAt": "2026-12-30T16:06:57Z",
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Accelerates the Qwen3.8-Next ( Qwen4Exp ) QSA decode and speculative verification ( MTP ) hotpath on Ascend via four orthogonal, model-specific optimizations in vllm ascend/models/qwen4 exp/ and vllm ascend/ops/triton/ : 1. Sorted GBSA comp",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "closed",
+          "score": 4,
+          "titleZh": "[Performance][Qwen4Exp] 优化 QSA 解码 preparation, compression, and rotary paths",
+          "excerptZh": "Accelerates the Qwen3.8-Next ( Qwen4Exp ) QSA 解码 and 投机 verification ( MTP ) hotpath on Ascend via four orthogonal, model-specific 优化 in vllm ascend/models/qwen4 exp/ and vllm ascend/ops/triton/ : 1. Sorted GBSA comp"
+        },
+        {
+          "kind": "pr",
+          "number": 23761,
+          "title": "[Performance][Qwen4Exp] Fuse HyperConnection combine, norm, and FRACTAL_NZ projections into HcGatedResidualNz",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23761",
+          "author": "Nothing-98",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:ops",
+            "merge-conflicts"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-11-29T13:12:08Z",
+          "updatedAt": "2026-12-30T16:06:55Z",
+          "closedAt": "2026-12-30T16:06:55Z",
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Accelerates Qwen3.8-Next ( Qwen4Exp ) HyperConnection ( HC ) residual mixing and final-weight combine on Atlas A3 ( csrc/moe/hc gated residual nz/ , vllm ascend/models/qwen4 exp/hc fused.py , vllm ascend/ops/triton/qwen4 exp/hc.py ): 1. Sin",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "closed",
+          "score": 4,
+          "titleZh": "[Performance][Qwen4Exp] 融合 HyperConnection combine, norm, and FRACTAL_NZ projections into HcGatedResidualNz",
+          "excerptZh": "Accelerates Qwen3.8-Next ( Qwen4Exp ) HyperConnection ( HC ) residual mixing and final-权重 combine on Atlas A3 ( csrc/moe/hc gated residual nz/ , vllm ascend/models/qwen4 exp/hc 融合.py , vllm ascend/ops/triton/qwen4 exp/hc.py ): 1. Sin"
+        },
+        {
+          "kind": "pr",
+          "number": 24761,
+          "title": "[Feature][Ops][A3] Add BF16 pure-TileLang GDN RecoverSSM kernels for Qwen3.8 Flash Next",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24761",
+          "author": "Nothing-98",
+          "labels": [
+            "module:tests",
+            "module:ops",
+            "merge-conflicts"
+          ],
+          "state": "closed",
+          "draft": false,
+          "createdAt": "2026-12-05T11:02:30Z",
+          "updatedAt": "2026-12-30T16:06:50Z",
+          "closedAt": "2026-12-30T16:06:50Z",
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Adds standalone Ascend A3 BF16 100% pure-TileLang GDN RecoverSSM operators for Qwen3.8 Flash Next ( HK/HV = 8/24 , MTP3, BF16 SSM state), stacked cleanly on top of 24608 with zero A5 code and zero file overlap with the paired framework PR. ",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "closed",
+          "score": 4,
+          "titleZh": "[Feature][Ops][A3] 新增 BF16 pure-TileLang GDN RecoverSSM 内核 for Qwen3.8 Flash Next",
+          "excerptZh": "Adds standalone Ascend A3 BF16 100% pure-TileLang GDN RecoverSSM operators for Qwen3.8 Flash Next ( HK/HV = 8/24 , MTP3, BF16 SSM state), stacked cleanly on top of 24608 with zero A5 code and zero file 重叠 with the paired framework PR."
+        },
+        {
+          "kind": "pr",
+          "number": 29332,
+          "title": "[Recipe][BugFix] Align Qwen3.8-27B A2 PD measured preset with verified runbook",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/29332",
+          "author": "juntaohee-spec",
+          "labels": [
+            "recipe",
+            "first-time-contributor"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-29T14:10:06Z",
+          "updatedAt": "2026-12-30T16:13:59Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Align the pd measured preset ( ascend 910b , PD cluster) so the generated Prefill / Decode / Ascend Router commands match the verified A2 1P1D runbook (Atlas 800I A2, Ascend 910B, W8A8C8 INT8 , MooncakeConnectorV1, MTP x4). Upstream recentl",
+          "modelIds": [
+            "qwen3.8"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Recipe][BugFix] 对齐 Qwen3.8-27B A2 PD measured preset with verified runbook",
+          "excerptZh": "对齐 the pd measured preset ( ascend 910b , PD cluster) so the generated 预填充 / 解码 / Ascend Router commands match the verified A2 1P1D runbook (Atlas 800I A2, Ascend 910B, W8A8C8 INT8 , MooncakeConnectorV1, MTP x4). Upstream recentl"
+        }
+      ]
+    },
+    {
+      "id": "ds-v4",
+      "name": "DeepSeek V4",
+      "family": "DeepSeek",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 28955,
+          "title": "[Feature][DSV4.1] Add opt-in FlashInfer sparse MLA on Ascend 950",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28955",
+          "author": "rikakuhi",
+          "labels": [
+            "module:tests",
+            "module:core"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-28T07:19:02Z",
+          "updatedAt": "2026-12-30T17:20:52Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Refs 28718 (WS-1). - Purpose — DeepSeek V4.1 users on Ascend 950 can opt into FlashInfer sparse MLA with --attention-backend FLASHINFER MLA SPARSE DSV41 for prefill and decode regardless of core count. 28551 targets three decode operators o",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Feature][DSV4.1] 新增 opt-in FlashInfer 稀疏 MLA on Ascend 950",
+          "excerptZh": "Refs 28718 (WS-1). - Purpose — DeepSeek V4.1 users on Ascend 950 can opt into FlashInfer 稀疏 MLA with --注意力-backend FLASHINFER MLA 稀疏 DSV41 for 预填充 and 解码 regardless of core count. 28551 targets three 解码 operators o"
+        },
+        {
+          "kind": "pr",
+          "number": 29302,
+          "title": "[Feature][DSV4.1] Add FlashInfer QLI and QSLI on Ascend 950",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/29302",
+          "author": "xiaogan1998-dafeiyu",
+          "labels": [
+            "documentation",
+            "module:tests",
+            "module:core",
+            "merge-conflicts"
+          ],
+          "state": "open",
+          "draft": true,
+          "createdAt": "2026-12-29T11:29:50Z",
+          "updatedAt": "2026-12-30T18:55:23Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "Part of 28718 (WS-3). This draft includes 28955 at aae496162 to exercise the shared backend. Review the WS-3 changes only or view the backend dispatch commit. The dependency should land first. Refresh this branch against main before merging",
+          "modelIds": [
+            "ds-v4"
+          ],
+          "action": "updated",
+          "score": 2,
+          "titleZh": "[Feature][DSV4.1] 新增 FlashInfer QLI and QSLI on Ascend 950",
+          "excerptZh": "Part of 28718 (WS-3). This draft includes 28955 at aae496162 to exercise the 共享 backend. Review the WS-3 changes only or view the backend dispatch commit. The dependency should land first. Refresh this branch against main before merging"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5",
+      "name": "Qwen3.5",
+      "family": "Qwen",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 29510,
+          "title": "[BugFix][Spec Decode] Fail fast when Qwen3.5 SFT checkpoint lacks MTP weights",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/29510",
+          "author": "twohappy",
+          "labels": [
+            "module:tests",
+            "first-time-contributor"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-30T13:30:15Z",
+          "updatedAt": "2026-12-30T16:46:47Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "SFT-exported local Qwen3.5 checkpoints often save only the language-model backbone while retaining MTP keys in config.json . When Qwen3.5 MTP speculative decoding is enabled on such a checkpoint, upstream vLLM v0.36.0 crashes late inside de",
+          "modelIds": [
+            "qwen3.5"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[BugFix][Spec Decode] Fail fast when Qwen3.5 SFT 检查点 lacks MTP 权重",
+          "excerptZh": "SFT-exported local Qwen3.5 检查点 often save only the language-model backbone while retaining MTP keys in 配置.json . When Qwen3.5 MTP 投机解码 is 启用 on such a 检查点, upstream vLLM v0.36.0 crashes late inside de"
+        }
+      ]
+    },
+    {
+      "id": "glm-5",
+      "name": "GLM-5",
+      "family": "GLM",
+      "items": [
+        {
+          "kind": "pr",
+          "number": 29488,
+          "title": "[Performance][Model] Pad GLM5Next KDA in_proj_qkvbfg_a to 64-dim Cube alignment",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/29488",
+          "author": "mantuoluozk",
+          "labels": [
+            "module:tests",
+            "first-time-contributor"
+          ],
+          "state": "open",
+          "draft": false,
+          "createdAt": "2026-12-30T09:43:39Z",
+          "updatedAt": "2026-12-30T16:00:03Z",
+          "closedAt": null,
+          "mergedAt": null,
+          "comments": 0,
+          "excerpt": "- Purpose : Improve decode GEMM efficiency of Glm5NextLinearAttention.in proj qkvbfg a on Ascend NPUs by aligning its output dimension to a multiple of 64 for Cube execution. - Why : For GLM-5.3-Flash (e.g., TP=8 , local num heads=8 , head ",
+          "modelIds": [
+            "glm-5"
+          ],
+          "action": "updated",
+          "score": 3,
+          "titleZh": "[Performance][Model] Pad GLM5Next KDA in_proj_qkvbfg_a to 64-dim Cube alignment",
+          "excerptZh": "Purpose : 改进 解码 GEMM efficiency of Glm5NextLinearAttention.in proj qkvbfg a on Ascend NPUs by aligning its output dimension to a multiple of 64 for Cube execution. - Why : For GLM-5.3-Flash (e.g., TP=8 , local num heads=8 , head"
+        }
+      ]
+    }
+  ]
+}

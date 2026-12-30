@@ -1,6 +1,6 @@
 # vLLM-Ascend 模型版本树
 
-更新时间：2026-12-29T23:00:10.231Z
+更新时间：2026-12-30T23:00:23.758Z
 
 版本按日期由近到远排列。同一条说明若点名多个模型，会同时出现在这些模型下。
 
@@ -119,6 +119,12 @@
 - A3和Ascend 950产品上的DeepSeek V4 Pro在P/D分离和共置部署中均可能显示持续增加的内存使用，最终导致OOM或服务不稳定。 [#12345](https://github.com/vllm-project/vllm-ascend/issues/12345)
 
 ### DeepSeek V4.1
+
+#### v0.35.0rc2 · 2026.12.30（中文）
+
+##### 稳定性与错误修复
+
+- DeepSeek-V4.1-Flash first-request failure: Preserved grouped woa weight storage during NZ conversion with weightnzmode=2 , fixing HTTP 500 errors on the first request. [#28575](https://github.com/vllm-project/vllm-ascend/issues/28575)
 
 #### v0.35.0rc1 · 2026.12.22（中文）
 
@@ -2558,6 +2564,18 @@
 
 ### 平台与通用
 
+#### v0.35.0rc2 · 2026.12.30（中文）
+
+##### 稳定性与错误修复
+
+- Qwen4 memory growth and OOM: Reused MRoPE buffers to prevent variable-length prefill batches from retaining separate buffers for each step length and exhausting NPU memory during long-running workloads. [#28269](https://github.com/vllm-project/vllm-ascend/issues/28269)
+- A2/A3 MegaMoE empty outputs and performance regression: Restored required data-parallel synchronization to address empty-text outputs and degraded decode performance in affected configurations. [#28061](https://github.com/vllm-project/vllm-ascend/issues/28061)
+- EPLB connection timeouts and migration stalls: Fixed HIXL cross-device connection timeouts on affected Ascend 950 systems, and replaced full-stream waits with event synchronization to prevent expert migration from stalling during continuous inference. [#27618](https://github.com/vllm-project/vllm-ascend/issues/27618) , [#28490](https://github.com/vllm-project/vllm-ascend/issues/28490)
+- HiSparse startup failure: Added tuple-aware Triton launches to fix the warmup error launch expects 16 arguments, got 47 . [#27762](https://github.com/vllm-project/vllm-ascend/issues/27762)
+- FlashComm1 with pipeline parallelism: Fixed intermediate tensor size mismatches at pipeline-stage handoff for GLM-5.3 and other models using the DeepSeek V2 decoder. [#27773](https://github.com/vllm-project/vllm-ascend/issues/27773)
+- SparseFlashMLA warmup failure: Fixed CANN DSL tensor-type errors when attention sinks are supplied as a Parameter . [#27757](https://github.com/vllm-project/vllm-ascend/issues/27757)
+- FlashMLA on 36-core Ascend 950DT: Updated A5 prebuilt operators to remove a hardcoded 32-core assumption that caused prefill failures, and expanded the precompiled JIT cache. [#27824](https://github.com/vllm-project/vllm-ascend/issues/27824)
+
 #### v0.35.0rc1 · 2026.12.22（中文）
 
 ##### 亮点
@@ -2889,12 +2907,6 @@
 - 在 RoCE 网络下，使用 mooncake 后端的 KV pooling 不支持 SSD offload 场景，因为 kvcache-ai/Mooncake[#4756](https://github.com/vllm-project/vllm-ascend/issues/4756) 未合入当前 Mooncake 版本。 [#19707](https://github.com/vllm-project/vllm-ascend/issues/19707)
 - 当使用 mooncake 后端进行分层 KV pooling 并启用 SSD offload + 流水线并行时，由于 kvcache-ai/Mooncake[#3658](https://github.com/vllm-project/vllm-ascend/issues/3658) ，我们无法命中 SSD 上的 kvcache，且修复该问题的 PR kvcache-ai/Mooncake[#3916](https://github.com/vllm-project/vllm-ascend/issues/3916) 未合入当前 Mooncake 版本。 [#20151](https://github.com/vllm-project/vllm-ascend/issues/20151)
 - 启用结构化输出时，GLM5.3 模型的输出无法与 vLLM v0.30.0 对齐，因为 vllm-project/vllm[#56994](https://github.com/vllm-project/vllm-ascend/issues/56994) 未合入 vLLM v0.30.0，将在下个版本与 vLLM 对齐。 [#20173](https://github.com/vllm-project/vllm-ascend/issues/20173)
-
-#### v0.30.0rc2 · 2026.10.13（英文原文）
-
-##### 亮点
-
-- Upgrade CANN to 9.2.020260930220649 in Dockerfile to make sure the official Docker image build as expected.
 
 #### v0.30.0rc1 · 2026.10.11（中文）
 
@@ -4926,12 +4938,6 @@
 
 - 在某些情况下，当启用 aclgraph 时，vLLM 进程可能会因 GatherV3 错误而崩溃。我们正在处理此问题，并将在下一个版本中修复。 [#1038](https://github.com/vllm-project/vllm-ascend/issues/1038)
 - 前缀缓存功能在启用 Ascend Scheduler 但未启用分块预填充时无法正常工作。此问题将在下一个版本中修复。 [#1350](https://github.com/vllm-project/vllm-ascend/issues/1350)
-
-#### v0.9.0rc2 · 2025.06.10（英文原文）
-
-##### 亮点
-
-- Fix the import error when vllm-ascend is installed without editable way. [#1152](https://github.com/vllm-project/vllm-ascend/issues/1152)
 
 #### v0.9.0rc1 · 2025.06.09（中文）
 
